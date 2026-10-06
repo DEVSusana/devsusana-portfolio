@@ -1,0 +1,252 @@
+# Comprehensive Kobweb & Web Development Guide (AGENTS.md)
+
+**Project:** `devsusana-portfolio`  
+**Root Package:** `com.devsusana.portfolio`  
+**Target:** Kotlin Web (Compose HTML / Silk UI / Kobweb) + Markdown Blog + Firebase Hosting  
+
+---
+
+## 0. CRITICAL POLICIES & CONSTRAINTS (MANDATORY)
+
+* **STRICT LOCAL GIT POLICY:** **NEVER execute `git push` or interact with remote git repositories automatically.** The user cannot push code during work hours. All git pushes, remote synchronization, and pull requests are executed strictly manually by the user outside of work hours.
+* **All Code & Documentation Language:** All code, function names, variable names, file names, KDocs, comments, commit messages, and documentation **must be in English**. (Blog article content written in Markdown may be in Spanish or English as requested by the user).
+* **Package Identity:** Use `com.devsusana.portfolio` for all Kotlin classes and composables.
+
+---
+
+## 1. Mandatory Technological Foundations
+
+* **Primary Language:** Kotlin (targeting Kotlin/JS with IR compiler or Kotlin/Wasm).
+* **Web UI Framework:** [Kobweb](https://kobweb.varabyte.com/) (built on Jetpack Compose for Web / Compose HTML).
+* **Component & Design System:** Silk UI (Kobweb's design system supporting Color Modes and responsive Breakpoints).
+* **Content Engine:** Kobweb Markdown integration (`.md` files processed into static web pages and blog articles).
+* **Styling & Theming:** Silk `CssStyle`, `ColorMode` (`LIGHT` / `DARK`), and responsive modifiers (`Breakpoint`).
+* **Hosting & Delivery:** Firebase Hosting (Spark Free Tier) via Static Site Generation (`kobweb export`).
+* **Concurrency:** Kotlin Coroutines (`kotlinx.coroutines`) for async client-side operations.
+
+---
+
+## 2. Software Architecture: Clean Web Architecture
+
+For a portfolio, showcase, and blog web application, we implement **Clean Web Architecture** separating concerns between routing, layout, sections, widgets, domain models, and content sources:
+
+```text
+devsusana-portfolio/
+├── AGENTS.md
+├── firebase.json                          # Firebase Hosting configuration
+├── site/
+│   ├── build.gradle.kts                   # Kobweb & Kotlin/JS dependencies
+│   └── src/jsMain/
+│       ├── kotlin/com/devsusana/portfolio/
+│       │   ├── components/                # Presentation: Reusable Composables
+│       │   │   ├── layouts/               # High-level layouts (Scaffold equivalent)
+│       │   │   │   └── PageLayout.kt      # Header + Nav + Content + Footer + ColorMode
+│       │   │   ├── sections/              # Major page sections
+│       │   │   │   ├── HeroSection.kt     # Profile intro & role
+│       │   │   │   ├── ProjectsSection.kt # Android showcase (HomeTutorPro, etc.)
+│       │   │   │   ├── ExperienceSection.kt # Career timeline & skills
+│       │   │   │   └── BlogSection.kt     # Recent blog posts feed
+│       │   │   └── widgets/               # Granular UI atoms & molecules
+│       │   │       ├── ProjectCard.kt
+│       │   │       ├── BlogPostCard.kt
+│       │   │       ├── TechBadge.kt
+│       │   │       ├── SocialLinks.kt
+│       │   │       └── ThemeToggle.kt
+│       │   │
+│       │   ├── models/                    # Domain Layer: Data structures
+│       │   │   ├── Project.kt             # Project showcase entity
+│       │   │   ├── BlogPostMetadata.kt    # Post title, slug, date, tags, readTime
+│       │   │   ├── Experience.kt          # Professional background item
+│       │   │   └── SkillCategory.kt       # Tech stack tags
+│       │   │
+│       │   ├── data/                      # Data Layer: Content providers
+│       │   │   ├── LocalProjectsData.kt   # App details, screenshots, links
+│       │   │   └── ExperienceData.kt      # Career milestones & achievements
+│       │   │
+│       │   ├── pages/                     # Routing Layer: File-based routes (@Page)
+│       │   │   ├── Index.kt               # Route "/" (Home / Portfolio)
+│       │   │   ├── projects/
+│       │   │   │   └── Index.kt           # Route "/projects" (Detailed showcase)
+│       │   │   └── blog/
+│       │   │       ├── Index.kt           # Route "/blog" (Blog feed & filter)
+│       │   │       └── [slug].kt          # Dynamic or template route for articles
+│       │   │
+│       │   └── styles/                    # Design System & Theme
+│       │       ├── Theme.kt               # Color palette & Silk theme overrides
+│       │       └── MarkdownStyles.kt      # Typography for prose & code blocks
+│       │
+│       └── resources/                     # Public static assets & markdown
+│           ├── public/
+│           │   ├── images/                # Screenshots, profile photo, logos
+│           │   ├── icons/                 # SVG icons
+│           │   └── favicon.ico
+│           └── markdown/                  # Raw markdown blog articles
+│               └── posts/
+│                   ├── 2026-10-hometutorpro-architecture.md
+│                   └── 2026-10-agentic-coding-journey.md
+└── agents_web/                            # Local AI audit agents and developer skills
+    ├── config.py                          # Gemini API configuration & retry logic
+    └── skills/                            # Productive development tools & checkers
+        ├── blog_scaffolder.py             # Generates new blog post templates
+        ├── web_seo_auditor.py             # Checks OpenGraph tags, semantic tags, titles
+        ├── responsive_layout_checker.py   # Audits Breakpoint & responsive modifier usage
+        ├── firebase_deploy_checker.py     # Validates build output before Firebase deploy
+        └── web_agent_orchestrator.py      # Runs end-to-end local audits
+```
+
+---
+
+## 3. Strict Naming Conventions and Code Style
+
+* **Language:** All Kotlin code, identifiers, comments, and KDocs must be in **English**.
+* **Case Conventions:**
+  * **`camelCase`:** For variables, functions, and parameters (e.g., `isMenuOpen`, `renderPostCard()`).
+  * **`PascalCase`:** For `@Composable` functions, classes, interfaces, objects, and file names (e.g., `ProjectCard`, `BlogPostMetadata`).
+  * **`SCREAMING_SNAKE_CASE`:** For top-level constants and color hex values (e.g., `MAX_CONTENT_WIDTH`).
+* **SOLID & Clean Code:**
+  * Keep Composables small, focused, and single-purpose.
+  * Separate business data from UI presentation.
+  * Extract repeated UI fragments into reusable widgets.
+* **KDoc Documentation:** All public composables, models, and utility functions must have clear KDocs explaining parameters and intent.
+
+---
+
+## 4. UI Components with Jetpack Compose for Web (Kobweb & Silk)
+
+### Semantic HTML over Generic Containers
+Unlike mobile Android where everything is a `Box` or `Column`, the web requires **semantic HTML** for SEO, screen readers, and accessibility:
+* Use `H1`, `H2`, `H3` for hierarchical headings. Every page MUST have exactly one `H1`.
+* Use `P` or `SpanText` for text content.
+* Use `A` or `Link` for hyperlinked navigation.
+* Use `Nav`, `Main`, `Footer`, `Article`, `Section` semantic wrappers where appropriate.
+* Use `Img` with a descriptive, non-empty `alt` attribute at all times.
+
+### Responsive Design with Silk Breakpoints
+Websites must adapt smoothly from mobile (360px) to ultra-wide displays (1440px+):
+* Kobweb provides breakpoints: `Breakpoint.ZERO`, `Breakpoint.SM`, `Breakpoint.MD`, `Breakpoint.LG`, `Breakpoint.XL`.
+* Use `rememberBreakpoint()` to conditionally alter layout structure (e.g., switching a `Row` to a `Column` on mobile screens).
+* Use responsive modifiers: `Modifier.fontSize(base = 1.cssRem, md = 1.25.cssRem)`.
+* Avoid hardcoding fixed pixel widths (e.g., avoid `width(800.px)`); prefer `maxWidth(800.px).fillMaxWidth()`.
+
+### Page Layout Pattern (`Scaffold` equivalent)
+Every page composable (`@Page`) must wrap its content inside the global `PageLayout`:
+```kotlin
+@Page
+@Composable
+fun HomePage() {
+    PageLayout(title = "Susana Córdoba | Android & Agentic Developer") {
+        HeroSection()
+        ProjectsSection()
+        BlogSection()
+    }
+}
+```
+
+### Color Mode (Dark / Light Theme)
+* Support both Dark and Light modes using Kobweb's `ColorMode.current`.
+* Define color tokens in `Theme.kt` using `ColorMode.select(...)` so elements adapt seamlessly.
+
+---
+
+## 5. Blog & Content Strategy (Markdown)
+
+* **Articles Location:** Place blog articles in `src/jsMain/resources/markdown/posts/`.
+* **Frontmatter Metadata:** Every article must include YAML frontmatter:
+  ```yaml
+  ---
+  title: "Building HomeTutorPro: How I Learned Agentic Programming"
+  date: "2026-10-05"
+  author: "Susana Córdoba"
+  description: "A deep dive into building an Android app with multi-agent orchestration and Gemini."
+  tags: ["Android", "Agentic Coding", "Kotlin", "Gemini"]
+  slug: "building-hometutorpro-agentic-programming"
+  image: "/images/posts/hometutorpro-cover.png"
+  ---
+  ```
+* **Content Pillars:**
+  1. **Android Development & Architecture:** Clean Architecture, Jetpack Compose, MVVM/MVI, testing.
+  2. **Agentic Programming & AI:** Lessons learned building multi-agent workflows, prompt design, automated auditing with Gemini.
+  3. **Case Study (HomeTutorPro):** Real-world challenges, trade-offs, solutions.
+
+---
+
+## 6. Development & Build Processes
+
+* **Local Development Server:**
+  ```bash
+  ./gradlew kobwebRun
+  ```
+  Provides hot-reloading in the browser at `http://localhost:8080`.
+* **Static Export Build:**
+  ```bash
+  ./gradlew kobwebExport
+  ```
+  Compiles the site and generates static HTML, CSS, and JS into `.kobweb/site`.
+* **Build Verification:** Always execute `./gradlew kobwebExport` after significant UI or structure changes to catch compilation or routing errors.
+
+---
+
+## 7. Firebase Hosting Deployment
+
+* **Configuration:** `firebase.json` points the public directory to the exported static directory:
+  ```json
+  {
+    "hosting": {
+      "public": ".kobweb/site",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "cleanUrls": true
+    }
+  }
+  ```
+* **Deploy Command (Executed manually outside work hours):**
+  ```bash
+  firebase deploy --only hosting
+  ```
+
+---
+
+## 8. Local Verification via Web Agents and Skills (`agents_web/`)
+
+Mirroring the local audit pipeline used in `HomeTutorPro`, this project includes diagnostic tools in `agents_web/`:
+
+### Prerequisites
+* Python 3.10+
+* Export `GEMINI_API_KEY`:
+  ```bash
+  export GEMINI_API_KEY="your-gemini-api-key"
+  ```
+
+### Available Skills
+1. **Blog Scaffolder (`agents_web/skills/blog_scaffolder.py`):**
+   Generates a new, fully structured Markdown post template with metadata headers and suggested sections.
+   ```bash
+   python3 agents_web/skills/blog_scaffolder.py --title "My Next Article" --tags "Android,AI"
+   ```
+
+2. **SEO & Metadata Auditor (`agents_web/skills/web_seo_auditor.py`):**
+   Scans Kotlin pages and Markdown posts to ensure proper `H1` hierarchy, image `alt` tags, page titles, and OpenGraph sharing tags.
+   ```bash
+   python3 agents_web/skills/web_seo_auditor.py
+   ```
+
+3. **Responsive Layout Checker (`agents_web/skills/responsive_layout_checker.py`):**
+   Detects fixed pixel widths and missing breakpoint adaptations in Kobweb composables.
+   ```bash
+   python3 agents_web/skills/responsive_layout_checker.py
+   ```
+
+4. **Firebase Pre-Deploy Checker (`agents_web/skills/firebase_deploy_checker.py`):**
+   Validates `.kobweb/site` static export existence, checks for broken links, and verifies that no secrets or API keys are bundled.
+   ```bash
+   python3 agents_web/skills/firebase_deploy_checker.py
+   ```
+
+5. **Full Web Orchestrator (`agents_web/skills/web_agent_orchestrator.py`):**
+   Runs all checks sequentially with rate-limit pauses (35s) for the free Gemini API tier.
+   ```bash
+   python3 agents_web/skills/web_agent_orchestrator.py
+   ```
