@@ -8,7 +8,6 @@
 
 ## 0. CRITICAL POLICIES & CONSTRAINTS (MANDATORY)
 
-* **STRICT LOCAL GIT POLICY:** **NEVER execute `git push` or interact with remote git repositories automatically.** The user cannot push code during work hours. All git pushes, remote synchronization, and pull requests are executed strictly manually by the user outside of work hours.
 * **All Code & Documentation Language:** All code, function names, variable names, file names, KDocs, comments, commit messages, and documentation **must be in English**. (Blog article content written in Markdown may be in Spanish or English as requested by the user).
 * **Package Identity:** Use `com.devsusana.portfolio` for all Kotlin classes and composables.
 
