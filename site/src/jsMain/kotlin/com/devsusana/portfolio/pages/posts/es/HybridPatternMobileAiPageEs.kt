@@ -9,7 +9,7 @@ import com.varabyte.kobweb.core.Page
 fun HybridPatternMobileAiPageEs() {
     ArticleScaffold(
         title = "El Patrón Híbrido en IA Móvil: Fast-Path Determinista (<5ms) vs LLM",
-        date = "2026-10-05",
+        date = "2026-09-15",
         readingTime = "7 min de lectura",
         tags = listOf("Clean Architecture", "Kotlin", "Performance", "Edge AI", "Jetpack Compose"),
         isSpanish = true

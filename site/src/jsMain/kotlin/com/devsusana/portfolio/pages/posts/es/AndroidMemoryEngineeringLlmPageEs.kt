@@ -9,7 +9,7 @@ import com.varabyte.kobweb.core.Page
 fun AndroidMemoryEngineeringLlmPageEs() {
     ArticleScaffold(
         title = "Ingeniería de Memoria RAM en Android 15-17: Ejecutando LLMs sin OOM Crashes",
-        date = "2026-10-05",
+        date = "2026-08-20",
         readingTime = "9 min de lectura",
         tags = listOf("Android 15-17", "Memory Management", "NDK", "MediaPipe", "Coroutines"),
         isSpanish = true

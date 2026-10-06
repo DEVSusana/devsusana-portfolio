@@ -9,7 +9,7 @@ import com.varabyte.kobweb.core.Page
 fun OnDeviceAiLocalRagAndroidPage() {
     ArticleScaffold(
         title = "On-Device AI & Local RAG in Android: Running Gemma with MediaPipe",
-        date = "2026-10-05",
+        date = "2026-09-28",
         readingTime = "10 min read",
         tags = listOf("Android", "On-Device AI", "Gemma", "MediaPipe", "Local RAG", "Kotlin"),
         isSpanish = false

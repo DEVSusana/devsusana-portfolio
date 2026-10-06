@@ -148,27 +148,78 @@ val EnglishStrings = AppStrings(
 
     expEyebrow = "TRACK RECORD & EXPERTISE",
     expTitle = "Professional Experience & Technical Leadership",
-    expSummary = "Senior Android Engineer and Tech Lead with 7+ years of experience building and maintaining production mobile systems in demanding environments like banking and high-scale consumer products. Specialized in Kotlin, Jetpack Compose, robust Clean Architecture, and legacy system recovery. Pioneering practical Agentic Programming workflows that integrate AI agents directly into daily mobile development to boost code quality, consistency, and automated architectural audits.",
+    expSummary = "Senior Android Engineer with 7+ years of experience building and maintaining production mobile applications in high-demand environments such as banking and consumer products. Specialized in modern Android architectures (Kotlin, Jetpack Compose, Clean Architecture) applied to real-world systems with a strong focus on legacy recovery, long-term maintainability, and delivery reliability. Experienced in contributing to architectural decisions, mentoring engineers, and engineering automated agentic workflows.",
     expCapabilitiesTitle = "🛠 Core Technical Capabilities",
     expMilestones = listOf(
         MilestoneStrings(
-            role = "Senior Android Engineer & Tech Lead",
-            company = "Enterprise & Banking Ecosystems",
-            period = "2018 - Present (7+ Years)",
-            summary = "Leading architectural decisions, legacy migration to modern Kotlin/Compose, and building resilient mobile applications.",
+            role = "Software Engineer Mobile II",
+            company = "Babel (Sevilla, España)",
+            period = "2026 - Present",
+            summary = "Developing native Android applications using Kotlin and Jetpack Compose following Clean Architecture principles.",
             highlights = listOf(
-                "Spearheaded modernization of legacy codebases into robust Clean Architecture with Jetpack Compose.",
-                "Designed offline-first local data persistence pipelines ensuring zero data loss in unstable network conditions.",
-                "Established automated code quality standards and engineering guidelines across mobile teams.",
-                "Mentored mid and junior engineers in asynchronous programming, coroutines, and reactive state management."
+                "Develop Android applications using Kotlin and Jetpack Compose, following Clean Architecture principles.",
+                "Collaborate with cross-functional teams to deliver high-quality features and optimize performance.",
+                "Ensure code quality through testing, code reviews, and best development practices."
             ),
-            technologies = listOf("Kotlin", "Jetpack Compose", "Coroutines", "Hilt", "Room", "Clean Arch")
+            technologies = listOf("Kotlin", "Jetpack Compose", "Clean Architecture", "Testing", "Coroutines")
         ),
         MilestoneStrings(
-            role = "Agentic Programming Pioneer",
+            role = "Senior Android Engineer / Tech Lead",
+            company = "Qaroní (Jerez de la Frontera, España)",
+            period = "2024 - 2026",
+            summary = "Technical leadership in complex Android applications, architectural decision-making, and legacy modernization.",
+            highlights = listOf(
+                "Technical leadership in complex Android applications and architectural decision-making.",
+                "Recovery and stabilization of legacy projects through progressive refactoring and structural improvements.",
+                "Implementation of Clean Architecture, MVVM, and state management in production systems.",
+                "Mentoring junior and mid-level developers, improving code quality and review practices.",
+                "Development of new features using Kotlin and Jetpack Compose in live products."
+            ),
+            technologies = listOf("Kotlin", "Jetpack Compose", "Clean Architecture", "MVVM", "Legacy Recovery", "Mentoring")
+        ),
+        MilestoneStrings(
+            role = "Senior Android Engineer",
+            company = "Devoteam (Jerez de la Frontera, España)",
+            period = "2023 - 2024",
+            summary = "Native Android and Kotlin Multiplatform development across client and strategic product initiatives.",
+            highlights = listOf(
+                "Native Android development using Kotlin and Java across product and client projects.",
+                "Implementation of Jetpack Compose and Kotlin Multiplatform in production apps.",
+                "Application of Clean Architecture and modern reactive patterns in complex codebases.",
+                "Work in agile, cross-functional teams delivering real-world mobile products."
+            ),
+            technologies = listOf("Kotlin", "Jetpack Compose", "KMP", "Clean Architecture", "Java")
+        ),
+        MilestoneStrings(
+            role = "Senior Android Engineer",
+            company = "NTT Data Europe & Latam (CaixaBankNow)",
+            period = "2020 - 2023",
+            summary = "Development and maintenance of large-scale banking mobile application (CaixaBankNow).",
+            highlights = listOf(
+                "Development and maintenance of large-scale banking mobile application (CaixaBankNow).",
+                "Implementation of MVP, MVVM, and Clean Architecture in complex legacy systems.",
+                "Integration with CI/CD pipelines using Jenkins, GitHub, and AppCenter.",
+                "Technical mentoring of junior developers and stabilization of critical banking flows."
+            ),
+            technologies = listOf("Kotlin", "Java", "Banking Apps", "Clean Architecture", "CI/CD", "Jenkins")
+        ),
+        MilestoneStrings(
+            role = "Mobile Developer (Android / iOS)",
+            company = "Ecommerce Farm (Jerez de la Frontera, España)",
+            period = "2019 - 2020",
+            summary = "Development and maintenance of real-time sports betting applications for Android and iOS.",
+            highlights = listOf(
+                "Development and maintenance of a sports betting application for Android and iOS.",
+                "Android stack: MVVM, Retrofit, Firebase, RxJava, real-time features.",
+                "iOS development using Swift with MVC/MVVM patterns."
+            ),
+            technologies = listOf("Kotlin", "Swift", "Android", "iOS", "Firebase", "RxJava")
+        ),
+        MilestoneStrings(
+            role = "Agentic Programming Pioneer & Creator",
             company = "HomeTutorPro & Independent Research",
             period = "2024 - Present",
-            summary = "Developing custom multi-agent orchestration tools that automate architectural audits, security checks, and test scaffolding.",
+            summary = "Designing autonomous AI audit suites, local Gemini orchestrators, and on-device Edge AI workflows.",
             highlights = listOf(
                 "Engineered a local 5-agent audit orchestrator powered by Gemini models to validate Android code against strict architectural rules.",
                 "Implemented resilient rate-limit handling with exponential backoff and test mocks for free-tier LLM integrations.",
@@ -184,9 +235,17 @@ val EnglishStrings = AppStrings(
     blogReadArticle = "Read Article →",
     blogPosts = listOf(
         BlogPostStrings(
+            title = "Building HomeTutorPro: How I Mastered Agentic Programming",
+            description = "A practical breakdown of designing a 5-agent audit suite for Android: handling rate limits, prompt engineering, and deterministic architectural safeguards.",
+            date = "2026-10-02",
+            readingTime = "8 min read",
+            tags = listOf("Android", "Agentic Coding", "Kotlin", "Gemini"),
+            slug = "building-home-tutor-pro"
+        ),
+        BlogPostStrings(
             title = "On-Device AI & Local RAG in Android: Running Gemma with MediaPipe",
             description = "Architectural blueprint for running a 100% offline, GDPR-compliant LLM on Android with zero API costs: local RAG over Room DB, INT4 quantization, and native GPU acceleration.",
-            date = "2026-10-05",
+            date = "2026-09-28",
             readingTime = "10 min read",
             tags = listOf("Android", "On-Device AI", "Gemma", "MediaPipe", "Local RAG"),
             slug = "on-device-ai-local-rag-android"
@@ -194,7 +253,7 @@ val EnglishStrings = AppStrings(
         BlogPostStrings(
             title = "The Hybrid Pattern in Mobile AI: Deterministic Fast-Path (<5ms) vs LLM",
             description = "Why sending everything to a language model is a major mobile anti-pattern, and how a two-tier hybrid architecture delivers 0ms conflict resolution and zero hallucinations.",
-            date = "2026-10-05",
+            date = "2026-09-15",
             readingTime = "7 min read",
             tags = listOf("Clean Architecture", "Kotlin", "Performance", "Edge AI"),
             slug = "hybrid-pattern-mobile-ai"
@@ -202,18 +261,10 @@ val EnglishStrings = AppStrings(
         BlogPostStrings(
             title = "RAM Engineering for Android 15-17: Running LLMs Without OOM Crashes",
             description = "Surviving strict per-app memory limits on modern Android: 16 KB page alignment, parallel warm-up during speech, and smart idle memory release.",
-            date = "2026-10-05",
+            date = "2026-08-20",
             readingTime = "9 min read",
             tags = listOf("Android 15-17", "Memory Management", "NDK", "MediaPipe"),
             slug = "android-memory-engineering-llm"
-        ),
-        BlogPostStrings(
-            title = "Building HomeTutorPro: How I Mastered Agentic Programming",
-            description = "A practical breakdown of designing a 5-agent audit suite for Android: handling rate limits, prompt engineering, and deterministic architectural safeguards.",
-            date = "2026-10-05",
-            readingTime = "8 min read",
-            tags = listOf("Android", "Agentic Coding", "Kotlin", "Gemini"),
-            slug = "building-home-tutor-pro"
         )
     ),
 
@@ -282,27 +333,78 @@ val SpanishStrings = AppStrings(
 
     expEyebrow = "TRAYECTORIA Y ESPECIALIZACIÓN",
     expTitle = "Experiencia Profesional y Liderazgo Técnico",
-    expSummary = "Senior Android Engineer y Tech Lead con más de 7 años de experiencia desarrollando y manteniendo sistemas móviles en producción dentro de entornos de alta exigencia como el sector bancario y productos de consumo a gran escala. Especializada en Kotlin, Jetpack Compose, Clean Architecture robusta y rescate de sistemas legacy. Pionera en flujos de trabajo de Programación Agéntica que integran agentes de IA en el desarrollo diario para elevar la calidad del código, la consistencia y la auditoría arquitectónica automatizada.",
+    expSummary = "Senior Android Engineer con más de 7 años de experiencia construyendo y manteniendo aplicaciones móviles en producción dentro de entornos de alta exigencia como el sector bancario y productos de consumo. Especializada en arquitecturas Android modernas (Kotlin, Jetpack Compose, Clean Architecture) aplicadas a sistemas reales con un fuerte foco en recuperación de código legacy, mantenibilidad a largo plazo y fiabilidad en las entregas. Experiencia en toma de decisiones de arquitectura, mentoría técnica y flujos agénticos avanzados.",
     expCapabilitiesTitle = "🛠 Capacidades Técnicas Principales",
     expMilestones = listOf(
         MilestoneStrings(
-            role = "Senior Android Engineer & Tech Lead",
-            company = "Ecosistemas Empresariales y Banca",
-            period = "2018 - Presente (+7 años)",
-            summary = "Liderazgo en decisiones de arquitectura, migración de sistemas legacy a Kotlin/Compose moderno y desarrollo de aplicaciones móviles resilientes.",
+            role = "Software Engineer Mobile II",
+            company = "Babel (Sevilla, España)",
+            period = "2026 - Presente",
+            summary = "Desarrollo de aplicaciones Android nativas utilizando Kotlin y Jetpack Compose siguiendo principios de Clean Architecture.",
             highlights = listOf(
-                "Lideré la modernización de bases de código legacy hacia Clean Architecture robusta con Jetpack Compose.",
-                "Diseñé pipelines de persistencia local offline-first garantizando cero pérdidas de datos en condiciones de conectividad inestable.",
-                "Establecí estándares automatizados de calidad de código y guías de ingeniería para equipos móviles.",
-                "Mentoría a desarrolladores mid y junior en programación asíncrona, corrutinas y gestión de estado reactivo."
+                "Desarrollo de aplicaciones Android nativas con Kotlin y Jetpack Compose bajo Clean Architecture.",
+                "Colaboración con equipos multidisciplinares para entregar funcionalidades de alta calidad y optimizar rendimiento.",
+                "Aseguramiento de calidad de código mediante testing, code reviews y mejores prácticas de ingeniería."
             ),
-            technologies = listOf("Kotlin", "Jetpack Compose", "Coroutines", "Hilt", "Room", "Clean Arch")
+            technologies = listOf("Kotlin", "Jetpack Compose", "Clean Architecture", "Testing", "Coroutines")
         ),
         MilestoneStrings(
-            role = "Pionera en Programación Agéntica",
+            role = "Senior Android Engineer / Tech Lead",
+            company = "Qaroní (Jerez de la Frontera, España)",
+            period = "2024 - 2026",
+            summary = "Liderazgo técnico en aplicaciones Android complejas, toma de decisiones de arquitectura y modernización de código legacy.",
+            highlights = listOf(
+                "Liderazgo técnico en aplicaciones Android complejas y toma de decisiones arquitectónicas.",
+                "Recuperación y estabilización de proyectos legacy mediante refactorización progresiva y mejoras estructurales.",
+                "Implementación de Clean Architecture, MVVM y gestión de estados en sistemas en producción.",
+                "Mentoría a desarrolladores junior y mid-level, elevando prácticas de revisión y calidad de código.",
+                "Desarrollo de nuevas funcionalidades con Kotlin y Jetpack Compose en productos activos."
+            ),
+            technologies = listOf("Kotlin", "Jetpack Compose", "Clean Architecture", "MVVM", "Legacy Recovery", "Mentoring")
+        ),
+        MilestoneStrings(
+            role = "Senior Android Engineer",
+            company = "Devoteam (Jerez de la Frontera, España)",
+            period = "2023 - 2024",
+            summary = "Desarrollo nativo en Android y Kotlin Multiplatform en proyectos de cliente y producto estratégico.",
+            highlights = listOf(
+                "Desarrollo nativo en Android con Kotlin y Java en proyectos de producto y clientes.",
+                "Implementación de Jetpack Compose y Kotlin Multiplatform en aplicaciones en producción.",
+                "Aplicación de Clean Architecture y patrones reactivos modernos en bases de código complejas.",
+                "Trabajo en equipos ágiles multidisciplinares entregando productos móviles a escala real."
+            ),
+            technologies = listOf("Kotlin", "Jetpack Compose", "KMP", "Clean Architecture", "Java")
+        ),
+        MilestoneStrings(
+            role = "Senior Android Engineer",
+            company = "NTT Data Europe & Latam (CaixaBankNow)",
+            period = "2020 - 2023",
+            summary = "Desarrollo y mantenimiento de la aplicación bancaria de gran escala CaixaBankNow.",
+            highlights = listOf(
+                "Desarrollo y mantenimiento de aplicación bancaria móvil a gran escala (CaixaBankNow).",
+                "Implementación de MVP, MVVM y Clean Architecture en sistemas legacy de alta complejidad.",
+                "Integración con pipelines de CI/CD utilizando Jenkins, GitHub y AppCenter.",
+                "Mentoría técnica a desarrolladores junior y estabilización de flujos bancarios críticos."
+            ),
+            technologies = listOf("Kotlin", "Java", "Banking Apps", "Clean Architecture", "CI/CD", "Jenkins")
+        ),
+        MilestoneStrings(
+            role = "Mobile Developer (Android / iOS)",
+            company = "Ecommerce Farm (Jerez de la Frontera, España)",
+            period = "2019 - 2020",
+            summary = "Desarrollo y mantenimiento de aplicación de apuestas deportivas en tiempo real para Android e iOS.",
+            highlights = listOf(
+                "Desarrollo y mantenimiento de aplicación de apuestas deportivas para Android e iOS.",
+                "Stack Android: MVVM, Retrofit, Firebase, RxJava y funcionalidades en tiempo real.",
+                "Desarrollo en iOS con Swift bajo patrones MVC/MVVM."
+            ),
+            technologies = listOf("Kotlin", "Swift", "Android", "iOS", "Firebase", "RxJava")
+        ),
+        MilestoneStrings(
+            role = "Pionera en Programación Agéntica & Creadora",
             company = "HomeTutorPro e Investigación Independiente",
             period = "2024 - Presente",
-            summary = "Desarrollo de herramientas personalizadas de orquestación multi-agente que automatizan auditorías arquitectónicas, revisiones de seguridad y scaffolding de tests.",
+            summary = "Diseño de herramientas personalizadas de orquestación multi-agente que automatizan auditorías arquitectónicas, revisiones de seguridad y scaffolding de tests.",
             highlights = listOf(
                 "Diseñé un orquestador local de 5 agentes con modelos Gemini para validar código Android contra reglas estrictas de arquitectura.",
                 "Implementé control resiliente de límites de cuota (HTTP 429) con backoff exponencial y mocks para integraciones con LLMs.",
@@ -318,9 +420,17 @@ val SpanishStrings = AppStrings(
     blogReadArticle = "Leer Artículo →",
     blogPosts = listOf(
         BlogPostStrings(
+            title = "Construyendo HomeTutorPro: Cómo Dominé la Programación Agéntica",
+            description = "Desglose práctico del diseño de una suite de 5 agentes para Android: control de cuotas, ingeniería de prompts y validación determinista de arquitectura.",
+            date = "2026-10-02",
+            readingTime = "8 min de lectura",
+            tags = listOf("Android", "Agentic Coding", "Kotlin", "Gemini"),
+            slug = "es/building-home-tutor-pro"
+        ),
+        BlogPostStrings(
             title = "IA On-Device y RAG Local en Android: Ejecutando Gemma con MediaPipe",
             description = "Arquitectura para ejecutar un LLM 100% offline y conforme al RGPD en Android con 0€ de coste en APIs: RAG sobre Room DB, cuantización INT4 y aceleración GPU nativa.",
-            date = "2026-10-05",
+            date = "2026-09-28",
             readingTime = "10 min de lectura",
             tags = listOf("Android", "On-Device AI", "Gemma", "MediaPipe", "Local RAG"),
             slug = "es/on-device-ai-local-rag-android"
@@ -328,7 +438,7 @@ val SpanishStrings = AppStrings(
         BlogPostStrings(
             title = "El Patrón Híbrido en IA Móvil: Fast-Path Determinista (<5ms) vs LLM",
             description = "Por qué enviar todo al modelo de lenguaje es un antipatrón en móvil, y cómo una arquitectura en dos niveles ofrece resolución de conflictos en 0ms y cero alucinaciones.",
-            date = "2026-10-05",
+            date = "2026-09-15",
             readingTime = "7 min de lectura",
             tags = listOf("Clean Architecture", "Kotlin", "Performance", "Edge AI"),
             slug = "es/hybrid-pattern-mobile-ai"
@@ -336,18 +446,10 @@ val SpanishStrings = AppStrings(
         BlogPostStrings(
             title = "Ingeniería de Memoria RAM en Android 15-17: Ejecutando LLMs sin OOM Crashes",
             description = "Cómo eludir los límites estrictos de memoria por app en Android moderno: alineación a páginas de 16 KB, calentamiento en paralelo durante la voz y descarga automática inteligente.",
-            date = "2026-10-05",
+            date = "2026-08-20",
             readingTime = "9 min de lectura",
             tags = listOf("Android 15-17", "Memory Management", "NDK", "MediaPipe"),
             slug = "es/android-memory-engineering-llm"
-        ),
-        BlogPostStrings(
-            title = "Construyendo HomeTutorPro: Cómo Dominé la Programación Agéntica",
-            description = "Desglose práctico del diseño de una suite de 5 agentes para Android: control de cuotas, ingeniería de prompts y validación determinista de arquitectura.",
-            date = "2026-10-05",
-            readingTime = "8 min de lectura",
-            tags = listOf("Android", "Agentic Coding", "Kotlin", "Gemini"),
-            slug = "es/building-home-tutor-pro"
         )
     ),
 

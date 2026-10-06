@@ -9,7 +9,7 @@ import com.varabyte.kobweb.core.Page
 fun AndroidMemoryEngineeringLlmPage() {
     ArticleScaffold(
         title = "RAM Engineering for Android 15-17: Running LLMs Without OOM Crashes",
-        date = "2026-10-05",
+        date = "2026-08-20",
         readingTime = "9 min read",
         tags = listOf("Android 15-17", "Memory Management", "NDK", "MediaPipe", "Coroutines"),
         isSpanish = false

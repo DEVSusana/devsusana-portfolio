@@ -9,7 +9,7 @@ import com.varabyte.kobweb.core.Page
 fun BuildingHomeTutorProPage() {
     ArticleScaffold(
         title = "Building HomeTutorPro: How I Mastered Agentic Programming",
-        date = "2026-10-05",
+        date = "2026-10-02",
         readingTime = "8 min read",
         tags = listOf("Android", "Agentic Coding", "Kotlin", "Gemini", "Clean Architecture"),
         isSpanish = false
@@ -93,7 +93,7 @@ fun BuildingHomeTutorProPage() {
 fun BuildingHomeTutorProPageEs() {
     ArticleScaffold(
         title = "Construyendo HomeTutorPro: Cómo Dominé la Programación Agéntica",
-        date = "2026-10-05",
+        date = "2026-10-02",
         readingTime = "8 min de lectura",
         tags = listOf("Android", "Agentic Coding", "Kotlin", "Gemini", "Clean Architecture"),
         isSpanish = true
