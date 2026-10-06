@@ -33,36 +33,49 @@ fun AndroidMemoryEngineeringLlmPageEs() {
         ArticleSectionHeader("2. Estrategia 1: Auditoría de Compatibilidad de Hardware (SueDeviceCompatibility)")
 
         ArticleParagraph(
-            "Un modelo on-device nunca debe descargarse ni inicializarse en hardware que carezca de potencia suficiente. En HomeTutorPro, antes de presentar a SUE en el onboarding o en la configuración, ejecutamos una verificación determinista de hardware:"
+            "Un modelo on-device nunca debe descargarse ni inicializarse en hardware que carezca de potencia suficiente. Cumpliendo rigurosamente con Clean Architecture, la comprobación reside en la capa de datos mientras que la entidad de dominio permanece en Kotlin puro sin dependencias del SDK de Android:"
         )
 
         CodeSnippet(
-            code = """object SueDeviceCompatibility {
-    private const val MIN_PHYSICAL_RAM_BYTES = 2_500_000_000L // 2.5 GB
+            code = """// 1. Capa de Dominio: Entidad pura en Kotlin (domain/entities/SueDeviceCompatibility.kt)
+data class SueDeviceCompatibility(
+    val isSupported: Boolean,
+    val reason: SueUnsupportedReason? = null,
+    val totalRamBytes: Long = 0L,
+    val sdkVersion: Int = 0
+)
 
-    fun checkCompatibility(context: Context): CompatibilityResult {
-        val actManager = context
-            .getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
-        val memoryInfo = ActivityManager.MemoryInfo()
-        actManager.getMemoryInfo(memoryInfo)
-
-        if (actManager.isLowRamDevice) {
-            return CompatibilityResult.Incompatible(
-                reason = "Perfil Low-RAM activo en el SO"
-            )
-        }
-        if (memoryInfo.totalMem < MIN_PHYSICAL_RAM_BYTES) {
-            return CompatibilityResult.Incompatible(
-                reason = "Memoria RAM física insuficiente (< 2.5 GB)"
-            )
-        }
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) {
-            return CompatibilityResult.Incompatible(
-                reason = "Requiere Android 9.0 o superior"
-            )
-        }
-        return CompatibilityResult.Compatible
+// 2. Capa de Datos: Comprobación de hardware en SueModelRepositoryImpl
+override fun checkDeviceCompatibility(): SueDeviceCompatibility {
+    val sdkVersion = Build.VERSION.SDK_INT
+    if (sdkVersion < Build.VERSION_CODES.P) {
+        return SueDeviceCompatibility(
+            isSupported = false,
+            reason = SueUnsupportedReason.UNSUPPORTED_ANDROID_VERSION,
+            sdkVersion = sdkVersion
+        )
     }
+
+    val activityManager = context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
+    val memoryInfo = ActivityManager.MemoryInfo()
+    activityManager?.getMemoryInfo(memoryInfo)
+    val totalRam = memoryInfo.totalMem
+    val isLowRam = activityManager?.isLowRamDevice ?: false
+    val minRequiredRam = 2_500_000_000L // Umbral de 2.5 GB
+
+    if (isLowRam || (totalRam in 1 until minRequiredRam)) {
+        return SueDeviceCompatibility(
+            isSupported = false,
+            reason = SueUnsupportedReason.INSUFFICIENT_RAM,
+            totalRamBytes = totalRam,
+            sdkVersion = sdkVersion
+        )
+    }
+    return SueDeviceCompatibility(
+        isSupported = true,
+        totalRamBytes = totalRam,
+        sdkVersion = sdkVersion
+    )
 }""",
             language = "Kotlin"
         )
@@ -96,13 +109,12 @@ fun AndroidMemoryEngineeringLlmPageEs() {
         BulletItem("Temporizador de Seguridad de Micrófono (15 segundos):", "Protege contra bloqueos del subsistema de audio si se pierde el foco de grabación.")
 
         CodeSnippet(
-            code = """// Temporizador mediante corrutinas para la gestión del ciclo de vida del modelo
-private fun scheduleModelRelease(timeoutMs: Long) {
-    modelReleaseJob?.cancel()
-    modelReleaseJob = viewModelScope.launch {
+            code = """// Temporizador mediante corrutinas en SueViewModel para descarga en reposo
+private fun startIdleReleaseTimer(timeoutMs: Long = IDLE_RELEASE_TIMEOUT_MS) {
+    idleReleaseJob?.cancel()
+    idleReleaseJob = viewModelScope.launch {
         delay(timeoutMs)
         inferenceRepository.release()
-        _uiState.update { it.copy(isModelLoaded = false) }
     }
 }""",
             language = "Kotlin"

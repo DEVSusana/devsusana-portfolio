@@ -59,22 +59,31 @@ fun HybridPatternMobileAiPageEs() {
         CodeSnippet(
             code = """// Ejemplo: Evaluación determinista de colisiones en la capa de dominio
 class SaveScheduleExceptionUseCase @Inject constructor(
-    private val scheduleRepository: ScheduleRepository
-) {
-    suspend operator fun invoke(exception: ScheduleException): Result<Unit> {
-        val existingCollisions = scheduleRepository.getOverlappingSlots(
-            date = exception.date,
-            startTime = exception.startTime,
-            endTime = exception.endTime
-        )
-        if (existingCollisions.isNotEmpty()) {
-            val conflictName = existingCollisions.first().studentName
-            return Result.failure(
-                ScheduleCollisionException(conflictingStudent = conflictName)
-            )
+    private val repository: ScheduleExceptionRepository,
+    private val studentRepository: StudentRepository
+) : ISaveScheduleExceptionUseCase {
+
+    override suspend operator fun invoke(
+        professorId: String,
+        studentId: String,
+        exception: ScheduleException
+    ): Result<Unit, DomainError> {
+        val allSchedules = studentRepository.getAllSchedules(professorId).first()
+        
+        // Comprobación determinista de colisiones en < 5 ms
+        for (existing in allSchedules) {
+            if (isTimeOverlap(exception.newStartTime, exception.newEndTime, existing.startTime, existing.endTime)) {
+                val studentName = studentRepository.getStudentById(existing.studentId)?.name ?: "Alumno"
+                return Result.Error(
+                    DomainError.ConflictingStudent(
+                        studentName = studentName,
+                        time = "${'$'}{existing.startTime} - ${'$'}{existing.endTime}"
+                    )
+                )
+            }
         }
-        scheduleRepository.insertException(exception)
-        return Result.success(Unit)
+        repository.saveException(professorId, studentId, exception)
+        return Result.Success(Unit)
     }
 }""",
             language = "Kotlin"

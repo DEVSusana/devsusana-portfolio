@@ -33,36 +33,49 @@ fun AndroidMemoryEngineeringLlmPage() {
         ArticleSectionHeader("2. Strategy 1: Hardware Pre-Flight Inspection (SueDeviceCompatibility)")
 
         ArticleParagraph(
-            "Never allow an on-device model to download or execute on incapable hardware. In HomeTutorPro, before SUE is exposed in onboarding or settings, we perform a deterministic hardware audit:"
+            "Never allow an on-device model to download or execute on incapable hardware. Adhering strictly to Clean Architecture, hardware inspections reside in the Data layer, mapping directly to a pure Kotlin domain entity without Android SDK leakage:"
         )
 
         CodeSnippet(
-            code = """object SueDeviceCompatibility {
-    private const val MIN_PHYSICAL_RAM_BYTES = 2_500_000_000L // 2.5 GB
+            code = """// 1. Domain Layer: Pure Kotlin Entity (domain/entities/SueDeviceCompatibility.kt)
+data class SueDeviceCompatibility(
+    val isSupported: Boolean,
+    val reason: SueUnsupportedReason? = null,
+    val totalRamBytes: Long = 0L,
+    val sdkVersion: Int = 0
+)
 
-    fun checkCompatibility(context: Context): CompatibilityResult {
-        val actManager = context
-            .getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
-        val memoryInfo = ActivityManager.MemoryInfo()
-        actManager.getMemoryInfo(memoryInfo)
-
-        if (actManager.isLowRamDevice) {
-            return CompatibilityResult.Incompatible(
-                reason = "Low-RAM profile active"
-            )
-        }
-        if (memoryInfo.totalMem < MIN_PHYSICAL_RAM_BYTES) {
-            return CompatibilityResult.Incompatible(
-                reason = "Insufficient physical RAM (< 2.5 GB)"
-            )
-        }
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) {
-            return CompatibilityResult.Incompatible(
-                reason = "Android 9.0+ required"
-            )
-        }
-        return CompatibilityResult.Compatible
+// 2. Data Layer: Hardware verification in SueModelRepositoryImpl
+override fun checkDeviceCompatibility(): SueDeviceCompatibility {
+    val sdkVersion = Build.VERSION.SDK_INT
+    if (sdkVersion < Build.VERSION_CODES.P) {
+        return SueDeviceCompatibility(
+            isSupported = false,
+            reason = SueUnsupportedReason.UNSUPPORTED_ANDROID_VERSION,
+            sdkVersion = sdkVersion
+        )
     }
+
+    val activityManager = context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
+    val memoryInfo = ActivityManager.MemoryInfo()
+    activityManager?.getMemoryInfo(memoryInfo)
+    val totalRam = memoryInfo.totalMem
+    val isLowRam = activityManager?.isLowRamDevice ?: false
+    val minRequiredRam = 2_500_000_000L // 2.5 GB threshold
+
+    if (isLowRam || (totalRam in 1 until minRequiredRam)) {
+        return SueDeviceCompatibility(
+            isSupported = false,
+            reason = SueUnsupportedReason.INSUFFICIENT_RAM,
+            totalRamBytes = totalRam,
+            sdkVersion = sdkVersion
+        )
+    }
+    return SueDeviceCompatibility(
+        isSupported = true,
+        totalRamBytes = totalRam,
+        sdkVersion = sdkVersion
+    )
 }""",
             language = "Kotlin"
         )
@@ -96,13 +109,12 @@ fun AndroidMemoryEngineeringLlmPage() {
         BulletItem("Microphone Safety Timeout (15 seconds):", "Protects against audio lockouts if microphone focus is interrupted.")
 
         CodeSnippet(
-            code = """// Coroutine timer managing smart model lifecycle in ViewModel
-private fun scheduleModelRelease(timeoutMs: Long) {
-    modelReleaseJob?.cancel()
-    modelReleaseJob = viewModelScope.launch {
+            code = """// Coroutine timer managing smart model lifecycle in SueViewModel
+private fun startIdleReleaseTimer(timeoutMs: Long = IDLE_RELEASE_TIMEOUT_MS) {
+    idleReleaseJob?.cancel()
+    idleReleaseJob = viewModelScope.launch {
         delay(timeoutMs)
         inferenceRepository.release()
-        _uiState.update { it.copy(isModelLoaded = false) }
     }
 }""",
             language = "Kotlin"

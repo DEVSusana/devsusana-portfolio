@@ -28,7 +28,7 @@ fun BuildingHomeTutorProPage() {
 
         ArticleParagraph("HomeTutorPro is a production-grade application featuring:")
 
-        BulletItem("Feature Modularization:", "Strict independent modules for students, schedule, finance, and shared resources.")
+        BulletItem("Layered Clean Architecture:", "Strict 3-tier separation (Domain, Data, Presentation) ensuring zero framework leakage into core business logic.")
         BulletItem("Offline-First Persistence:", "Room Database as single source of truth with complex relational queries.")
         BulletItem("Unidirectional Data Flow (UDF):", "Jetpack Compose with strict ViewModel state machines.")
         BulletItem("On-Device AI Inference:", "Google MediaPipe GenAI and Gemma running directly on device silicon.")
@@ -112,7 +112,7 @@ fun BuildingHomeTutorProPageEs() {
 
         ArticleParagraph("HomeTutorPro es un proyecto de nivel productivo que incorpora:")
 
-        BulletItem("Modularización Estricta:", "Módulos independientes por funcionalidad (estudiantes, agenda, finanzas y recursos compartidos).")
+        BulletItem("Clean Architecture Rigurosa:", "Separación estricta en 3 capas (Dominio, Datos, Presentación) garantizando cero dependencias del framework en la lógica de negocio.")
         BulletItem("Persistencia Offline-First:", "Base de datos Room como única fuente de verdad con consultas relacionales complejas.")
         BulletItem("Flujo Unidireccional (UDF):", "Jetpack Compose con máquinas de estado rigurosas en ViewModels.")
         BulletItem("IA en el Dispositivo:", "Inferencia local mediante Google MediaPipe GenAI y modelos Gemma sobre el hardware del terminal.")

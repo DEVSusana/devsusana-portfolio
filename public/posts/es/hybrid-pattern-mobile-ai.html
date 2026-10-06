@@ -177,22 +177,31 @@
            <div class="kobweb-box kobweb-align-top-start" style="width: 100%; padding: 1.25rem; overflow-x: auto;">
             <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(226, 232, 240);"><code>// Ejemplo: Evaluación determinista de colisiones en la capa de dominio
 class SaveScheduleExceptionUseCase @Inject constructor(
-    private val scheduleRepository: ScheduleRepository
-) {
-    suspend operator fun invoke(exception: ScheduleException): Result&lt;Unit&gt; {
-        val existingCollisions = scheduleRepository.getOverlappingSlots(
-            date = exception.date,
-            startTime = exception.startTime,
-            endTime = exception.endTime
-        )
-        if (existingCollisions.isNotEmpty()) {
-            val conflictName = existingCollisions.first().studentName
-            return Result.failure(
-                ScheduleCollisionException(conflictingStudent = conflictName)
-            )
+    private val repository: ScheduleExceptionRepository,
+    private val studentRepository: StudentRepository
+) : ISaveScheduleExceptionUseCase {
+
+    override suspend operator fun invoke(
+        professorId: String,
+        studentId: String,
+        exception: ScheduleException
+    ): Result&lt;Unit, DomainError&gt; {
+        val allSchedules = studentRepository.getAllSchedules(professorId).first()
+        
+        // Comprobación determinista de colisiones en &lt; 5 ms
+        for (existing in allSchedules) {
+            if (isTimeOverlap(exception.newStartTime, exception.newEndTime, existing.startTime, existing.endTime)) {
+                val studentName = studentRepository.getStudentById(existing.studentId)?.name ?: "Alumno"
+                return Result.Error(
+                    DomainError.ConflictingStudent(
+                        studentName = studentName,
+                        time = "${existing.startTime} - ${existing.endTime}"
+                    )
+                )
+            }
         }
-        scheduleRepository.insertException(exception)
-        return Result.success(Unit)
+        repository.saveException(professorId, studentId, exception)
+        return Result.Success(Unit)
     }
 }</code></pre>
            </div>

@@ -57,24 +57,33 @@ fun HybridPatternMobileAiPage() {
         BulletItem("Strict Schedule Collision Prevention:", "When rescheduling or booking extra lessons, SaveScheduleExceptionUseCase validates overlaps across existing classes, existing exceptions, and travel buffers. If a conflict occurs, mutation is blocked, and the tutor is immediately informed.")
 
         CodeSnippet(
-            code = """// Example: Deterministic conflict evaluation in Domain Layer
+            code = """// Example: Deterministic collision evaluation in Domain Layer
 class SaveScheduleExceptionUseCase @Inject constructor(
-    private val scheduleRepository: ScheduleRepository
-) {
-    suspend operator fun invoke(exception: ScheduleException): Result<Unit> {
-        val existingCollisions = scheduleRepository.getOverlappingSlots(
-            date = exception.date,
-            startTime = exception.startTime,
-            endTime = exception.endTime
-        )
-        if (existingCollisions.isNotEmpty()) {
-            val conflictName = existingCollisions.first().studentName
-            return Result.failure(
-                ScheduleCollisionException(conflictingStudent = conflictName)
-            )
+    private val repository: ScheduleExceptionRepository,
+    private val studentRepository: StudentRepository
+) : ISaveScheduleExceptionUseCase {
+
+    override suspend operator fun invoke(
+        professorId: String,
+        studentId: String,
+        exception: ScheduleException
+    ): Result<Unit, DomainError> {
+        val allSchedules = studentRepository.getAllSchedules(professorId).first()
+        
+        // Fast-path deterministic collision check in < 5 ms
+        for (existing in allSchedules) {
+            if (isTimeOverlap(exception.newStartTime, exception.newEndTime, existing.startTime, existing.endTime)) {
+                val studentName = studentRepository.getStudentById(existing.studentId)?.name ?: "Student"
+                return Result.Error(
+                    DomainError.ConflictingStudent(
+                        studentName = studentName,
+                        time = "${'$'}{existing.startTime} - ${'$'}{existing.endTime}"
+                    )
+                )
+            }
         }
-        scheduleRepository.insertException(exception)
-        return Result.success(Unit)
+        repository.saveException(professorId, studentId, exception)
+        return Result.Success(Unit)
     }
 }""",
             language = "Kotlin"

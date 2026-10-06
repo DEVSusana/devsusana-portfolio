@@ -15,7 +15,7 @@ object LocalProjectsData {
             HomeTutorPro was designed from the ground up as a resilient, real-world productivity system.
             It tackles the friction private tutors face every day: navigating between locations, managing multi-tier pricing,
             logging offline attendance in low-connectivity areas, and sharing class notes.
-            Built with strict feature modularization, offline-first persistence, and supported by a custom multi-agent AI audit suite.
+            Built with strict Clean Architecture (Domain, Data, Presentation), offline-first Room persistence, and supported by a custom multi-agent AI audit suite.
         """.trimIndent(),
         iconPath = "/images/hometutor/ic_app_icon.png",
         bannerPath = "/images/hometutor/feature_graphic.png",
@@ -40,7 +40,7 @@ object LocalProjectsData {
         playStoreUrl = null,
         isFeatured = true,
         architectureHighlights = listOf(
-            "Feature-Driven Modularization: Independent feature modules for students, schedule, finance, and materials.",
+            "Layered Clean Architecture: Strict separation of concerns across Domain (pure Kotlin), Data, and Presentation with MVVM and UDF.",
             "Offline-First Design: Room database as the single source of truth with background synchronization.",
             "Type-Safe Navigation: Sealed hierarchy for type-safe route destinations across Compose screens.",
             "Agentic AI Verification: Local Gemini-powered audit orchestrator checking architecture rules, KDocs, security, and test skeletons."

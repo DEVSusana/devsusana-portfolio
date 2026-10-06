@@ -9,7 +9,7 @@ object ExperienceData {
     val careerSummary = """
         Senior Android Engineer and Tech Lead with 7+ years of experience building and maintaining
         production mobile systems in demanding environments like banking and high-scale consumer products.
-        Specialized in Kotlin, Jetpack Compose, modular architectures, and legacy system recovery.
+        Specialized in Kotlin, Jetpack Compose, robust Clean Architecture, and legacy system recovery.
         Pioneering practical Agentic Programming workflows that integrate AI agents directly into
         daily mobile development to boost code quality, consistency, and automated architectural audits.
     """.trimIndent()
@@ -22,7 +22,7 @@ object ExperienceData {
         "Dependency Injection (Hilt & Koin)",
         "Room Database & Offline-First",
         "Agentic AI Development (Gemini API)",
-        "Modularization & Architecture Governance",
+        "Clean Architecture & Code Governance",
         "Legacy Codebase Modernization",
         "Unit & Instrumented Testing (JUnit, MockK, Turbine)",
         "CI/CD with GitHub Actions & Fastlane",
@@ -36,7 +36,7 @@ object ExperienceData {
             period = "2018 - Present (7+ Years)",
             summary = "Leading architectural decisions, legacy migration to modern Kotlin/Compose, and building resilient mobile applications.",
             highlights = listOf(
-                "Spearheaded modernization of legacy codebases into modular Clean Architecture with Jetpack Compose.",
+                "Spearheaded modernization of legacy codebases into robust Clean Architecture with Jetpack Compose.",
                 "Designed offline-first local data persistence pipelines ensuring zero data loss in unstable network conditions.",
                 "Established automated code quality standards and engineering guidelines across mobile teams.",
                 "Mentored mid and junior engineers in asynchronous programming, coroutines, and reactive state management."

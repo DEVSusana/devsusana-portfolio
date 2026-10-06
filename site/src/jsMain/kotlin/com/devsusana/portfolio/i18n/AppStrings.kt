@@ -98,7 +98,7 @@ val EnglishStrings = AppStrings(
 
     heroTitle = "Susana Córdoba — Senior Android Engineer & Tech Lead",
     heroTagline = "High-Impact Android Architecture & Agentic AI Systems",
-    heroSubtitle = "7+ years of experience engineering robust mobile systems in high-demand environments (banking & consumer apps). Specialized in Kotlin, Jetpack Compose, modular Clean Architecture, legacy modernization, and autonomous AI-driven workflows.",
+    heroSubtitle = "7+ years of experience engineering robust mobile systems in high-demand environments (banking & consumer apps). Specialized in Kotlin, Jetpack Compose, Clean Architecture (MVVM/UDF), legacy modernization, and autonomous AI-driven workflows.",
     heroCtaHomeTutor = "Explore HomeTutorPro 📱",
     heroCtaAgentic = "My Agentic AI Journey 🤖",
 
@@ -106,10 +106,10 @@ val EnglishStrings = AppStrings(
     htpSubtitle = "Mobile Productivity for Private In-Home Tutors",
     htpDescription = "A production-grade Android application engineered with Clean Architecture and Jetpack Compose, designed to solve scheduling, finance, and student tracking for mobile tutors.",
     htpWhyTitle = "🧠 Why This Project Exists",
-    htpWhyText = "HomeTutorPro is not a toy demo. It exists to model realistic, production-grade Android architecture, explore clean vertical feature modularization, and solve actual everyday friction for mobile private tutors traveling between student homes.",
+    htpWhyText = "HomeTutorPro is not a toy demo. It exists to model realistic, production-grade Android architecture, implement rigorous layered Clean Architecture with offline-first persistence, and solve actual everyday friction for mobile private tutors traveling between student homes.",
     htpArchitecturePillarsTitle = "🏗️ Architecture Pillars",
     htpArchitectureHighlights = listOf(
-        "Feature-Driven Modularization: Independent feature modules for students, schedule, finance, and materials.",
+        "Layered Clean Architecture: Strict separation of concerns across Domain (pure Kotlin), Data, and Presentation with MVVM and UDF.",
         "Offline-First Design: Room database as the single source of truth with background synchronization.",
         "Type-Safe Navigation: Sealed hierarchy for type-safe route destinations across Compose screens.",
         "Agentic AI Verification: Local Gemini-powered audit orchestrator checking architecture rules, KDocs, security, and test skeletons."
@@ -148,7 +148,7 @@ val EnglishStrings = AppStrings(
 
     expEyebrow = "TRACK RECORD & EXPERTISE",
     expTitle = "Professional Experience & Technical Leadership",
-    expSummary = "Senior Android Engineer and Tech Lead with 7+ years of experience building and maintaining production mobile systems in demanding environments like banking and high-scale consumer products. Specialized in Kotlin, Jetpack Compose, modular architectures, and legacy system recovery. Pioneering practical Agentic Programming workflows that integrate AI agents directly into daily mobile development to boost code quality, consistency, and automated architectural audits.",
+    expSummary = "Senior Android Engineer and Tech Lead with 7+ years of experience building and maintaining production mobile systems in demanding environments like banking and high-scale consumer products. Specialized in Kotlin, Jetpack Compose, robust Clean Architecture, and legacy system recovery. Pioneering practical Agentic Programming workflows that integrate AI agents directly into daily mobile development to boost code quality, consistency, and automated architectural audits.",
     expCapabilitiesTitle = "🛠 Core Technical Capabilities",
     expMilestones = listOf(
         MilestoneStrings(
@@ -157,7 +157,7 @@ val EnglishStrings = AppStrings(
             period = "2018 - Present (7+ Years)",
             summary = "Leading architectural decisions, legacy migration to modern Kotlin/Compose, and building resilient mobile applications.",
             highlights = listOf(
-                "Spearheaded modernization of legacy codebases into modular Clean Architecture with Jetpack Compose.",
+                "Spearheaded modernization of legacy codebases into robust Clean Architecture with Jetpack Compose.",
                 "Designed offline-first local data persistence pipelines ensuring zero data loss in unstable network conditions.",
                 "Established automated code quality standards and engineering guidelines across mobile teams.",
                 "Mentored mid and junior engineers in asynchronous programming, coroutines, and reactive state management."
@@ -232,7 +232,7 @@ val SpanishStrings = AppStrings(
 
     heroTitle = "Susana Córdoba — Senior Android Engineer & Tech Lead",
     heroTagline = "Arquitectura Android de Alto Impacto & Sistemas con IA Agéntica",
-    heroSubtitle = "Más de 7 años de experiencia diseñando sistemas móviles robustos en entornos de alta exigencia (banca y aplicaciones de consumo masivo). Especializada en Kotlin, Jetpack Compose, arquitecturas modulares, modernización de código legacy y desarrollo agéntico con IA.",
+    heroSubtitle = "Más de 7 años de experiencia diseñando sistemas móviles robustos en entornos de alta exigencia (banca y aplicaciones de consumo masivo). Especializada en Kotlin, Jetpack Compose, Clean Architecture (MVVM/UDF), modernización de código legacy y desarrollo agéntico con IA.",
     heroCtaHomeTutor = "Ver HomeTutorPro 📱",
     heroCtaAgentic = "Mi Camino en IA Agéntica 🤖",
 
@@ -240,10 +240,10 @@ val SpanishStrings = AppStrings(
     htpSubtitle = "Productividad Móvil para Profesores Particulares a Domicilio",
     htpDescription = "Aplicación Android orientada a producción diseñada con Clean Architecture y Jetpack Compose, pensada para resolver la gestión de horarios, finanzas y seguimiento de alumnos para profesores itinerantes.",
     htpWhyTitle = "🧠 Por Qué Existe Este Proyecto",
-    htpWhyText = "HomeTutorPro no es una maqueta de juguete. Nació para modelar una arquitectura Android real y escalable, explorar la modularización limpia por funcionalidades y resolver los problemas diarios de los profesores que se desplazan continuamente entre domicilios.",
+    htpWhyText = "HomeTutorPro no es una maqueta de juguete. Nació para modelar una arquitectura Android real y escalable, implementar Clean Architecture rigurosa con persistencia offline-first y resolver los problemas diarios de los profesores que se desplazan continuamente entre domicilios.",
     htpArchitecturePillarsTitle = "🏗️ Pilares de Arquitectura",
     htpArchitectureHighlights = listOf(
-        "Modularización por Features: Módulos independientes para estudiantes, agenda, finanzas y recursos educativos.",
+        "Clean Architecture en 3 Capas: Separación estricta entre Dominio (Kotlin puro sin SDK de Android), Capa de Datos (Room/Offline-First) y Presentación reactiva con MVVM y UDF.",
         "Diseño Offline-First: Base de datos Room como única fuente de la verdad con sincronización en segundo plano.",
         "Navegación Type-Safe: Jerarquía sellada (sealed types) para rutas y destinos totalmente seguros en Jetpack Compose.",
         "Verificación Agéntica con IA: Orquestador local con Gemini para validar reglas arquitectónicas, KDocs, seguridad y esqueletos de test."
@@ -282,7 +282,7 @@ val SpanishStrings = AppStrings(
 
     expEyebrow = "TRAYECTORIA Y ESPECIALIZACIÓN",
     expTitle = "Experiencia Profesional y Liderazgo Técnico",
-    expSummary = "Senior Android Engineer y Tech Lead con más de 7 años de experiencia desarrollando y manteniendo sistemas móviles en producción dentro de entornos de alta exigencia como el sector bancario y productos de consumo a gran escala. Especializada en Kotlin, Jetpack Compose, arquitecturas modulares y rescate de sistemas legacy. Pionera en flujos de trabajo de Programación Agéntica que integran agentes de IA en el desarrollo diario para elevar la calidad del código, la consistencia y la auditoría arquitectónica automatizada.",
+    expSummary = "Senior Android Engineer y Tech Lead con más de 7 años de experiencia desarrollando y manteniendo sistemas móviles en producción dentro de entornos de alta exigencia como el sector bancario y productos de consumo a gran escala. Especializada en Kotlin, Jetpack Compose, Clean Architecture robusta y rescate de sistemas legacy. Pionera en flujos de trabajo de Programación Agéntica que integran agentes de IA en el desarrollo diario para elevar la calidad del código, la consistencia y la auditoría arquitectónica automatizada.",
     expCapabilitiesTitle = "🛠 Capacidades Técnicas Principales",
     expMilestones = listOf(
         MilestoneStrings(
@@ -291,7 +291,7 @@ val SpanishStrings = AppStrings(
             period = "2018 - Presente (+7 años)",
             summary = "Liderazgo en decisiones de arquitectura, migración de sistemas legacy a Kotlin/Compose moderno y desarrollo de aplicaciones móviles resilientes.",
             highlights = listOf(
-                "Lideré la modernización de bases de código legacy hacia Clean Architecture modular con Jetpack Compose.",
+                "Lideré la modernización de bases de código legacy hacia Clean Architecture robusta con Jetpack Compose.",
                 "Diseñé pipelines de persistencia local offline-first garantizando cero pérdidas de datos en condiciones de conectividad inestable.",
                 "Establecí estándares automatizados de calidad de código y guías de ingeniería para equipos móviles.",
                 "Mentoría a desarrolladores mid y junior en programación asíncrona, corrutinas y gestión de estado reactivo."
