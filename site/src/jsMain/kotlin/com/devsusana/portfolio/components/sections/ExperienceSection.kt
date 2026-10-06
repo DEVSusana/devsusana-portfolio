@@ -53,7 +53,7 @@ fun ExperienceSection(modifier: Modifier = Modifier) {
                     text = strings.expTitle,
                     modifier = Modifier
                         .color(SitePalette.textPrimary(colorMode))
-                        .fontSize(2.cssRem)
+                        .styleModifier { property("font-size", "clamp(1.4rem, 4.5vw, 2rem)") }
                         .fontWeight(FontWeight.Bold)
                 )
             }
@@ -113,18 +113,29 @@ fun ExperienceSection(modifier: Modifier = Modifier) {
                         .backgroundColor(SitePalette.surface(colorMode))
                         .borderRadius(12.px)
                         .border(1.px, org.jetbrains.compose.web.css.LineStyle.Solid, SitePalette.surfaceBorder(colorMode))
-                        .padding(1.5.cssRem)
+                        .styleModifier {
+                            property("padding", "clamp(1rem, 2.5vw, 1.5rem)")
+                        }
                 ) {
                     Column(
                         modifier = Modifier.fillMaxWidth(),
                         verticalArrangement = Arrangement.spacedBy(0.75.cssRem)
                     ) {
                         Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .styleModifier {
+                                    property("flex-wrap", "wrap")
+                                    property("justify-content", "space-between")
+                                    property("align-items", "flex-start")
+                                    property("gap", "0.5rem")
+                                }
                         ) {
-                            Column {
+                            Column(
+                                modifier = Modifier.styleModifier {
+                                    property("flex", "1 1 200px")
+                                }
+                            ) {
                                 SpanText(
                                     text = milestone.role,
                                     modifier = Modifier
@@ -145,6 +156,9 @@ fun ExperienceSection(modifier: Modifier = Modifier) {
                                 modifier = Modifier
                                     .color(SitePalette.textSecondary(colorMode))
                                     .fontSize(0.85.cssRem)
+                                    .styleModifier {
+                                        property("white-space", "nowrap")
+                                    }
                             )
                         }
 

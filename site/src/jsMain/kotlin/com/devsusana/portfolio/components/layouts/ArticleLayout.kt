@@ -13,6 +13,7 @@ import com.varabyte.kobweb.compose.ui.Alignment
 import com.varabyte.kobweb.compose.ui.Modifier
 import com.varabyte.kobweb.compose.ui.graphics.Color
 import com.varabyte.kobweb.compose.ui.modifiers.*
+import com.varabyte.kobweb.compose.ui.styleModifier
 import com.varabyte.kobweb.core.layout.Layout
 import com.varabyte.kobweb.silk.components.navigation.Link
 import com.varabyte.kobweb.silk.components.navigation.UncoloredLinkVariant
@@ -88,7 +89,9 @@ fun ArticleLayout(content: @Composable () -> Unit) {
                     .fillMaxWidth()
                     .minWidth(0.px)
                     .borderRadius(16.px)
-                    .padding(leftRight = 2.cssRem, top = 1.5.cssRem, bottom = 2.5.cssRem)
+                    .styleModifier {
+                        property("padding", "clamp(1rem, 3vw, 2rem)")
+                    }
                     .classNames("article-wrapper", "article-content", if (colorMode.isDark) "theme-dark" else "theme-light")
             ) {
                 Column(

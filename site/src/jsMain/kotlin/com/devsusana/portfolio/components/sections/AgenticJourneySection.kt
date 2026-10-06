@@ -56,7 +56,7 @@ fun AgenticJourneySection(modifier: Modifier = Modifier) {
                     text = strings.agenticTitle,
                     modifier = Modifier
                         .color(SitePalette.textPrimary(colorMode))
-                        .fontSize(2.cssRem)
+                        .styleModifier { property("font-size", "clamp(1.4rem, 4.5vw, 2rem)") }
                         .fontWeight(FontWeight.Bold)
                 )
             }
@@ -71,41 +71,48 @@ fun AgenticJourneySection(modifier: Modifier = Modifier) {
             }
         }
 
-        // Three Core Pillars of Agentic Engineering
+        // Three Core Pillars of Agentic Engineering (responsive grid: stacked on mobile, 3 columns on desktop)
         Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(1.cssRem)
+            modifier = Modifier
+                .fillMaxWidth()
+                .styleModifier {
+                    property("display", "grid")
+                    property("grid-template-columns", "repeat(auto-fit, minmax(min(100%, 280px), 1fr))")
+                    property("gap", "1rem")
+                }
         ) {
             AgenticPillarCard(
                 title = strings.agenticPillar1Title,
                 description = strings.agenticPillar1Desc,
                 colorMode = colorMode,
-                modifier = Modifier.fillMaxWidth(33.3.percent)
+                modifier = Modifier.fillMaxWidth()
             )
 
             AgenticPillarCard(
                 title = strings.agenticPillar2Title,
                 description = strings.agenticPillar2Desc,
                 colorMode = colorMode,
-                modifier = Modifier.fillMaxWidth(33.3.percent)
+                modifier = Modifier.fillMaxWidth()
             )
 
             AgenticPillarCard(
                 title = strings.agenticPillar3Title,
                 description = strings.agenticPillar3Desc,
                 colorMode = colorMode,
-                modifier = Modifier.fillMaxWidth(33.3.percent)
+                modifier = Modifier.fillMaxWidth()
             )
         }
 
-        // Practical Takeaways Box
+        // Practical Takeaways Box with fluid padding
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .backgroundColor(SitePalette.surface(colorMode))
                 .borderRadius(16.px)
                 .border(1.px, org.jetbrains.compose.web.css.LineStyle.Solid, SitePalette.surfaceBorder(colorMode))
-                .padding(2.cssRem)
+                .styleModifier {
+                    property("padding", "clamp(1.2rem, 3vw, 2rem)")
+                }
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(1.cssRem)) {
                 H3 {
@@ -127,7 +134,12 @@ fun AgenticJourneySection(modifier: Modifier = Modifier) {
 
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(0.5.cssRem),
-                    modifier = Modifier.padding(top = 0.5.cssRem)
+                    modifier = Modifier
+                        .padding(top = 0.5.cssRem)
+                        .styleModifier {
+                            property("flex-wrap", "wrap")
+                            property("gap", "0.5rem")
+                        }
                 ) {
                     TechBadge("Gemini 2.0 / 3.0", highlight = true)
                     TechBadge("Prompt Engineering")

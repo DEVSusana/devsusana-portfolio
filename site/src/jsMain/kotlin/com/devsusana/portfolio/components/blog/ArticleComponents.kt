@@ -102,8 +102,8 @@ fun ArticleScaffold(
                     .backgroundColor(SitePalette.surface(colorMode))
                     .borderRadius(16.px)
                     .border(1.px, LineStyle.Solid, SitePalette.surfaceBorder(colorMode))
-                    .padding(leftRight = 2.25.cssRem, top = 2.cssRem, bottom = 3.cssRem)
                     .styleModifier {
+                        property("padding", "clamp(1rem, 3vw, 2.25rem)")
                         property(
                             "box-shadow",
                             if (colorMode.isDark) "0 10px 30px -10px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.3)"
@@ -130,13 +130,13 @@ fun ArticleScaffold(
                         )
                     }
 
-                    // H1 Title
+                    // H1 Title with responsive fluid typography
                     H1 {
                         SpanText(
                             text = title,
                             modifier = Modifier
                                 .color(SitePalette.textPrimary(colorMode))
-                                .fontSize(2.15.cssRem)
+                                .styleModifier { property("font-size", "clamp(1.35rem, 4.5vw, 2.15rem)") }
                                 .fontWeight(FontWeight.Bold)
                                 .lineHeight(1.25)
                         )
@@ -184,7 +184,7 @@ fun ArticleSectionHeader(title: String) {
                 text = title,
                 modifier = Modifier
                     .color(SitePalette.textPrimary(colorMode))
-                    .fontSize(1.45.cssRem)
+                    .styleModifier { property("font-size", "clamp(1.2rem, 3.5vw, 1.45rem)") }
                     .fontWeight(FontWeight.Bold)
                     .lineHeight(1.35)
             )

@@ -66,28 +66,33 @@ fun HeroSection(modifier: Modifier = Modifier) {
             }
         }
 
-        // Main Title (H1 for SEO) - Tamaño ajustado a 1.85rem para evitar saltos de línea antiestéticos con gradiente moderno
-        H1 {
+        // Main Title (H1 for SEO) - Fluid responsive typography
+        H1(attrs = {
+            style {
+                property("text-align", "center")
+                property("margin", "0")
+            }
+        }) {
             SpanText(
                 text = "Susana Córdoba",
                 modifier = Modifier
                     .color(SitePalette.textPrimary(colorMode))
-                    .fontSize(1.85.cssRem)
+                    .styleModifier { property("font-size", "clamp(1.35rem, 4.5vw, 1.85rem)") }
                     .fontWeight(FontWeight.ExtraBold)
             )
             SpanText(
                 text = " — ",
                 modifier = Modifier
                     .color(SitePalette.androidGreen)
-                    .fontSize(1.85.cssRem)
+                    .styleModifier { property("font-size", "clamp(1.35rem, 4.5vw, 1.85rem)") }
                     .fontWeight(FontWeight.Bold)
             )
             SpanText(
                 text = "Senior Android Engineer & Tech Lead",
                 modifier = Modifier
-                    .fontSize(1.85.cssRem)
                     .fontWeight(FontWeight.ExtraBold)
                     .styleModifier {
+                        property("font-size", "clamp(1.35rem, 4.5vw, 1.85rem)")
                         property("background", "linear-gradient(135deg, #3DDC84 0%, #38BDF8 100%)")
                         property("-webkit-background-clip", "text")
                         property("-webkit-text-fill-color", "transparent")
@@ -101,7 +106,7 @@ fun HeroSection(modifier: Modifier = Modifier) {
                 text = strings.heroSubtitle,
                 modifier = Modifier
                     .color(SitePalette.textSecondary(colorMode))
-                    .fontSize(1.05.cssRem)
+                    .styleModifier { property("font-size", "clamp(0.95rem, 2.5vw, 1.05rem)") }
                     .maxWidth(750.px)
                     .textAlign(com.varabyte.kobweb.compose.css.TextAlign.Center)
                     .lineHeight(1.65.cssRem)
@@ -128,10 +133,16 @@ fun HeroSection(modifier: Modifier = Modifier) {
             TechBadge("Offline-First")
         }
 
-        // Action Buttons
+        // Action Buttons with responsive wrap
         Row(
-            modifier = Modifier.padding(top = 0.5.cssRem),
-            horizontalArrangement = Arrangement.spacedBy(1.cssRem),
+            modifier = Modifier
+                .padding(top = 0.5.cssRem)
+                .styleModifier {
+                    property("flex-wrap", "wrap")
+                    property("justify-content", "center")
+                    property("gap", "0.75rem")
+                },
+            horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically
         ) {
             Link(

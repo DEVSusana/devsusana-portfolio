@@ -60,7 +60,7 @@ fun ProjectsSection(modifier: Modifier = Modifier) {
                     text = "${project.title} — ${strings.htpSubtitle}",
                     modifier = Modifier
                         .color(SitePalette.textPrimary(colorMode))
-                        .fontSize(2.cssRem)
+                        .styleModifier { property("font-size", "clamp(1.4rem, 4.5vw, 2rem)") }
                         .fontWeight(FontWeight.Bold)
                 )
             }
@@ -75,24 +75,31 @@ fun ProjectsSection(modifier: Modifier = Modifier) {
             }
         }
 
-        // Tags
+        // Tags with flexible wrap
         Row(
             horizontalArrangement = Arrangement.spacedBy(0.5.cssRem),
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier
+                .fillMaxWidth()
+                .styleModifier {
+                    property("flex-wrap", "wrap")
+                    property("gap", "0.5rem")
+                }
         ) {
             project.tags.forEach { tag ->
                 TechBadge(text = tag, highlight = tag.contains("Compose") || tag.contains("Clean") || tag.contains("Agentic"))
             }
         }
 
-        // Main Card / Details Container
+        // Main Card / Details Container with fluid padding
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .backgroundColor(SitePalette.surface(colorMode))
                 .borderRadius(16.px)
                 .border(1.px, org.jetbrains.compose.web.css.LineStyle.Solid, SitePalette.surfaceBorder(colorMode))
-                .padding(2.cssRem)
+                .styleModifier {
+                    property("padding", "clamp(1rem, 3vw, 2rem)")
+                }
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(1.5.cssRem)) {
                 // Banner Image
@@ -123,14 +130,19 @@ fun ProjectsSection(modifier: Modifier = Modifier) {
                     )
                 }
 
-                // Architecture & Features Two-Column Summary
+                // Architecture & Features Summary (responsive grid: stacked on mobile, 2 columns on desktop)
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(2.cssRem)
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .styleModifier {
+                            property("display", "grid")
+                            property("grid-template-columns", "repeat(auto-fit, minmax(min(100%, 320px), 1fr))")
+                            property("gap", "2rem")
+                        }
                 ) {
                     // Architecture Highlights
                     Column(
-                        modifier = Modifier.fillMaxWidth(50.percent),
+                        modifier = Modifier.fillMaxWidth(),
                         verticalArrangement = Arrangement.spacedBy(0.5.cssRem)
                     ) {
                         H3 {
@@ -155,7 +167,7 @@ fun ProjectsSection(modifier: Modifier = Modifier) {
 
                     // Key Features
                     Column(
-                        modifier = Modifier.fillMaxWidth(50.percent),
+                        modifier = Modifier.fillMaxWidth(),
                         verticalArrangement = Arrangement.spacedBy(0.5.cssRem)
                     ) {
                         H3 {

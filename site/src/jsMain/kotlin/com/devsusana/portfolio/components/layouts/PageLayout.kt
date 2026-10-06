@@ -57,7 +57,12 @@ fun PageLayout(
             modifier = Modifier
                 .fillMaxWidth()
                 .maxWidth(1120.px)
-                .padding(leftRight = 1.5.cssRem, topBottom = 2.cssRem),
+                .styleModifier {
+                    property("padding-left", "clamp(0.75rem, 3vw, 1.5rem)")
+                    property("padding-right", "clamp(0.75rem, 3vw, 1.5rem)")
+                    property("padding-top", "1.5rem")
+                    property("padding-bottom", "2rem")
+                },
             contentAlignment = Alignment.TopCenter
         ) {
             content()
@@ -76,8 +81,18 @@ private fun NavigationBar() {
     val strings = rememberStrings()
 
     var activeSection by remember { mutableStateOf("home") }
+    var isMobileMenuOpen by remember { mutableStateOf(false) }
+    var isMobile by remember { mutableStateOf(false) }
 
     DisposableEffect(Unit) {
+        val checkDimensions: () -> Unit = {
+            try {
+                val width = js("window.innerWidth || document.documentElement.clientWidth || 0") as Int
+                isMobile = width < 860
+            } catch (_: Throwable) {}
+        }
+        checkDimensions()
+
         val onScroll: (dynamic) -> Unit = {
             try {
                 val scrollY = js("window.scrollY || window.pageYOffset || 0") as Double
@@ -109,21 +124,27 @@ private fun NavigationBar() {
             } catch (_: Throwable) {}
         }
 
+        val onResize: (dynamic) -> Unit = {
+            checkDimensions()
+        }
+
         try {
             kotlinx.browser.window.addEventListener("scroll", onScroll)
+            kotlinx.browser.window.addEventListener("resize", onResize)
             onScroll(null)
         } catch (_: Throwable) {}
 
         onDispose {
             try {
                 kotlinx.browser.window.removeEventListener("scroll", onScroll)
+                kotlinx.browser.window.removeEventListener("resize", onResize)
             } catch (_: Throwable) {}
         }
     }
 
     val navBg = when (colorMode) {
-        ColorMode.LIGHT -> com.varabyte.kobweb.compose.ui.graphics.Color.rgba(255, 255, 255, 0.85f)
-        ColorMode.DARK -> com.varabyte.kobweb.compose.ui.graphics.Color.rgba(30, 41, 59, 0.85f)
+        ColorMode.LIGHT -> com.varabyte.kobweb.compose.ui.graphics.Color.rgba(255, 255, 255, 0.88f)
+        ColorMode.DARK -> com.varabyte.kobweb.compose.ui.graphics.Color.rgba(30, 41, 59, 0.88f)
     }
 
     Box(
@@ -136,155 +157,298 @@ private fun NavigationBar() {
             .styleModifier {
                 property("backdrop-filter", "blur(12px)")
                 property("-webkit-backdrop-filter", "blur(12px)")
+                property("padding-left", "clamp(0.75rem, 2.5vw, 1.5rem)")
+                property("padding-right", "clamp(0.75rem, 2.5vw, 1.5rem)")
+                property("padding-top", "0.75rem")
+                property("padding-bottom", "0.75rem")
             }
-            .borderBottom(1.px, org.jetbrains.compose.web.css.LineStyle.Solid, SitePalette.surfaceBorder(colorMode))
-            .padding(leftRight = 2.cssRem, topBottom = 1.cssRem),
+            .borderBottom(1.px, org.jetbrains.compose.web.css.LineStyle.Solid, SitePalette.surfaceBorder(colorMode)),
         contentAlignment = Alignment.Center
     ) {
-        Row(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .maxWidth(1120.px),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Brand Logo / Home link with smooth scroll to top
-            Link(
-                path = "/#home",
-                variant = UndecoratedLinkVariant.then(UncoloredLinkVariant),
-                modifier = Modifier
-                    .cursor(Cursor.Pointer)
-                    .onClick {
-                        try {
-                            if (kotlinx.browser.window.location.pathname != "/") {
-                                kotlinx.browser.window.location.href = "/#home"
-                            } else {
-                                js("window.scrollTo({ top: 0, behavior: 'smooth' })")
-                            }
-                        } catch (_: Throwable) {}
-                        activeSection = "home"
-                    }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(0.5.cssRem)
+                // Brand Logo / Home link with smooth scroll to top
+                Link(
+                    path = "/#home",
+                    variant = UndecoratedLinkVariant.then(UncoloredLinkVariant),
+                    modifier = Modifier
+                        .cursor(Cursor.Pointer)
+                        .onClick {
+                            try {
+                                if (kotlinx.browser.window.location.pathname != "/") {
+                                    kotlinx.browser.window.location.href = "/#home"
+                                } else {
+                                    js("window.scrollTo({ top: 0, behavior: 'smooth' })")
+                                }
+                            } catch (_: Throwable) {}
+                            activeSection = "home"
+                            isMobileMenuOpen = false
+                        }
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .size(36.px)
-                            .borderRadius(8.px)
-                            .backgroundColor(SitePalette.androidGreen),
-                        contentAlignment = Alignment.Center
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(0.5.cssRem)
                     ) {
-                        SpanText(
-                            text = "S",
+                        Box(
                             modifier = Modifier
-                                .color(com.varabyte.kobweb.compose.ui.graphics.Color.rgb(0x0F, 0x17, 0x2A))
-                                .fontWeight(FontWeight.Bold)
-                                .fontSize(1.2.cssRem)
-                        )
+                                .size(34.px)
+                                .borderRadius(8.px)
+                                .backgroundColor(SitePalette.androidGreen),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            SpanText(
+                                text = "S",
+                                modifier = Modifier
+                                    .color(com.varabyte.kobweb.compose.ui.graphics.Color.rgb(0x0F, 0x17, 0x2A))
+                                    .fontWeight(FontWeight.Bold)
+                                    .fontSize(1.1.cssRem)
+                            )
+                        }
+                        Column {
+                            SpanText(
+                                text = "Susana Córdoba",
+                                modifier = Modifier
+                                    .color(SitePalette.textPrimary(colorMode))
+                                    .fontWeight(FontWeight.Bold)
+                                    .fontSize(1.cssRem)
+                            )
+                            SpanText(
+                                text = strings.navRole,
+                                modifier = Modifier
+                                    .color(SitePalette.textSecondary(colorMode))
+                                    .fontSize(0.72.cssRem)
+                            )
+                        }
                     }
-                    Column {
-                        SpanText(
-                            text = "Susana Córdoba",
-                            modifier = Modifier
-                                .color(SitePalette.textPrimary(colorMode))
-                                .fontWeight(FontWeight.Bold)
-                                .fontSize(1.05.cssRem)
+                }
+
+                if (!isMobile) {
+                    // Desktop Navigation Links
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(0.85.cssRem),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        NavLinkItem(
+                            label = strings.navHome,
+                            path = "/#home",
+                            isActive = activeSection == "home" && kotlinx.browser.window.location.pathname == "/",
+                            onClick = {
+                                try {
+                                    if (kotlinx.browser.window.location.pathname != "/") {
+                                        kotlinx.browser.window.location.href = "/#home"
+                                    } else {
+                                        js("window.scrollTo({ top: 0, behavior: 'smooth' })")
+                                    }
+                                } catch (_: Throwable) {}
+                                activeSection = "home"
+                            }
                         )
-                        SpanText(
-                            text = strings.navRole,
-                            modifier = Modifier
-                                .color(SitePalette.textSecondary(colorMode))
-                                .fontSize(0.75.cssRem)
+                        NavLinkItem(
+                            label = strings.navHomeTutorPro,
+                            path = "/#hometutorpro",
+                            isActive = activeSection == "hometutorpro",
+                            onClick = {
+                                try {
+                                    if (kotlinx.browser.window.location.pathname != "/") {
+                                        kotlinx.browser.window.location.href = "/#hometutorpro"
+                                    } else {
+                                        js("var el = document.getElementById('hometutorpro'); if (el) el.scrollIntoView({ behavior: 'smooth' });")
+                                    }
+                                } catch (_: Throwable) {}
+                                activeSection = "hometutorpro"
+                            }
                         )
+                        NavLinkItem(
+                            label = strings.navAgentic,
+                            path = "/#agentic",
+                            isActive = activeSection == "agentic",
+                            onClick = {
+                                try {
+                                    if (kotlinx.browser.window.location.pathname != "/") {
+                                        kotlinx.browser.window.location.href = "/#agentic"
+                                    } else {
+                                        js("var el = document.getElementById('agentic'); if (el) el.scrollIntoView({ behavior: 'smooth' });")
+                                    }
+                                } catch (_: Throwable) {}
+                                activeSection = "agentic"
+                            }
+                        )
+                        NavLinkItem(
+                            label = strings.navExperience,
+                            path = "/#experience",
+                            isActive = activeSection == "experience",
+                            onClick = {
+                                try {
+                                    if (kotlinx.browser.window.location.pathname != "/") {
+                                        kotlinx.browser.window.location.href = "/#experience"
+                                    } else {
+                                        js("var el = document.getElementById('experience'); if (el) el.scrollIntoView({ behavior: 'smooth' });")
+                                    }
+                                } catch (_: Throwable) {}
+                                activeSection = "experience"
+                            }
+                        )
+                        NavLinkItem(
+                            label = strings.navBlog,
+                            path = "/#blog",
+                            isActive = activeSection == "blog" || kotlinx.browser.window.location.pathname.startsWith("/posts"),
+                            onClick = {
+                                try {
+                                    if (kotlinx.browser.window.location.pathname != "/") {
+                                        kotlinx.browser.window.location.href = "/#blog"
+                                    } else {
+                                        js("var el = document.getElementById('blog'); if (el) el.scrollIntoView({ behavior: 'smooth' });")
+                                    }
+                                } catch (_: Throwable) {}
+                                activeSection = "blog"
+                            }
+                        )
+
+                        LanguageToggle()
+                        ThemeToggle()
+                    }
+                } else {
+                    // Mobile controls (Language + Theme + Hamburger Toggle)
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(0.5.cssRem),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        LanguageToggle()
+                        ThemeToggle()
+                        Box(
+                            modifier = Modifier
+                                .size(36.px)
+                                .borderRadius(8.px)
+                                .backgroundColor(
+                                    if (isMobileMenuOpen) SitePalette.androidGreen
+                                    else if (colorMode.isDark) com.varabyte.kobweb.compose.ui.graphics.Color.rgba(255, 255, 255, 0.08f)
+                                    else com.varabyte.kobweb.compose.ui.graphics.Color.rgba(0, 0, 0, 0.06f)
+                                )
+                                .border(1.px, org.jetbrains.compose.web.css.LineStyle.Solid, SitePalette.surfaceBorder(colorMode))
+                                .cursor(Cursor.Pointer)
+                                .onClick { isMobileMenuOpen = !isMobileMenuOpen },
+                            contentAlignment = Alignment.Center
+                        ) {
+                            SpanText(
+                                text = if (isMobileMenuOpen) "✕" else "☰",
+                                modifier = Modifier
+                                    .fontSize(1.15.cssRem)
+                                    .fontWeight(FontWeight.Bold)
+                                    .color(
+                                        if (isMobileMenuOpen) com.varabyte.kobweb.compose.ui.graphics.Color.rgb(0x0F, 0x17, 0x2A)
+                                        else SitePalette.textPrimary(colorMode)
+                                    )
+                            )
+                        }
                     }
                 }
             }
 
-            // Navigation Links with active highlight & smooth scroll
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(1.cssRem),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                NavLinkItem(
-                    label = strings.navHome,
-                    path = "/#home",
-                    isActive = activeSection == "home" && kotlinx.browser.window.location.pathname == "/",
-                    onClick = {
-                        try {
-                            if (kotlinx.browser.window.location.pathname != "/") {
-                                kotlinx.browser.window.location.href = "/#home"
-                            } else {
-                                js("window.scrollTo({ top: 0, behavior: 'smooth' })")
-                            }
-                        } catch (_: Throwable) {}
-                        activeSection = "home"
-                    }
-                )
-                NavLinkItem(
-                    label = strings.navHomeTutorPro,
-                    path = "/#hometutorpro",
-                    isActive = activeSection == "hometutorpro",
-                    onClick = {
-                        try {
-                            if (kotlinx.browser.window.location.pathname != "/") {
-                                kotlinx.browser.window.location.href = "/#hometutorpro"
-                            } else {
-                                js("var el = document.getElementById('hometutorpro'); if (el) el.scrollIntoView({ behavior: 'smooth' });")
-                            }
-                        } catch (_: Throwable) {}
-                        activeSection = "hometutorpro"
-                    }
-                )
-                NavLinkItem(
-                    label = strings.navAgentic,
-                    path = "/#agentic",
-                    isActive = activeSection == "agentic",
-                    onClick = {
-                        try {
-                            if (kotlinx.browser.window.location.pathname != "/") {
-                                kotlinx.browser.window.location.href = "/#agentic"
-                            } else {
-                                js("var el = document.getElementById('agentic'); if (el) el.scrollIntoView({ behavior: 'smooth' });")
-                            }
-                        } catch (_: Throwable) {}
-                        activeSection = "agentic"
-                    }
-                )
-                NavLinkItem(
-                    label = strings.navExperience,
-                    path = "/#experience",
-                    isActive = activeSection == "experience",
-                    onClick = {
-                        try {
-                            if (kotlinx.browser.window.location.pathname != "/") {
-                                kotlinx.browser.window.location.href = "/#experience"
-                            } else {
-                                js("var el = document.getElementById('experience'); if (el) el.scrollIntoView({ behavior: 'smooth' });")
-                            }
-                        } catch (_: Throwable) {}
-                        activeSection = "experience"
-                    }
-                )
-                NavLinkItem(
-                    label = strings.navBlog,
-                    path = "/#blog",
-                    isActive = activeSection == "blog" || kotlinx.browser.window.location.pathname.startsWith("/posts"),
-                    onClick = {
-                        try {
-                            if (kotlinx.browser.window.location.pathname != "/") {
-                                kotlinx.browser.window.location.href = "/#blog"
-                            } else {
-                                js("var el = document.getElementById('blog'); if (el) el.scrollIntoView({ behavior: 'smooth' });")
-                            }
-                        } catch (_: Throwable) {}
-                        activeSection = "blog"
-                    }
-                )
-
-                LanguageToggle()
-                ThemeToggle()
+            // Mobile menu drawer
+            if (isMobile && isMobileMenuOpen) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 0.75.cssRem)
+                        .backgroundColor(SitePalette.surface(colorMode))
+                        .borderRadius(12.px)
+                        .border(1.px, org.jetbrains.compose.web.css.LineStyle.Solid, SitePalette.surfaceBorder(colorMode))
+                        .padding(0.5.cssRem)
+                        .styleModifier {
+                            property("box-shadow", "0 10px 25px -5px rgba(0, 0, 0, 0.3)")
+                        },
+                    verticalArrangement = Arrangement.spacedBy(0.25.cssRem)
+                ) {
+                    MobileNavLinkItem(
+                        label = strings.navHome,
+                        path = "/#home",
+                        isActive = activeSection == "home" && kotlinx.browser.window.location.pathname == "/",
+                        onClick = {
+                            isMobileMenuOpen = false
+                            try {
+                                if (kotlinx.browser.window.location.pathname != "/") {
+                                    kotlinx.browser.window.location.href = "/#home"
+                                } else {
+                                    js("window.scrollTo({ top: 0, behavior: 'smooth' })")
+                                }
+                            } catch (_: Throwable) {}
+                            activeSection = "home"
+                        }
+                    )
+                    MobileNavLinkItem(
+                        label = strings.navHomeTutorPro,
+                        path = "/#hometutorpro",
+                        isActive = activeSection == "hometutorpro",
+                        onClick = {
+                            isMobileMenuOpen = false
+                            try {
+                                if (kotlinx.browser.window.location.pathname != "/") {
+                                    kotlinx.browser.window.location.href = "/#hometutorpro"
+                                } else {
+                                    js("var el = document.getElementById('hometutorpro'); if (el) el.scrollIntoView({ behavior: 'smooth' });")
+                                }
+                            } catch (_: Throwable) {}
+                            activeSection = "hometutorpro"
+                        }
+                    )
+                    MobileNavLinkItem(
+                        label = strings.navAgentic,
+                        path = "/#agentic",
+                        isActive = activeSection == "agentic",
+                        onClick = {
+                            isMobileMenuOpen = false
+                            try {
+                                if (kotlinx.browser.window.location.pathname != "/") {
+                                    kotlinx.browser.window.location.href = "/#agentic"
+                                } else {
+                                    js("var el = document.getElementById('agentic'); if (el) el.scrollIntoView({ behavior: 'smooth' });")
+                                }
+                            } catch (_: Throwable) {}
+                            activeSection = "agentic"
+                        }
+                    )
+                    MobileNavLinkItem(
+                        label = strings.navExperience,
+                        path = "/#experience",
+                        isActive = activeSection == "experience",
+                        onClick = {
+                            isMobileMenuOpen = false
+                            try {
+                                if (kotlinx.browser.window.location.pathname != "/") {
+                                    kotlinx.browser.window.location.href = "/#experience"
+                                } else {
+                                    js("var el = document.getElementById('experience'); if (el) el.scrollIntoView({ behavior: 'smooth' });")
+                                }
+                            } catch (_: Throwable) {}
+                            activeSection = "experience"
+                        }
+                    )
+                    MobileNavLinkItem(
+                        label = strings.navBlog,
+                        path = "/#blog",
+                        isActive = activeSection == "blog" || kotlinx.browser.window.location.pathname.startsWith("/posts"),
+                        onClick = {
+                            isMobileMenuOpen = false
+                            try {
+                                if (kotlinx.browser.window.location.pathname != "/") {
+                                    kotlinx.browser.window.location.href = "/#blog"
+                                } else {
+                                    js("var el = document.getElementById('blog'); if (el) el.scrollIntoView({ behavior: 'smooth' });")
+                                }
+                            } catch (_: Throwable) {}
+                            activeSection = "blog"
+                        }
+                    )
+                }
             }
         }
     }
@@ -327,6 +491,51 @@ private fun NavLinkItem(
                         else SitePalette.textSecondary(colorMode)
                     )
                     .fontSize(0.95.cssRem)
+                    .fontWeight(if (isActive) FontWeight.Bold else FontWeight.Medium)
+            )
+        }
+    }
+}
+
+@Composable
+private fun MobileNavLinkItem(
+    label: String,
+    path: String,
+    isActive: Boolean,
+    onClick: () -> Unit
+) {
+    val colorMode = ColorMode.current
+    Link(
+        path = path,
+        variant = UndecoratedLinkVariant.then(UncoloredLinkVariant),
+        modifier = Modifier
+            .fillMaxWidth()
+            .cursor(Cursor.Pointer)
+            .onClick { onClick() }
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .borderRadius(8.px)
+                .backgroundColor(
+                    if (isActive) {
+                        if (colorMode.isDark) com.varabyte.kobweb.compose.ui.graphics.Color.rgba(61, 220, 132, 0.15f)
+                        else com.varabyte.kobweb.compose.ui.graphics.Color.rgba(61, 220, 132, 0.15f)
+                    } else {
+                        com.varabyte.kobweb.compose.ui.graphics.Color.rgba(0, 0, 0, 0f)
+                    }
+                )
+                .padding(leftRight = 1.cssRem, topBottom = 0.75.cssRem),
+            contentAlignment = Alignment.CenterStart
+        ) {
+            SpanText(
+                text = label,
+                modifier = Modifier
+                    .color(
+                        if (isActive) SitePalette.androidGreen
+                        else SitePalette.textPrimary(colorMode)
+                    )
+                    .fontSize(1.cssRem)
                     .fontWeight(if (isActive) FontWeight.Bold else FontWeight.Medium)
             )
         }

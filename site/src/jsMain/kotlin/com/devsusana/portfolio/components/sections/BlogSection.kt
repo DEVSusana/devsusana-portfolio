@@ -56,7 +56,7 @@ fun BlogSection(modifier: Modifier = Modifier) {
                     text = strings.blogTitle,
                     modifier = Modifier
                         .color(SitePalette.textPrimary(colorMode))
-                        .fontSize(2.cssRem)
+                        .styleModifier { property("font-size", "clamp(1.4rem, 4.5vw, 2rem)") }
                         .fontWeight(FontWeight.Bold)
                 )
             }
@@ -88,25 +88,37 @@ fun BlogSection(modifier: Modifier = Modifier) {
                             .backgroundColor(SitePalette.surface(colorMode))
                             .borderRadius(12.px)
                             .border(1.px, org.jetbrains.compose.web.css.LineStyle.Solid, SitePalette.surfaceBorder(colorMode))
-                            .padding(1.5.cssRem)
                             .cursor(Cursor.Pointer)
                             .styleModifier {
+                                property("padding", "clamp(1rem, 2.5vw, 1.5rem)")
                                 property("transition", "border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease")
                             }
                     ) {
                         Column(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .minHeight(175.px),
+                                .minHeight(120.px),
                             verticalArrangement = Arrangement.SpaceBetween
                         ) {
                             Column(verticalArrangement = Arrangement.spacedBy(0.6.cssRem)) {
                                 Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                    verticalAlignment = Alignment.CenterVertically
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .styleModifier {
+                                            property("flex-wrap", "wrap")
+                                            property("justify-content", "space-between")
+                                            property("align-items", "flex-start")
+                                            property("gap", "0.5rem")
+                                        }
                                 ) {
-                                    H3 {
+                                    H3(
+                                        attrs = {
+                                            style {
+                                                property("margin", "0")
+                                                property("flex", "1 1 240px")
+                                            }
+                                        }
+                                    ) {
                                         SpanText(
                                             text = post.title,
                                             modifier = Modifier
@@ -122,7 +134,7 @@ fun BlogSection(modifier: Modifier = Modifier) {
                                             .fontSize(0.85.cssRem)
                                             .styleModifier {
                                                 property("flex-shrink", "0")
-                                                property("margin-left", "1rem")
+                                                property("white-space", "nowrap")
                                             }
                                     )
                                 }
@@ -138,18 +150,21 @@ fun BlogSection(modifier: Modifier = Modifier) {
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(top = 1.cssRem),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
+                                    .padding(top = 1.cssRem)
+                                    .styleModifier {
+                                        property("flex-wrap", "wrap")
+                                        property("justify-content", "space-between")
+                                        property("align-items", "center")
+                                        property("gap", "0.75rem")
+                                    }
                             ) {
                                 Row(
                                     modifier = Modifier
-                                        .weight(1f)
                                         .styleModifier {
                                             property("flex-wrap", "wrap")
                                             property("gap", "0.5rem")
-                                        },
-                                    horizontalArrangement = Arrangement.Start
+                                            property("flex", "1 1 auto")
+                                        }
                                 ) {
                                     post.tags.forEach { tag ->
                                         TechBadge(tag)
@@ -160,7 +175,6 @@ fun BlogSection(modifier: Modifier = Modifier) {
                                     modifier = Modifier
                                         .styleModifier {
                                             property("flex-shrink", "0")
-                                            property("margin-left", "1.5rem")
                                             property("white-space", "nowrap")
                                         }
                                 ) {
