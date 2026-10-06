@@ -21,6 +21,9 @@ agents_web/config.py
 # Internal / Reference drafts
 PONENCIA_*.md
 
+# Firebase CLI cache
+.firebase/
+
 # Environment variables & secrets
 .env
 .env.*
