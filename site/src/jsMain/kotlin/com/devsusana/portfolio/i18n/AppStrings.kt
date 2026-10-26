@@ -130,8 +130,8 @@ val EnglishStrings = AppStrings(
         "/images/hometutor/play_store/04_widget.jpg" to "Quick Access Widget",
         "/images/hometutor/play_store/05_alumnos.jpg" to "Student Directory",
         "/images/hometutor/play_store/06_perfil_gps.jpg" to "Profile & GPS Routes",
-        "/images/hometutor/play_store/07_horario_vertical.jpg" to "Daily Schedule (Vertical)",
         "/images/hometutor/play_store/08_finanzas_cobros.jpg" to "Finances & Billing",
+        "/images/hometutor/play_store/07_horario_vertical.jpg" to "Daily Schedule (Vertical)",
         "/images/hometutor/play_store/landscape_01_horario_panoramico.jpg" to "Weekly Calendar (Panoramic)"
     ),
     htpCtaGithub = "View Source Code on GitHub ⭐️",
@@ -318,8 +318,8 @@ val SpanishStrings = AppStrings(
         "/images/hometutor/play_store/04_widget.jpg" to "Widget de Acceso Rápido",
         "/images/hometutor/play_store/05_alumnos.jpg" to "Fichas de Alumnos",
         "/images/hometutor/play_store/06_perfil_gps.jpg" to "Perfil y Rutas GPS",
-        "/images/hometutor/play_store/07_horario_vertical.jpg" to "Horario Diario (Vertical)",
         "/images/hometutor/play_store/08_finanzas_cobros.jpg" to "Finanzas y Cobros",
+        "/images/hometutor/play_store/07_horario_vertical.jpg" to "Horario Diario (Vertical)",
         "/images/hometutor/play_store/landscape_01_horario_panoramico.jpg" to "Horario Semanal (Panorámico)"
     ),
     htpCtaGithub = "Ver Código Fuente en GitHub ⭐️",

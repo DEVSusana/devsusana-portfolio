@@ -25,8 +25,8 @@ object LocalProjectsData {
             "/images/hometutor/play_store/04_widget.jpg",
             "/images/hometutor/play_store/05_alumnos.jpg",
             "/images/hometutor/play_store/06_perfil_gps.jpg",
-            "/images/hometutor/play_store/07_horario_vertical.jpg",
             "/images/hometutor/play_store/08_finanzas_cobros.jpg",
+            "/images/hometutor/play_store/07_horario_vertical.jpg",
             "/images/hometutor/play_store/landscape_01_horario_panoramico.jpg"
         ),
         tags = listOf(
