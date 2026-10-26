@@ -126,7 +126,7 @@ val EnglishStrings = AppStrings(
     htpScreenshotsTitle = "📸 App Screenshots (Play Store Ready)",
     htpScreenshots = listOf(
         "/images/hometutor/play_store/01_dashboard.jpg" to "Dashboard & Overview",
-        "/images/hometutor/play_store/02_horario_horizontal.jpg" to "Weekly Schedule (Horizontal)",
+        "/images/hometutor/play_store/landscape_01_horario_panoramico.jpg" to "Weekly Calendar (Panoramic)",
         "/images/hometutor/play_store/03_sue_ia.jpg" to "Sue IA Assistant",
         "/images/hometutor/play_store/04_widget.jpg" to "Quick Access Widget",
         "/images/hometutor/play_store/05_alumnos.jpg" to "Student Directory",
@@ -314,7 +314,7 @@ val SpanishStrings = AppStrings(
     htpScreenshotsTitle = "📸 Capturas de la Aplicación (Play Store Ready)",
     htpScreenshots = listOf(
         "/images/hometutor/play_store/01_dashboard.jpg" to "Panel y Resumen",
-        "/images/hometutor/play_store/02_horario_horizontal.jpg" to "Horario Semanal (Horizontal)",
+        "/images/hometutor/play_store/landscape_01_horario_panoramico.jpg" to "Horario Semanal (Panorámico)",
         "/images/hometutor/play_store/03_sue_ia.jpg" to "Asistente Sue IA",
         "/images/hometutor/play_store/04_widget.jpg" to "Widget de Acceso Rápido",
         "/images/hometutor/play_store/05_alumnos.jpg" to "Fichas de Alumnos",

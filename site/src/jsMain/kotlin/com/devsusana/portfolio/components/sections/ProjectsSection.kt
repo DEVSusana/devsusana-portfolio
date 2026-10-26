@@ -213,14 +213,21 @@ fun ProjectsSection(modifier: Modifier = Modifier) {
                         horizontalArrangement = Arrangement.Center
                     ) {
                         strings.htpScreenshots.forEach { (path, caption) ->
+                            val isLandscape = path.contains("landscape") || path.contains("panoramico")
                             Column(
                                 horizontalAlignment = Alignment.CenterHorizontally,
                                 verticalArrangement = Arrangement.spacedBy(0.4.cssRem),
                                 modifier = Modifier
                                     .styleModifier {
-                                        property("flex", "0 1 180px")
-                                        property("max-width", "190px")
-                                        property("min-width", "130px")
+                                        if (isLandscape) {
+                                            property("flex", "0 1 360px")
+                                            property("max-width", "380px")
+                                            property("min-width", "260px")
+                                        } else {
+                                            property("flex", "0 1 180px")
+                                            property("max-width", "190px")
+                                            property("min-width", "130px")
+                                        }
                                     }
                             ) {
                                 Image(
