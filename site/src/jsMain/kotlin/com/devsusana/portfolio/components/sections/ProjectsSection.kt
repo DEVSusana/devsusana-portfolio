@@ -220,9 +220,10 @@ fun ProjectsSection(modifier: Modifier = Modifier) {
                                 modifier = Modifier
                                     .styleModifier {
                                         if (isLandscape) {
-                                            property("flex", "0 1 360px")
-                                            property("max-width", "380px")
+                                            property("flex", "0 1 480px")
+                                            property("max-width", "520px")
                                             property("min-width", "260px")
+                                            property("margin-top", "0.5rem")
                                         } else {
                                             property("flex", "0 1 180px")
                                             property("max-width", "190px")
