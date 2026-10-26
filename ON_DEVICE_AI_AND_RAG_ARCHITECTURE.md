@@ -12,9 +12,10 @@
 4. [¿Qué es y cómo funciona el RAG Local en HomeTutorPro?](#4-anatomía-del-rag-local-en-sue)
 5. [El Modelo LLM: Gemma y MediaPipe GenAI](#5-el-modelo-llm-gemma-y-mediapipe)
 6. [El Patrón Híbrido: Determinismo vs Generación](#6-el-patrón-híbrido-determinismo-vs-generación)
-7. [Ingeniería de Memoria RAM y Ciclo de Vida (Android 17)](#7-ingeniería-de-memoria-ram-y-ciclo-de-vida-android-17)
-8. [Seguridad, Privacidad y Cumplimiento RGPD](#8-seguridad-privacidad-y-rgpd)
-9. [Estructura Sugerida para tu Charla](#9-guion-y-diapositivas)
+7. [Ingeniería de Memoria RAM y Ciclo de Vida (Android 15-17)](#7-ingeniería-de-memoria-ram-y-ciclo-de-vida-android-15-17)
+8. [Calidad, Testing y Evaluación Continua (Prompt Benchmark)](#8-calidad-testing-y-evaluación-continua-prompt-benchmark)
+9. [Seguridad, Privacidad y Cumplimiento RGPD](#9-seguridad-privacidad-y-rgpd)
+10. [Estructura Sugerida para tu Charla](#10-guion-y-diapositivas)
 
 ---
 
@@ -52,19 +53,28 @@ Una **Arquitectura Híbrida On-Device** que combina:
 ---
 
 ## 3. Arquitectura de Software
-Seguimos rigurosamente **Clean Architecture** estructurada en 3 capas independientes:
+Seguimos rigurosamente **Clean Architecture** estructurada en 3 capas independientes, aplicando el Principio de Responsabilidad Única para evitar antipatrones de "God Class":
 
 ```
                       ┌────────────────────────────────────────┐
                       │        PRESENTATION LAYER (UI)         │
                       │  Jetpack Compose • ViewModels • TTS    │
+                      │  SueSuggestionChips • SuggestionProvider│
                       └──────────────────┬─────────────────────┘
                                          │ Observa StateFlow / Emite Eventos
                                          ▼
                       ┌────────────────────────────────────────┐
                       │          DOMAIN LAYER (Core)           │
-                      │   Entities • UseCases • SueAgent       │
-                      │   (Pura lógica Kotlin, sin Android SDK)│
+                      │  SueAgentImpl (Fachada y orquestador)  │
+                      │  ├─ SueContextBuilder (RAG & Prompts)  │
+                      │  ├─ SueEntityExtractor (Parser fechas) │
+                      │  ├─ SpanishPhoneticMatcher (NLP Fonética)
+                      │  ├─ SueRuleIntentDetector (Fast-Path)  │
+                      │  ├─ SueActionParser (JSON Deserializer)│
+                      │  ├─ SueConversationContext (Memoria)   │
+                      │  └─ IncompleteIntent (Slot-Filling)    │
+                      │  Entities • UseCases                   │
+                      │  (Pura lógica Kotlin, sin Android SDK) │
                       └──────────────────┬─────────────────────┘
                                          │ Implementa contratos (Interfaces)
                                          ▼
@@ -74,8 +84,8 @@ Seguimos rigurosamente **Clean Architecture** estructurada en 3 capas independie
                       └────────────────────────────────────────┘
 ```
 
-* **Flujo Unidireccional de Datos (UDF):** La interfaz (`SueOverlayContent`) solo recibe un estado inmutable (`SueUiState`) y emite eventos al `SueViewModel`.
-* **Desacoplamiento Total:** `SueAgent` (en Dominio) define qué contexto necesita; `MediaPipeModelRepository` (en Datos) se encarga de hablar con los binarios de C++ de MediaPipe.
+* **Flujo Unidireccional de Datos (UDF):** La interfaz (`SueOverlayContent`) solo recibe un estado inmutable (`SueUiState`) enriquecido con chips contextuales según la hora (`SueSuggestionChips`) y emite eventos al `SueViewModel`.
+* **Desacoplamiento y Modularización:** En lugar de concentrar más de 2.500 líneas en una sola clase, `SueAgentImpl` delega en módulos especializados de dominio sin dependencias de frameworks externos.
 
 ---
 
@@ -95,14 +105,16 @@ Profesor habla -> SpeechRecognizer -> Transcripción de texto
        │
        ▼
 SueViewModel -> sueAgent.detectActionIntent(query)
+       │       (SueRuleIntentDetector + SpanishPhoneticMatcher)
        ├── [CASO A: Capa 1 - Fast-Path / SQL Directo en Room]
        │     ├── Acciones transaccionales: Crear alumno, reprogramar, cancelar, registrar pago, clase extra.
+       │     │     ├── Si faltan datos -> IncompleteIntent (Slot-Filling interactivo multi-turno)
        │     │     └── Validación estricta de colisiones en DB -> SuePendingAction (Tarjeta interactiva con confirmación por voz)
        │     └── Consultas estructuradas: Saldo de alumno, conteo, agenda directa, clases canceladas.
        │           └── Consulta SQL directa -> ReadSuccess en 0 ms -> TTS inmediato (0 alucinaciones)
        │
        └── [CASO B: Capa 2 - RAG On-Device + LLM Generativo]
-             ├── sueAgent.gatherRelevantContext(query) (Recuperación selectiva en Room DB)
+             ├── SueContextBuilder.buildPromptWithContext(query) (Recuperación selectiva en Room DB)
              │     ├── Consultas Compuestas: Agenda del día/semana y huecos libres simultáneos (getFreeSlots)
              │     ├── Excepciones activas unificadas: canceladas, reprogramadas y extras (getCancelledClassesDescription)
              │     ├── RAG de Recursos y Materiales compartidos (Agrupamiento inteligente relacional)
@@ -191,12 +203,16 @@ En HomeTutorPro implementamos una **Capa Híbrida de Dos Niveles**:
 - **Casos de uso:** Consultas de saldo pendiente, listado de clases canceladas, conteo de alumnos, horas libres, altas de estudiantes, pagos y reprogramaciones.
 - **Latencia:** **< 5 ms** (inmediata).
 - **Consumo:** 0% de GPU/NPU, 0% de impacto en batería.
-- **Motor de Lenguaje Natural en Español:**
+- **Motor de Lenguaje Natural en Español y Fonética de Voz:**
+  - **Normalización Fonética para STT (`SpanishPhoneticMatcher`):** Corrige automáticamente imprecisiones acústicas del dictado por voz en nombres propios (*v/b, c/z/s, y/i, k/c*, y ausencia de tildes diacríticas), garantizando acierto en el emparejamiento de alumnos.
+  - **Mapeo de Jerga Escolar:** Convierte asignaturas coloquiales a oficiales (*«mates»* $\rightarrow$ Matemáticas, *«cono»* $\rightarrow$ Conocimiento del Medio, *«lengua»* $\rightarrow$ Lengua y Literatura, *«bio»* $\rightarrow$ Biología, *«quim»* $\rightarrow$ Química, *«filo»* $\rightarrow$ Filosofía).
+  - **Modismos Temporales Cotidianos:** Mapea expresiones idiomáticas a horas reales (*«después de comer»* $\rightarrow$ 15:00, *«a primera hora de la tarde»* $\rightarrow$ 16:00, *«a media tarde»* $\rightarrow$ 17:30, *«a última hora de la tarde»* $\rightarrow$ 19:30, *«al mediodía»* $\rightarrow$ 12:00).
   - Reconocimiento de horas numéricas (`17:00`, `21`, `22:30`) y en palabras de `cero` a `veinticuatro` y `medianoche`.
   - Soporte de fracciones temporales (`y media`, `y cuarto`, `menos cuarto`, `y veinte`).
   - Modificadores contextuales (`de la tarde`, `de la mañana`, `de la noche`, `pm`, `am`).
   - **Inferencia Inteligente de Franja Horaria:** Si el usuario no especifica la franja (*"pon una clase a las 5"* o *"a las 6"*), el motor infiere automáticamente la tarde (`17:00` o `18:00`), adaptándose a la realidad habitual de las clases particulares extraescolares.
-  - Máquina de estados conversacional multi-turno (ej. pedir hora tras solicitar clase extra) con reinicio automático de variables temporales al confirmar la acción.
+  - **Máquina de Estados Tipada para Desambiguación (*Slot Filling*):** Modelo `IncompleteIntent` que permite completar órdenes en múltiples turnos conversacionales (*"Inicia una clase"* $\rightarrow$ *"¿Para qué alumno?"* $\rightarrow$ *"Con Lucía"*), aislando el slot faltante (`SlotType.STUDENT_NAME`, `SlotType.TIME`, etc.) y reseteando el contexto al confirmar.
+  - **Chips de Sugerencia Contextuales en UI (`SueSuggestionProvider`):** La interfaz visual de SUE presenta sugerencias dinámicas adaptadas al momento del día (mañana, tarde, noche) para eliminar la fricción cognitiva de no saber qué dictar por voz.
 - **Prevención Estricta de Colisiones y Reconciliación de Excepciones:**
   - Al reprogramar o añadir clases extras, `SaveScheduleExceptionUseCase` valida solapamientos contra horarios regulares, clases extras y reprogramaciones existentes.
   - Reconcilia en tiempo real las cancelaciones, de modo que un hueco cancelado queda inmediatamente disponible para nuevas clases.
@@ -228,7 +244,27 @@ En Android 15 y versiones superiores (especialmente Android 17), Google introduc
 
 ---
 
-## 8. Seguridad, Privacidad y RGPD
+## 8. Calidad, Testing y Evaluación Continua (Prompt Benchmark)
+
+Uno de los principales riesgos en IA local y asistentes híbridos es la introducción de regresiones accidentales en la heurística o en el prompt al actualizar la aplicación.
+
+### Golden Prompts Benchmark (`SuePromptEvaluationTest`)
+HomeTutorPro incluye una suite exhaustiva de pruebas unitarias automatizadas que evalúa 13 categorías reales del día a día docente:
+1. **Horarios relativos y específicos** (*«¿Qué clases tengo mañana?»*, *«¿Qué tengo el jueves?»*).
+2. **Próxima clase** (*«¿Cuál es mi próxima clase?»*, *«Siguiente clase»*).
+3. **Huecos libres** (*«¿Tengo algún hueco libre hoy?»*, *«¿Tengo tiempo libre esta tarde?»*).
+4. **Cancelaciones y reprogramaciones naturales** (*«No voy a poder dar clase con Lucía el martes»*).
+5. **Clases de refuerzo y extras** (*«Ponle una clase extra a Carlos el viernes a las cuatro»*).
+6. **Finanzas y cobros** (*«Carlos me ha pagado 20 euros por bizum»*, *«¿Quién me debe dinero?»*).
+7. **Modismos temporales coloquiales** (*«después de comer»*, *«a primera hora de la tarde»*, *«a media tarde»*).
+8. **Diálogo interactivo multi-turno (Slot Filling)**.
+9. **Resiliencia fonética y diacrítica en nombres propios**.
+
+Esta suite garantiza **0% de alucinaciones** y **100% de fiabilidad determinista** antes de cada versión.
+
+---
+
+## 9. Seguridad, Privacidad y RGPD
 
 1. **Privacidad por Diseño (*Privacy by Design*):** Ningún dato de los alumnos sale del teléfono. No hay servidores intermedios, ni logs en la nube, ni venta de telemetría.
 2. **Redacción de PII en Logs (`SafeLogger`):** Todas las trazas de depuración de SUE, autenticación y base de datos utilizan `SafeLogger`, que redacta automáticamente datos sensibles (PII, nombres, UIDs, identificadores) antes de emitirlos en logcat o enviarlos a Crashlytics.
@@ -238,7 +274,7 @@ En Android 15 y versiones superiores (especialmente Android 17), Google introduc
 
 ---
 
-## 9. Guion y Diapositivas
+## 10. Guion y Diapositivas
 
 Si presentas esta arquitectura, esta es una estructura ganadora de 30-40 minutos:
 
@@ -246,9 +282,10 @@ Si presentas esta arquitectura, esta es una estructura ganadora de 30-40 minutos
 |---|---|---|
 | 1 | **La Era de la IA en el Dispositivo (Edge AI)** | Por qué no todo debe estar en la nube (Privacidad, Costes de Servidor = 0€, Modo Offline). |
 | 2 | **El Problema: LLMs en Móvil y el RGPD** | Retos de memoria, latencia y gestión de datos de menores en educación. |
-| 3 | **Arquitectura de HomeTutorPro** | Clean Architecture + MVVM + Jetpack Compose. Separación de capas. |
+| 3 | **Arquitectura de HomeTutorPro** | Clean Architecture + MVVM + Jetpack Compose. Separación de capas y modularización de la God Class. |
 | 4 | **¿Qué es RAG Local y Agrupamiento Inteligente?** | Diferencia entre Fine-Tuning y RAG. Inyección de Room DB en Gemma con ventana de 2048 tokens y compresión relacional previa (agrupación de recursos si > 15). |
-| 5 | **El Patrón Híbrido: Cuando NO usar el LLM** | Mostrar cómo resolver cancelaciones, huecos y saldos en 0 ms con Kotlin y dejar a Gemma solo para lenguaje natural y consultas compuestas. |
+| 5 | **El Patrón Híbrido: Cuando NO usar el LLM** | Fast-Path en 0 ms con Kotlin/Room, normalización fonética para STT (`SpanishPhoneticMatcher`), Slot-Filling tipado y Chips de Sugerencia. |
 | 6 | **Ingeniería de Memoria en Android 15-17** | Retos de RAM, zRAM, páginas de 16 KB, validación de hardware (2.5 GB RAM) y solución de *Smart Auto-Release*. |
-| 7 | **Demo en Vivo / Video de SUE** | Mostrar la app respondiendo a consultas por voz (agenda, materiales compartidos) y confirmando acciones en tiempo real. |
-| 8 | **Conclusiones y Q&A** | La IA en el cliente ya es viable en Android hoy sin arruinarse en costes de API. |
+| 7 | **Calidad y Testing: Golden Prompts Benchmark** | Cómo validar que un asistente de IA no sufra regresiones silenciosas (`SuePromptEvaluationTest`). |
+| 8 | **Demo en Vivo / Video de SUE** | Mostrar la app respondiendo a consultas por voz (agenda, materiales compartidos) y confirmando acciones en tiempo real. |
+| 9 | **Conclusiones y Q&A** | La IA en el cliente ya es viable en Android hoy sin arruinarse en costes de API. |

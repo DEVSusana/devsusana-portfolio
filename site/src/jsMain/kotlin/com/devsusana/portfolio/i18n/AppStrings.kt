@@ -126,10 +126,13 @@ val EnglishStrings = AppStrings(
     htpScreenshotsTitle = "📸 App Screenshots (Play Store Ready)",
     htpScreenshots = listOf(
         "/images/hometutor/play_store/01_dashboard.jpg" to "Dashboard & Overview",
-        "/images/hometutor/play_store/02_alumnos.jpg" to "Student Directory",
-        "/images/hometutor/play_store/03_horario_semanal.jpg" to "Weekly Calendar",
-        "/images/hometutor/play_store/04_finanzas_cobros.jpg" to "Finances & Billing",
-        "/images/hometutor/play_store/05_perfil_gps.jpg" to "Profile & GPS Routes"
+        "/images/hometutor/play_store/02_horario_horizontal.jpg" to "Weekly Schedule (Horizontal)",
+        "/images/hometutor/play_store/03_sue_ia.jpg" to "Sue IA Assistant",
+        "/images/hometutor/play_store/04_widget.jpg" to "Quick Access Widget",
+        "/images/hometutor/play_store/05_alumnos.jpg" to "Student Directory",
+        "/images/hometutor/play_store/06_perfil_gps.jpg" to "Profile & GPS Routes",
+        "/images/hometutor/play_store/07_horario_vertical.jpg" to "Daily Schedule (Vertical)",
+        "/images/hometutor/play_store/08_finanzas_cobros.jpg" to "Finances & Billing"
     ),
     htpCtaGithub = "View Source Code on GitHub ⭐️",
 
@@ -311,10 +314,13 @@ val SpanishStrings = AppStrings(
     htpScreenshotsTitle = "📸 Capturas de la Aplicación (Play Store Ready)",
     htpScreenshots = listOf(
         "/images/hometutor/play_store/01_dashboard.jpg" to "Panel y Resumen",
-        "/images/hometutor/play_store/02_alumnos.jpg" to "Fichas de Alumnos",
-        "/images/hometutor/play_store/03_horario_semanal.jpg" to "Calendario Semanal",
-        "/images/hometutor/play_store/04_finanzas_cobros.jpg" to "Finanzas y Cobros",
-        "/images/hometutor/play_store/05_perfil_gps.jpg" to "Perfil y Rutas GPS"
+        "/images/hometutor/play_store/02_horario_horizontal.jpg" to "Horario Semanal (Horizontal)",
+        "/images/hometutor/play_store/03_sue_ia.jpg" to "Asistente Sue IA",
+        "/images/hometutor/play_store/04_widget.jpg" to "Widget de Acceso Rápido",
+        "/images/hometutor/play_store/05_alumnos.jpg" to "Fichas de Alumnos",
+        "/images/hometutor/play_store/06_perfil_gps.jpg" to "Perfil y Rutas GPS",
+        "/images/hometutor/play_store/07_horario_vertical.jpg" to "Horario Diario (Vertical)",
+        "/images/hometutor/play_store/08_finanzas_cobros.jpg" to "Finanzas y Cobros"
     ),
     htpCtaGithub = "Ver Código Fuente en GitHub ⭐️",
 

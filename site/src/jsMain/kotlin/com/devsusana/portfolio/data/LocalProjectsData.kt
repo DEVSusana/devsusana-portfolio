@@ -21,10 +21,13 @@ object LocalProjectsData {
         bannerPath = "/images/hometutor/feature_graphic.png",
         screenshots = listOf(
             "/images/hometutor/play_store/01_dashboard.jpg",
-            "/images/hometutor/play_store/02_alumnos.jpg",
-            "/images/hometutor/play_store/03_horario_semanal.jpg",
-            "/images/hometutor/play_store/04_finanzas_cobros.jpg",
-            "/images/hometutor/play_store/05_perfil_gps.jpg"
+            "/images/hometutor/play_store/02_horario_horizontal.jpg",
+            "/images/hometutor/play_store/03_sue_ia.jpg",
+            "/images/hometutor/play_store/04_widget.jpg",
+            "/images/hometutor/play_store/05_alumnos.jpg",
+            "/images/hometutor/play_store/06_perfil_gps.jpg",
+            "/images/hometutor/play_store/07_horario_vertical.jpg",
+            "/images/hometutor/play_store/08_finanzas_cobros.jpg"
         ),
         tags = listOf(
             "Kotlin",
