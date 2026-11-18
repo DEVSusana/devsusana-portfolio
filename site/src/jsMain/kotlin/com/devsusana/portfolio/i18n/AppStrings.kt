@@ -238,6 +238,38 @@ val EnglishStrings = AppStrings(
     blogReadArticle = "Read Article →",
     blogPosts = listOf(
         BlogPostStrings(
+            title = "Infinite Recurring Schedules Without Database Bloat: The Delta-Exception Pattern in Android SQLite & Clean Architecture",
+            description = "Solving the calendar recurrence dilemma in mobile: why pre-generating rows destroys SQLite performance, and how in-memory projection with isolated delta exceptions enables infinite schedules with zero database maintenance.",
+            date = "2026-11-18",
+            readingTime = "10 min read",
+            tags = listOf("Android", "Clean Architecture", "Room", "SQLite", "Algorithms", "Kotlin"),
+            slug = "recurring-schedules-delta-exception-sqlite"
+        ),
+        BlogPostStrings(
+            title = "Shift-Left Agentic Quality: CI Guardrails, Smart Token Optimization & Pre-Push Git Hooks",
+            description = "How to scale automated AI code reviews in production without hitting rate limits: AST layer context classification, 85% prompt consolidation, zero-noise PR filtering, and local pre-push git barriers.",
+            date = "2026-11-09",
+            readingTime = "9 min read",
+            tags = listOf("CI/CD", "Shift-Left", "Git Hooks", "OWASP Mobile", "Clean Architecture"),
+            slug = "shift-left-agentic-quality-ci-git-hooks"
+        ),
+        BlogPostStrings(
+            title = "From Chatbots to Autonomous Agents: Building a Self-Healing ReAct Loop for Android Development",
+            description = "Moving beyond passive chat assistants: building a decoupled Python ReAct engine with surgical patch_file editing, closed-loop Gradle compiler self-healing, and human-in-the-loop verification.",
+            date = "2026-11-06",
+            readingTime = "10 min read",
+            tags = listOf("Android", "Agentic Coding", "Python", "Gradle", "Kotlin", "ReAct"),
+            slug = "autonomous-agentic-loop-android-gradle"
+        ),
+        BlogPostStrings(
+            title = "Operational Kill-Switches in Android: Firebase Remote Config with Clean Architecture, Glance Widgets & Edge AI",
+            description = "Why feature flags in production mobile apps are not just for A/B testing: implementing emergency operational kill-switches, reactive StateFlow updates, instant Glance widget invalidation, and real-time on-device LLM RAM eviction.",
+            date = "2026-11-02",
+            readingTime = "9 min read",
+            tags = listOf("Android", "Firebase", "Clean Architecture", "Edge AI", "Glance Widget", "Kotlin"),
+            slug = "operational-killswitches-remote-config-android"
+        ),
+        BlogPostStrings(
             title = "Building HomeTutorPro: How I Mastered Agentic Programming",
             description = "A practical breakdown of designing a 5-agent audit suite for Android: handling rate limits, prompt engineering, and deterministic architectural safeguards.",
             date = "2026-10-02",
@@ -425,6 +457,38 @@ val SpanishStrings = AppStrings(
     blogSubtitle = "Inmersiones técnicas en arquitectura de IA on-device, RAG local en Android, ingeniería de memoria RAM y flujos de trabajo agénticos.",
     blogReadArticle = "Leer Artículo →",
     blogPosts = listOf(
+        BlogPostStrings(
+            title = "Calendarios Recurrentes Infinitos sin Saturar SQLite: El Patrón Delta-Exception en Android y Clean Architecture",
+            description = "El dilema de la recurrencia en agendas móviles: por qué pregenerar filas destruye el rendimiento en SQLite y cómo la proyección en memoria con excepciones delta permite calendarios infinitos con cero coste de base de datos.",
+            date = "2026-11-18",
+            readingTime = "10 min de lectura",
+            tags = listOf("Android", "Clean Architecture", "Room", "SQLite", "Algoritmos", "Kotlin"),
+            slug = "es/recurring-schedules-delta-exception-sqlite"
+        ),
+        BlogPostStrings(
+            title = "Calidad Agéntica Shift-Left: Guardrails en CI, Optimización de Tokens y Git Hooks Pre-Push",
+            description = "Cómo escalar auditorías automáticas de código con IA sin agotar cuotas: clasificación por capas arquitectónicas con AST, 85% de ahorro de tokens, filtrado de ruido en PRs y barreras pre-push.",
+            date = "2026-11-09",
+            readingTime = "9 min de lectura",
+            tags = listOf("CI/CD", "Shift-Left", "Git Hooks", "OWASP Mobile", "Clean Architecture"),
+            slug = "es/shift-left-agentic-quality-ci-git-hooks"
+        ),
+        BlogPostStrings(
+            title = "De Chatbots a Agentes Autónomos: Construyendo un Bucle ReAct con Auto-Sanación de Gradle para Android",
+            description = "Más allá de los chats pasivos: diseño de un motor ReAct en Python con parches quirúrgicos (patch_file), auto-sanación en bucle cerrado con Gradle y verificación humana obligatoria.",
+            date = "2026-11-06",
+            readingTime = "10 min de lectura",
+            tags = listOf("Android", "Agentic Coding", "Python", "Gradle", "Kotlin", "ReAct"),
+            slug = "es/autonomous-agentic-loop-android-gradle"
+        ),
+        BlogPostStrings(
+            title = "Kill-Switches Operativos en Android: Firebase Remote Config con Clean Architecture, Glance Widgets y Edge AI",
+            description = "Por qué las feature flags en producción móvil no son solo para A/B testing: implementación de frenos de emergencia operativos, reactividad con StateFlow, invalidación inmediata de widgets e invalidación de RAM de LLMs locales en tiempo real.",
+            date = "2026-11-02",
+            readingTime = "9 min de lectura",
+            tags = listOf("Android", "Firebase", "Clean Architecture", "Edge AI", "Glance Widget", "Kotlin"),
+            slug = "es/operational-killswitches-remote-config-android"
+        ),
         BlogPostStrings(
             title = "Construyendo HomeTutorPro: Cómo Dominé la Programación Agéntica",
             description = "Desglose práctico del diseño de una suite de 5 agentes para Android: control de cuotas, ingeniería de prompts y validación determinista de arquitectura.",
