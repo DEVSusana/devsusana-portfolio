@@ -13,6 +13,14 @@ data class MilestoneStrings(
     val technologies: List<String>
 )
 
+data class AgentPipelineStage(
+    val name: String,
+    val input: String,
+    val validates: String,
+    val isSecurity: Boolean = false,
+    val isVerification: Boolean = false
+)
+
 data class BlogPostStrings(
     val title: String,
     val description: String,
@@ -36,6 +44,7 @@ data class AppStrings(
     // Hero Section
     val heroTitle: String,
     val heroTagline: String,
+    val heroLocation: String,
     val heroSubtitle: String,
     val heroCtaHomeTutor: String,
     val heroCtaAgentic: String,
@@ -54,24 +63,21 @@ data class AppStrings(
     val htpScreenshots: List<Pair<String, String>>,
     val htpCtaGithub: String,
 
-    // Agentic Journey Section
+    // Agentic Pipeline Section
     val agenticEyebrow: String,
     val agenticTitle: String,
     val agenticSubtitle: String,
-    val agenticPillar1Title: String,
-    val agenticPillar1Desc: String,
-    val agenticPillar2Title: String,
-    val agenticPillar2Desc: String,
-    val agenticPillar3Title: String,
-    val agenticPillar3Desc: String,
+    val agenticPipelineTitle: String,
+    val agenticStages: List<AgentPipelineStage>,
+    val agenticSnippetTitle: String,
     val agenticPhilosophyTitle: String,
     val agenticPhilosophyText: String,
     val agenticBlogLink: String,
+    val agenticBlogSlug: String,
 
     // Experience Section
     val expEyebrow: String,
     val expTitle: String,
-    val expSummary: String,
     val expCapabilitiesTitle: String,
     val expMilestones: List<MilestoneStrings>,
 
@@ -87,109 +93,131 @@ data class AppStrings(
 )
 
 val EnglishStrings = AppStrings(
-    navRole = "Senior Android & Tech Lead",
+    navRole = "Android Engineer & Tech Lead",
     navHome = "Home",
     navHomeTutorPro = "HomeTutorPro",
-    navAgentic = "Agentic AI",
+    navAgentic = "Scripts & CI",
     navExperience = "Experience",
     navBlog = "Blog",
     languageToggleLabel = "ES",
     languageToggleTooltip = "Cambiar a Español",
 
-    heroTitle = "Susana Córdoba — Senior Android Engineer & Tech Lead",
-    heroTagline = "High-Impact Android Architecture & Agentic AI Systems",
-    heroSubtitle = "7+ years of experience engineering robust mobile systems in high-demand environments (banking & consumer apps). Specialized in Kotlin, Jetpack Compose, Clean Architecture (MVVM/UDF), legacy modernization, and autonomous AI-driven workflows.",
-    heroCtaHomeTutor = "Explore HomeTutorPro 📱",
-    heroCtaAgentic = "My Agentic AI Journey 🤖",
+    heroTitle = "Susana Córdoba",
+    heroTagline = "Senior Android Engineer & Tech Lead · Babel",
+    heroLocation = "Sevilla / Jerez de la Frontera / Remote · Spain",
+    heroSubtitle = "I've spent 7+ years building Android apps (currently at Babel, previously at NTT Data and Qaroní). I work mostly with Kotlin and Jetpack Compose, cleaning up legacy codebases, keeping domain logic away from the Android SDK, and automating repetitive code checks.",
+    heroCtaHomeTutor = "See HomeTutorPro",
+    heroCtaAgentic = "How I use AI in CI",
 
-    htpEyebrow = "FEATURED CASE STUDY",
-    htpSubtitle = "Mobile Productivity for Private In-Home Tutors",
-    htpDescription = "A production-grade Android application engineered with Clean Architecture and Jetpack Compose, designed to solve scheduling, finance, and student tracking for mobile tutors.",
-    htpWhyTitle = "🧠 Why This Project Exists",
-    htpWhyText = "HomeTutorPro is not a toy demo. It exists to model realistic, production-grade Android architecture, implement rigorous layered Clean Architecture with offline-first persistence, and solve actual everyday friction for mobile private tutors traveling between student homes.",
-    htpArchitecturePillarsTitle = "🏗️ Architecture Pillars",
+    htpEyebrow = "Project · Android",
+    htpSubtitle = "Offline-First App for Private Tutors",
+    htpDescription = "An Android app written in Kotlin and Jetpack Compose to manage schedules, student rates, and pending payments without needing an internet connection.",
+    htpWhyTitle = "Why I built it",
+    htpWhyText = "A tutor going from house to house needs to log lessons in basements or rural areas with no signal, handle different hourly rates per student, and see who still owes money. I wanted an app that actually works offline first, with the whole domain layer written in pure Kotlin.",
+    htpArchitecturePillarsTitle = "How it's structured",
     htpArchitectureHighlights = listOf(
-        "Layered Clean Architecture: Strict separation of concerns across Domain (pure Kotlin), Data, and Presentation with MVVM and UDF.",
-        "Offline-First Design: Room database as the single source of truth with background synchronization.",
-        "Type-Safe Navigation: Sealed hierarchy for type-safe route destinations across Compose screens.",
-        "Agentic AI Verification: Local Gemini-powered audit orchestrator checking architecture rules, KDocs, security, and test skeletons."
+        "Three layers: pure Kotlin domain/ (no Android imports), data/ with Room and WorkManager, and presentation/ in Compose + MVVM.",
+        "Room is the Single Source of Truth; Firestore syncs in the background when there is connectivity.",
+        "Type-safe navigation in Compose using sealed routes instead of raw string concatenation.",
+        "A set of 5 Python scripts using Gemini that check every diff against AGENTS.md before pushing."
     ),
-    htpKeyFeaturesTitle = "✨ Key Mobile Features",
+    htpKeyFeaturesTitle = "What it does",
     htpKeyFeatures = listOf(
-        "Student Profiles: Complete records with contact info, subjects, hourly rates, and notes.",
-        "Dynamic Schedule: Daily and weekly agenda optimized for traveling tutors.",
-        "Integrated Maps: Direct navigation to student addresses via Google Maps intents.",
-        "Finance & Attendance: Lesson tracking, rates, payment status, and pending balances.",
-        "Direct Communication: One-tap shortcuts for WhatsApp messaging and email.",
-        "Resource Management: PDF and document organization organized per student."
+        "Student profiles with subjects, hourly rates, and lesson notes.",
+        "Recurring schedules calculated in memory with delta exceptions so SQLite stays small.",
+        "Direct Google Maps shortcuts to open the student's address.",
+        "Attendance tracking, payment history, and unpaid balance totals.",
+        "Quick WhatsApp and email actions per student.",
+        "Shared PDFs and study files organized by student."
     ),
-    htpScreenshotsTitle = "📸 App Screenshots (Play Store Ready)",
+    htpScreenshotsTitle = "App screenshots",
     htpScreenshots = listOf(
-        "/images/hometutor/play_store/01_dashboard.jpg" to "Dashboard & Overview",
+        "/images/hometutor/play_store/01_dashboard.jpg" to "Dashboard",
         "/images/hometutor/play_store/03_sue_ia.jpg" to "Sue IA Assistant",
-        "/images/hometutor/play_store/04_widget.jpg" to "Quick Access Widget",
-        "/images/hometutor/play_store/05_alumnos.jpg" to "Student Directory",
-        "/images/hometutor/play_store/06_perfil_gps.jpg" to "Profile & GPS Routes",
-        "/images/hometutor/play_store/08_finanzas_cobros.jpg" to "Finances & Billing",
-        "/images/hometutor/play_store/07_horario_vertical.jpg" to "Daily Schedule (Vertical)",
-        "/images/hometutor/play_store/landscape_01_horario_panoramico.jpg" to "Weekly Calendar (Panoramic)"
+        "/images/hometutor/play_store/04_widget.jpg" to "Glance Widget",
+        "/images/hometutor/play_store/05_alumnos.jpg" to "Student List",
+        "/images/hometutor/play_store/06_perfil_gps.jpg" to "Profile & GPS",
+        "/images/hometutor/play_store/08_finanzas_cobros.jpg" to "Billing & Balances",
+        "/images/hometutor/play_store/07_horario_vertical.jpg" to "Daily Schedule",
+        "/images/hometutor/play_store/landscape_01_horario_panoramico.jpg" to "Weekly Schedule (Landscape)"
     ),
-    htpCtaGithub = "View Source Code on GitHub ⭐️",
+    htpCtaGithub = "Source on GitHub ->",
 
-    agenticEyebrow = "ENGINEERING METHODOLOGY",
-    agenticTitle = "My Journey into Agentic Programming 🤖",
-    agenticSubtitle = "How I transitioned from conventional Android development to designing specialized AI agents that enforce architecture rules, generate tests, and audit production code.",
-    agenticPillar1Title = "1. Deterministic Safeguards",
-    agenticPillar1Desc = "LLMs are probabilistic; software architecture cannot be. I established strict rules (AGENTS.md) and automated Gradle / Git diff scrapers so agents only act within well-defined boundaries.",
-    agenticPillar2Title = "2. Multi-Agent Specialization",
-    agenticPillar2Desc = "Rather than relying on one general prompt, I built 5 distinct sub-agents: Architecture Auditor, Security Scanner, Test Scaffolder, KDoc Specialist, and Refactor Assistant.",
-    agenticPillar3Title = "3. Production Resilience",
-    agenticPillar3Desc = "Real-world AI systems face rate limits (HTTP 429) and quota depletion. I engineered exponential backoff algorithms and developer loop mocks so work never stalls.",
-    agenticPhilosophyTitle = "💡 Core Philosophy: 'Agents Propose, Compilers & Tests Dispose'",
-    agenticPhilosophyText = "Agentic programming isn't about replacing developer judgment—it's about automating the cognitive burden of repetitive verification. By treating agent prompts as version-controlled code, our mobile architecture remains pristine even under rapid iteration.",
-    agenticBlogLink = "Read my deep-dive article on Agentic Android Engineering →",
+    agenticEyebrow = "Automation · agents_dev/",
+    agenticTitle = "5 review scripts I run before pushing",
+    agenticSubtitle = "Instead of catching the same architectural slips in PRs, I wrote 5 small Python scripts that inspect each Git diff against AGENTS.md. Gradle and JUnit still have the final say.",
+    agenticPipelineTitle = "git diff -> AGENTS.md -> Gradle & JUnit",
+    agenticStages = listOf(
+        AgentPipelineStage(
+            name = "Architecture Auditor",
+            input = "git diff + AGENTS.md",
+            validates = "Flags Android SDK imports leaking into domain/, mutable state exposed from ViewModels, or raw string navigation routes."
+        ),
+        AgentPipelineStage(
+            name = "Security Scanner",
+            input = "git diff + OWASP checks",
+            validates = "Looks for hardcoded keys, unvalidated intents, missing permission checks, or unsafe Room/Firestore queries.",
+            isSecurity = true
+        ),
+        AgentPipelineStage(
+            name = "Test Scaffolder",
+            input = "domain/ & viewmodels/ diff",
+            validates = "Drafts JUnit 5 + MockK test skeletons whenever a new use case or ViewModel is added.",
+            isVerification = true
+        ),
+        AgentPipelineStage(
+            name = "KDoc Specialist",
+            input = "public APIs & composables",
+            validates = "Lists public classes, use cases, or Screen/Content composables missing KDoc comments."
+        ),
+        AgentPipelineStage(
+            name = "Refactor Assistant",
+            input = "line counts + AST",
+            validates = "Warns when a file grows past 300 lines, a function past 60, or a when-block gets too big to read."
+        )
+    ),
+    agenticSnippetTitle = "agents_dev/orchestrator.py",
+    agenticPhilosophyTitle = "The compiler and tests always win",
+    agenticPhilosophyText = "The rules live in AGENTS.md right next to the code. If the Gemini free tier returns HTTP 429, the script backs off with jitter or falls back locally so I'm never blocked waiting on an API.",
+    agenticBlogLink = "Read my notes on how this works ->",
+    agenticBlogSlug = "building-home-tutor-pro",
 
-    expEyebrow = "TRACK RECORD & EXPERTISE",
-    expTitle = "Professional Experience & Technical Leadership",
-    expSummary = "Senior Android Engineer with 7+ years of experience building and maintaining production mobile applications in high-demand environments such as banking and consumer products. Specialized in modern Android architectures (Kotlin, Jetpack Compose, Clean Architecture) applied to real-world systems with a strong focus on legacy recovery, long-term maintainability, and delivery reliability. Experienced in contributing to architectural decisions, mentoring engineers, and engineering automated agentic workflows.",
-    expCapabilitiesTitle = "🛠 Core Technical Capabilities",
+    expEyebrow = "Work history",
+    expTitle = "Experience",
+    expCapabilitiesTitle = "Tools I use daily",
     expMilestones = listOf(
         MilestoneStrings(
             role = "Software Engineer Mobile II",
-            company = "Babel (Sevilla, España)",
+            company = "Babel (Sevilla, Spain)",
             period = "2026 - Present",
-            summary = "Developing native Android applications using Kotlin and Jetpack Compose following Clean Architecture principles.",
+            summary = "",
             highlights = listOf(
-                "Develop Android applications using Kotlin and Jetpack Compose, following Clean Architecture principles.",
-                "Collaborate with cross-functional teams to deliver high-quality features and optimize performance.",
-                "Ensure code quality through testing, code reviews, and best development practices."
+                "Building native Android features in Kotlin and Jetpack Compose.",
+                "Working with product and QA on app performance and release stability.",
+                "Writing unit tests and reviewing PRs with the team."
             ),
             technologies = listOf("Kotlin", "Jetpack Compose", "Clean Architecture", "Testing", "Coroutines")
         ),
         MilestoneStrings(
             role = "Senior Android Engineer / Tech Lead",
-            company = "Qaroní (Jerez de la Frontera, España)",
+            company = "Qaroní (Jerez de la Frontera, Spain)",
             period = "2024 - 2026",
-            summary = "Technical leadership in complex Android applications, architectural decision-making, and legacy modernization.",
+            summary = "Led Android architecture decisions and stabilized older projects.",
             highlights = listOf(
-                "Technical leadership in complex Android applications and architectural decision-making.",
-                "Recovery and stabilization of legacy projects through progressive refactoring and structural improvements.",
-                "Implementation of Clean Architecture, MVVM, and state management in production systems.",
-                "Mentoring junior and mid-level developers, improving code quality and review practices.",
-                "Development of new features using Kotlin and Jetpack Compose in live products."
+                "Refactored legacy Android apps step by step without halting feature delivery.",
+                "Moved XML screens to Jetpack Compose with MVVM and unidirectional state.",
+                "Mentored junior and mid-level developers through code reviews."
             ),
             technologies = listOf("Kotlin", "Jetpack Compose", "Clean Architecture", "MVVM", "Legacy Recovery", "Mentoring")
         ),
         MilestoneStrings(
             role = "Senior Android Engineer",
-            company = "Devoteam (Jerez de la Frontera, España)",
+            company = "Devoteam (Jerez de la Frontera, Spain)",
             period = "2023 - 2024",
-            summary = "Native Android and Kotlin Multiplatform development across client and strategic product initiatives.",
+            summary = "Native Android and Kotlin Multiplatform projects.",
             highlights = listOf(
-                "Native Android development using Kotlin and Java across product and client projects.",
-                "Implementation of Jetpack Compose and Kotlin Multiplatform in production apps.",
-                "Application of Clean Architecture and modern reactive patterns in complex codebases.",
-                "Work in agile, cross-functional teams delivering real-world mobile products."
+                "Shipped production features in Kotlin, Java, Jetpack Compose, and KMP.",
+                "Worked with Coroutines and Flow in multi-module codebases."
             ),
             technologies = listOf("Kotlin", "Jetpack Compose", "KMP", "Clean Architecture", "Java")
         ),
@@ -197,49 +225,35 @@ val EnglishStrings = AppStrings(
             role = "Senior Android Engineer",
             company = "NTT Data Europe & Latam (CaixaBankNow)",
             period = "2020 - 2023",
-            summary = "Development and maintenance of large-scale banking mobile application (CaixaBankNow).",
+            summary = "Worked on the CaixaBankNow mobile banking app.",
             highlights = listOf(
-                "Development and maintenance of large-scale banking mobile application (CaixaBankNow).",
-                "Implementation of MVP, MVVM, and Clean Architecture in complex legacy systems.",
-                "Integration with CI/CD pipelines using Jenkins, GitHub, and AppCenter.",
-                "Technical mentoring of junior developers and stabilization of critical banking flows."
+                "Maintained and updated critical banking flows across MVP, MVVM, and Clean Architecture.",
+                "Managed CI/CD builds with Jenkins, GitHub, and AppCenter.",
+                "Helped onboard and mentor junior Android developers."
             ),
             technologies = listOf("Kotlin", "Java", "Banking Apps", "Clean Architecture", "CI/CD", "Jenkins")
         ),
         MilestoneStrings(
             role = "Mobile Developer (Android / iOS)",
-            company = "Ecommerce Farm (Jerez de la Frontera, España)",
+            company = "Ecommerce Farm (Jerez de la Frontera, Spain)",
             period = "2019 - 2020",
-            summary = "Development and maintenance of real-time sports betting applications for Android and iOS.",
+            summary = "Real-time sports betting apps for Android and iOS.",
             highlights = listOf(
-                "Development and maintenance of a sports betting application for Android and iOS.",
-                "Android stack: MVVM, Retrofit, Firebase, RxJava, real-time features.",
-                "iOS development using Swift with MVC/MVVM patterns."
+                "Built Android features using MVVM, Retrofit, Firebase, and RxJava.",
+                "Worked on iOS modules in Swift (MVC/MVVM)."
             ),
             technologies = listOf("Kotlin", "Swift", "Android", "iOS", "Firebase", "RxJava")
-        ),
-        MilestoneStrings(
-            role = "Agentic Programming Pioneer & Creator",
-            company = "HomeTutorPro & Independent Research",
-            period = "2024 - Present",
-            summary = "Designing autonomous AI audit suites, local Gemini orchestrators, and on-device Edge AI workflows.",
-            highlights = listOf(
-                "Engineered a local 5-agent audit orchestrator powered by Gemini models to validate Android code against strict architectural rules.",
-                "Implemented resilient rate-limit handling with exponential backoff and test mocks for free-tier LLM integrations.",
-                "Automated repetitive engineering tasks: KDoc autocompletion, Hilt module injection verification, and JUnit test generation."
-            ),
-            technologies = listOf("Gemini API", "Python", "Multi-Agent Systems", "Prompt Engineering", "CI Automation")
         )
     ),
 
-    blogEyebrow = "ARTICLES & WRITING",
-    blogTitle = "Engineering Blog & Technical Insights",
-    blogSubtitle = "Deep dives into on-device AI architectures, local RAG on Android, RAM engineering, and autonomous agent workflows.",
-    blogReadArticle = "Read Article →",
+    blogEyebrow = "Writing",
+    blogTitle = "Technical Notes",
+    blogSubtitle = "Articles I've written about on-device LLMs, SQLite scheduling tricks, Android RAM limits, and automating code reviews.",
+    blogReadArticle = "Read ->",
     blogPosts = listOf(
         BlogPostStrings(
             title = "Infinite Recurring Schedules Without Database Bloat: The Delta-Exception Pattern in Android SQLite & Clean Architecture",
-            description = "Solving the calendar recurrence dilemma in mobile: why pre-generating rows destroys SQLite performance, and how in-memory projection with isolated delta exceptions enables infinite schedules with zero database maintenance.",
+            description = "Why pre-generating calendar rows slows down SQLite, and how calculating recurrences in memory with delta exceptions keeps the database tiny.",
             date = "2026-11-18",
             readingTime = "10 min read",
             tags = listOf("Android", "Clean Architecture", "Room", "SQLite", "Algorithms", "Kotlin"),
@@ -247,7 +261,7 @@ val EnglishStrings = AppStrings(
         ),
         BlogPostStrings(
             title = "Shift-Left Agentic Quality: CI Guardrails, Smart Token Optimization & Pre-Push Git Hooks",
-            description = "How to scale automated AI code reviews in production without hitting rate limits: AST layer context classification, 85% prompt consolidation, zero-noise PR filtering, and local pre-push git barriers.",
+            description = "How I cut prompt tokens by 85% and hooked local AI review scripts into pre-push Git hooks without hitting API rate limits.",
             date = "2026-11-09",
             readingTime = "9 min read",
             tags = listOf("CI/CD", "Shift-Left", "Git Hooks", "OWASP Mobile", "Clean Architecture"),
@@ -255,7 +269,7 @@ val EnglishStrings = AppStrings(
         ),
         BlogPostStrings(
             title = "From Chatbots to Autonomous Agents: Building a Self-Healing ReAct Loop for Android Development",
-            description = "Moving beyond passive chat assistants: building a decoupled Python ReAct engine with surgical patch_file editing, closed-loop Gradle compiler self-healing, and human-in-the-loop verification.",
+            description = "Writing a small Python ReAct loop that patches files and re-runs Gradle until the build passes.",
             date = "2026-11-06",
             readingTime = "10 min read",
             tags = listOf("Android", "Agentic Coding", "Python", "Gradle", "Kotlin", "ReAct"),
@@ -263,15 +277,15 @@ val EnglishStrings = AppStrings(
         ),
         BlogPostStrings(
             title = "Operational Kill-Switches in Android: Firebase Remote Config with Clean Architecture, Glance Widgets & Edge AI",
-            description = "Why feature flags in production mobile apps are not just for A/B testing: implementing emergency operational kill-switches, reactive StateFlow updates, instant Glance widget invalidation, and real-time on-device LLM RAM eviction.",
+            description = "Using Firebase Remote Config as an emergency off-switch for heavy features, Glance widgets, and local LLMs.",
             date = "2026-11-02",
             readingTime = "9 min read",
             tags = listOf("Android", "Firebase", "Clean Architecture", "Edge AI", "Glance Widget", "Kotlin"),
             slug = "operational-killswitches-remote-config-android"
         ),
         BlogPostStrings(
-            title = "Building HomeTutorPro: How I Mastered Agentic Programming",
-            description = "A practical breakdown of designing a 5-agent audit suite for Android: handling rate limits, prompt engineering, and deterministic architectural safeguards.",
+            title = "Building HomeTutorPro: Designing a 5-Agent Audit Suite for Android",
+            description = "How I set up 5 review scripts for HomeTutorPro, handled HTTP 429 rate limits, and kept rules in AGENTS.md.",
             date = "2026-10-02",
             readingTime = "8 min read",
             tags = listOf("Android", "Agentic Coding", "Kotlin", "Gemini"),
@@ -279,7 +293,7 @@ val EnglishStrings = AppStrings(
         ),
         BlogPostStrings(
             title = "On-Device AI & Local RAG in Android: Running Gemma with MediaPipe",
-            description = "Architectural blueprint for running a 100% offline, GDPR-compliant LLM on Android with zero API costs: local RAG over Room DB, INT4 quantization, and native GPU acceleration.",
+            description = "Running Gemma offline on Android with MediaPipe, INT4 quantization, and local RAG over Room.",
             date = "2026-09-28",
             readingTime = "10 min read",
             tags = listOf("Android", "On-Device AI", "Gemma", "MediaPipe", "Local RAG"),
@@ -287,7 +301,7 @@ val EnglishStrings = AppStrings(
         ),
         BlogPostStrings(
             title = "The Hybrid Pattern in Mobile AI: Deterministic Fast-Path (<5ms) vs LLM",
-            description = "Why sending everything to a language model is a major mobile anti-pattern, and how a two-tier hybrid architecture delivers 0ms conflict resolution and zero hallucinations.",
+            description = "Why sending every user action to an LLM is slow on mobile, and how a deterministic fast-path solves simple intents in under 5ms.",
             date = "2026-09-15",
             readingTime = "7 min read",
             tags = listOf("Clean Architecture", "Kotlin", "Performance", "Edge AI"),
@@ -295,7 +309,7 @@ val EnglishStrings = AppStrings(
         ),
         BlogPostStrings(
             title = "RAM Engineering for Android 15-17: Running LLMs Without OOM Crashes",
-            description = "Surviving strict per-app memory limits on modern Android: 16 KB page alignment, parallel warm-up during speech, and smart idle memory release.",
+            description = "Dealing with tight per-app RAM limits on Android 15–17, 16 KB page alignment, and unloading models when idle.",
             date = "2026-08-20",
             readingTime = "9 min read",
             tags = listOf("Android 15-17", "Memory Management", "NDK", "MediaPipe"),
@@ -303,86 +317,112 @@ val EnglishStrings = AppStrings(
         )
     ),
 
-    footerCopyright = "© 2026 Susana Córdoba Serrano • Built with Kotlin & Kobweb • Deployed with Firebase Hosting"
+    footerCopyright = "© 2026 Susana Córdoba Serrano · Kotlin + Kobweb"
 )
 
 val SpanishStrings = AppStrings(
-    navRole = "Senior Android & Tech Lead",
+    navRole = "Android Engineer & Tech Lead",
     navHome = "Inicio",
     navHomeTutorPro = "HomeTutorPro",
-    navAgentic = "IA Agéntica",
+    navAgentic = "Scripts y CI",
     navExperience = "Experiencia",
     navBlog = "Blog",
     languageToggleLabel = "EN",
     languageToggleTooltip = "Switch to English",
 
-    heroTitle = "Susana Córdoba — Senior Android Engineer & Tech Lead",
-    heroTagline = "Arquitectura Android de Alto Impacto & Sistemas con IA Agéntica",
-    heroSubtitle = "Más de 7 años de experiencia diseñando sistemas móviles robustos en entornos de alta exigencia (banca y aplicaciones de consumo masivo). Especializada en Kotlin, Jetpack Compose, Clean Architecture (MVVM/UDF), modernización de código legacy y desarrollo agéntico con IA.",
-    heroCtaHomeTutor = "Ver HomeTutorPro 📱",
-    heroCtaAgentic = "Mi Camino en IA Agéntica 🤖",
+    heroTitle = "Susana Córdoba",
+    heroTagline = "Senior Android Engineer & Tech Lead · Babel",
+    heroLocation = "Sevilla / Jerez de la Frontera / Remoto · España",
+    heroSubtitle = "Llevo más de 7 años haciendo aplicaciones Android (ahora en Babel, antes en NTT Data y Qaroní). Trabajo sobre todo con Kotlin y Jetpack Compose, limpiando proyectos legacy, manteniendo el dominio separado del SDK de Android y automatizando revisiones de código.",
+    heroCtaHomeTutor = "Ver HomeTutorPro",
+    heroCtaAgentic = "Cómo uso IA en CI",
 
-    htpEyebrow = "CASO DE ESTUDIO DESTACADO",
-    htpSubtitle = "Productividad Móvil para Profesores Particulares a Domicilio",
-    htpDescription = "Aplicación Android orientada a producción diseñada con Clean Architecture y Jetpack Compose, pensada para resolver la gestión de horarios, finanzas y seguimiento de alumnos para profesores itinerantes.",
-    htpWhyTitle = "🧠 Por Qué Existe Este Proyecto",
-    htpWhyText = "HomeTutorPro no es una maqueta de juguete. Nació para modelar una arquitectura Android real y escalable, implementar Clean Architecture rigurosa con persistencia offline-first y resolver los problemas diarios de los profesores que se desplazan continuamente entre domicilios.",
-    htpArchitecturePillarsTitle = "🏗️ Pilares de Arquitectura",
+    htpEyebrow = "Proyecto · Android",
+    htpSubtitle = "App Offline-First para Profesores Particulares",
+    htpDescription = "Una app Android en Kotlin y Jetpack Compose para llevar horarios, tarifas por alumno y cobros pendientes sin depender de tener conexión.",
+    htpWhyTitle = "Por qué la hice",
+    htpWhyText = "Un profesor que va de casa en casa necesita apuntar clases en sitios sin cobertura, manejar tarifas distintas según el alumno y saber qué tiene pendiente de cobro. Quería una app que funcionara de verdad sin internet, con toda la lógica de negocio en Kotlin puro sin tocar el SDK de Android.",
+    htpArchitecturePillarsTitle = "Cómo está montada",
     htpArchitectureHighlights = listOf(
-        "Clean Architecture en 3 Capas: Separación estricta entre Dominio (Kotlin puro sin SDK de Android), Capa de Datos (Room/Offline-First) y Presentación reactiva con MVVM y UDF.",
-        "Diseño Offline-First: Base de datos Room como única fuente de la verdad con sincronización en segundo plano.",
-        "Navegación Type-Safe: Jerarquía sellada (sealed types) para rutas y destinos totalmente seguros en Jetpack Compose.",
-        "Verificación Agéntica con IA: Orquestador local con Gemini para validar reglas arquitectónicas, KDocs, seguridad y esqueletos de test."
+        "Tres capas separadas: domain/ en Kotlin puro (sin imports de Android), data/ con Room y WorkManager, y presentation/ en Compose + MVVM.",
+        "Room manda siempre como fuente única de datos; Firestore sincroniza en segundo plano cuando vuelve la red.",
+        "Navegación tipada en Compose con rutas selladas para no ir concatenando strings.",
+        "5 scripts en Python con Gemini que revisan cada diff frente a AGENTS.md antes de hacer push."
     ),
-    htpKeyFeaturesTitle = "✨ Funcionalidades Clave en Móvil",
+    htpKeyFeaturesTitle = "Qué hace la app",
     htpKeyFeatures = listOf(
-        "Fichas de Alumnos: Registro completo con datos de contacto, asignaturas, tarifa horaria y notas.",
-        "Horario Dinámico: Agenda diaria y semanal optimizada para los trayectos del profesor.",
-        "Mapas Integrados: Navegación directa al domicilio del alumno mediante intents de Google Maps.",
-        "Finanzas y Asistencia: Control de clases impartidas, tarifas, estado de cobro y saldo pendiente.",
-        "Comunicación Directa: Accesos directos para enviar mensajes por WhatsApp y correo en un solo toque.",
-        "Gestión de Recursos: Organización de archivos PDF y material didáctico por estudiante."
+        "Fichas de alumnos con asignaturas, precio por hora y notas de clase.",
+        "Horarios recurrentes calculados en memoria con excepciones para no llenar SQLite de filas.",
+        "Acceso directo a Google Maps con la dirección de cada alumno.",
+        "Control de asistencia, pagos realizados y saldo pendiente.",
+        "Botones rápidos para escribir por WhatsApp o correo al alumno.",
+        "Carpetas de PDFs y apuntes organizados por estudiante."
     ),
-    htpScreenshotsTitle = "📸 Capturas de la Aplicación (Play Store Ready)",
+    htpScreenshotsTitle = "Capturas de la app",
     htpScreenshots = listOf(
-        "/images/hometutor/play_store/01_dashboard.jpg" to "Panel y Resumen",
+        "/images/hometutor/play_store/01_dashboard.jpg" to "Panel principal",
         "/images/hometutor/play_store/03_sue_ia.jpg" to "Asistente Sue IA",
-        "/images/hometutor/play_store/04_widget.jpg" to "Widget de Acceso Rápido",
-        "/images/hometutor/play_store/05_alumnos.jpg" to "Fichas de Alumnos",
-        "/images/hometutor/play_store/06_perfil_gps.jpg" to "Perfil y Rutas GPS",
-        "/images/hometutor/play_store/08_finanzas_cobros.jpg" to "Finanzas y Cobros",
-        "/images/hometutor/play_store/07_horario_vertical.jpg" to "Horario Diario (Vertical)",
-        "/images/hometutor/play_store/landscape_01_horario_panoramico.jpg" to "Horario Semanal (Panorámico)"
+        "/images/hometutor/play_store/04_widget.jpg" to "Glance Widget",
+        "/images/hometutor/play_store/05_alumnos.jpg" to "Lista de alumnos",
+        "/images/hometutor/play_store/06_perfil_gps.jpg" to "Perfil y GPS",
+        "/images/hometutor/play_store/08_finanzas_cobros.jpg" to "Cobros y saldos",
+        "/images/hometutor/play_store/07_horario_vertical.jpg" to "Horario diario",
+        "/images/hometutor/play_store/landscape_01_horario_panoramico.jpg" to "Horario semanal (Horizontal)"
     ),
-    htpCtaGithub = "Ver Código Fuente en GitHub ⭐️",
+    htpCtaGithub = "Código en GitHub ->",
 
-    agenticEyebrow = "METODOLOGÍA DE INGENIERÍA",
-    agenticTitle = "Mi Camino en la Programación Agéntica 🤖",
-    agenticSubtitle = "Cómo pasé del desarrollo Android convencional a diseñar agentes de IA especializados que auditan reglas de arquitectura, generan tests y supervisan código en producción.",
-    agenticPillar1Title = "1. Salvaguardas Deterministas",
-    agenticPillar1Desc = "Los LLMs son probabilísticos; la arquitectura de software no puede serlo. Diseñé reglas estrictas (AGENTS.md) y extractores automatizados de Gradle y Git para que los agentes operen siempre bajo límites seguros y predecibles.",
-    agenticPillar2Title = "2. Especialización Multi-Agente",
-    agenticPillar2Desc = "En lugar de depender de un prompt genérico, creé 5 sub-agentes especializados: Auditor de Arquitectura, Escáner de Seguridad, Generador de Tests, Especialista en KDocs y Asistente de Refactorización.",
-    agenticPillar3Title = "3. Resiliencia en Producción",
-    agenticPillar3Desc = "Los sistemas de IA reales sufren límites de tasa (HTTP 429) y agotamiento de cuota. Desarrollé algoritmos con backoff exponencial y mocks en bucle de desarrollo para que el trabajo nunca se bloquee.",
-    agenticPhilosophyTitle = "💡 Filosofía Fundamental: 'Los agentes proponen, el compilador y los tests disponen'",
-    agenticPhilosophyText = "La programación agéntica no busca sustituir el criterio de la desarrolladora, sino liberar la carga cognitiva de la verificación repetitiva. Al tratar las instrucciones del agente como código versionado, la arquitectura de la app se mantiene impecable incluso con iteraciones rápidas.",
-    agenticBlogLink = "Leer mi artículo en profundidad sobre Ingeniería Android Agéntica →",
+    agenticEyebrow = "Automatización · agents_dev/",
+    agenticTitle = "5 scripts de revisión antes de hacer push",
+    agenticSubtitle = "Para no revisar siempre los mismos despistes a mano en las PRs, monté 5 scripts en Python que leen el diff de Git y lo comparan con AGENTS.md. Al final siempre mandan Gradle y los tests.",
+    agenticPipelineTitle = "git diff -> AGENTS.md -> Gradle y JUnit",
+    agenticStages = listOf(
+        AgentPipelineStage(
+            name = "Architecture Auditor",
+            input = "git diff + AGENTS.md",
+            validates = "Avisa si se cuela algún import de Android en domain/, si un ViewModel expone estado mutable o si hay rutas escritas a mano."
+        ),
+        AgentPipelineStage(
+            name = "Security Scanner",
+            input = "git diff + reglas OWASP",
+            validates = "Busca claves hardcodeadas, intents sin validar, permisos sin comprobar o consultas inseguras en Room/Firestore.",
+            isSecurity = true
+        ),
+        AgentPipelineStage(
+            name = "Test Scaffolder",
+            input = "diff de domain/ y viewmodels/",
+            validates = "Prepara esqueletos de tests en JUnit 5 y MockK cada vez que añado un caso de uso o un ViewModel nuevo.",
+            isVerification = true
+        ),
+        AgentPipelineStage(
+            name = "KDoc Specialist",
+            input = "APIs públicas y composables",
+            validates = "Señala clases públicas, casos de uso o pantallas Screen/Content a las que les falte KDoc."
+        ),
+        AgentPipelineStage(
+            name = "Refactor Assistant",
+            input = "líneas por fichero + AST",
+            validates = "Marca ficheros que pasan de 300 líneas, funciones de más de 60 o bloques when que conviene partir."
+        )
+    ),
+    agenticSnippetTitle = "agents_dev/orchestrator.py",
+    agenticPhilosophyTitle = "Al final mandan el compilador y los tests",
+    agenticPhilosophyText = "Las reglas están en AGENTS.md junto al código. Si la API gratuita de Gemini devuelve HTTP 429, el script espera con backoff exponencial o tira de fallback local para no dejarme bloqueada.",
+    agenticBlogLink = "Leer mis notas sobre cómo funciona ->",
+    agenticBlogSlug = "es/building-home-tutor-pro",
 
-    expEyebrow = "TRAYECTORIA Y ESPECIALIZACIÓN",
-    expTitle = "Experiencia Profesional y Liderazgo Técnico",
-    expSummary = "Senior Android Engineer con más de 7 años de experiencia construyendo y manteniendo aplicaciones móviles en producción dentro de entornos de alta exigencia como el sector bancario y productos de consumo. Especializada en arquitecturas Android modernas (Kotlin, Jetpack Compose, Clean Architecture) aplicadas a sistemas reales con un fuerte foco en recuperación de código legacy, mantenibilidad a largo plazo y fiabilidad en las entregas. Experiencia en toma de decisiones de arquitectura, mentoría técnica y flujos agénticos avanzados.",
-    expCapabilitiesTitle = "🛠 Capacidades Técnicas Principales",
+    expEyebrow = "Trayectoria",
+    expTitle = "Experiencia",
+    expCapabilitiesTitle = "Con lo que trabajo a diario",
     expMilestones = listOf(
         MilestoneStrings(
             role = "Software Engineer Mobile II",
             company = "Babel (Sevilla, España)",
-            period = "2026 - Presente",
-            summary = "Desarrollo de aplicaciones Android nativas utilizando Kotlin y Jetpack Compose siguiendo principios de Clean Architecture.",
+            period = "2026 - Actualidad",
+            summary = "",
             highlights = listOf(
-                "Desarrollo de aplicaciones Android nativas con Kotlin y Jetpack Compose bajo Clean Architecture.",
-                "Colaboración con equipos multidisciplinares para entregar funcionalidades de alta calidad y optimizar rendimiento.",
-                "Aseguramiento de calidad de código mediante testing, code reviews y mejores prácticas de ingeniería."
+                "Desarrollo de funcionalidades nativas en Android con Kotlin y Jetpack Compose.",
+                "Trabajo codo con codo con producto y QA para cuidar rendimiento y estabilidad.",
+                "Tests unitarios, code reviews y control de calidad con el equipo."
             ),
             technologies = listOf("Kotlin", "Jetpack Compose", "Clean Architecture", "Testing", "Coroutines")
         ),
@@ -390,13 +430,11 @@ val SpanishStrings = AppStrings(
             role = "Senior Android Engineer / Tech Lead",
             company = "Qaroní (Jerez de la Frontera, España)",
             period = "2024 - 2026",
-            summary = "Liderazgo técnico en aplicaciones Android complejas, toma de decisiones de arquitectura y modernización de código legacy.",
+            summary = "Liderazgo técnico en apps Android y rescate de proyectos heredados.",
             highlights = listOf(
-                "Liderazgo técnico en aplicaciones Android complejas y toma de decisiones arquitectónicas.",
-                "Recuperación y estabilización de proyectos legacy mediante refactorización progresiva y mejoras estructurales.",
-                "Implementación de Clean Architecture, MVVM y gestión de estados en sistemas en producción.",
-                "Mentoría a desarrolladores junior y mid-level, elevando prácticas de revisión y calidad de código.",
-                "Desarrollo de nuevas funcionalidades con Kotlin y Jetpack Compose en productos activos."
+                "Refactorización progresiva de proyectos legacy sin frenar nuevas entregas.",
+                "Paso de pantallas XML a Jetpack Compose con MVVM y estado unidireccional.",
+                "Mentoría a compañeros junior y mid en revisiones de código."
             ),
             technologies = listOf("Kotlin", "Jetpack Compose", "Clean Architecture", "MVVM", "Legacy Recovery", "Mentoring")
         ),
@@ -404,12 +442,10 @@ val SpanishStrings = AppStrings(
             role = "Senior Android Engineer",
             company = "Devoteam (Jerez de la Frontera, España)",
             period = "2023 - 2024",
-            summary = "Desarrollo nativo en Android y Kotlin Multiplatform en proyectos de cliente y producto estratégico.",
+            summary = "Proyectos en Android nativo y Kotlin Multiplatform.",
             highlights = listOf(
-                "Desarrollo nativo en Android con Kotlin y Java en proyectos de producto y clientes.",
-                "Implementación de Jetpack Compose y Kotlin Multiplatform en aplicaciones en producción.",
-                "Aplicación de Clean Architecture y patrones reactivos modernos en bases de código complejas.",
-                "Trabajo en equipos ágiles multidisciplinares entregando productos móviles a escala real."
+                "Desarrollo de apps en producción con Kotlin, Java, Jetpack Compose y KMP.",
+                "Trabajo con Coroutines y Flow en proyectos multimódulo."
             ),
             technologies = listOf("Kotlin", "Jetpack Compose", "KMP", "Clean Architecture", "Java")
         ),
@@ -417,12 +453,11 @@ val SpanishStrings = AppStrings(
             role = "Senior Android Engineer",
             company = "NTT Data Europe & Latam (CaixaBankNow)",
             period = "2020 - 2023",
-            summary = "Desarrollo y mantenimiento de la aplicación bancaria de gran escala CaixaBankNow.",
+            summary = "Desarrollo y mantenimiento de la app de banca CaixaBankNow.",
             highlights = listOf(
-                "Desarrollo y mantenimiento de aplicación bancaria móvil a gran escala (CaixaBankNow).",
-                "Implementación de MVP, MVVM y Clean Architecture en sistemas legacy de alta complejidad.",
-                "Integración con pipelines de CI/CD utilizando Jenkins, GitHub y AppCenter.",
-                "Mentoría técnica a desarrolladores junior y estabilización de flujos bancarios críticos."
+                "Mantenimiento de flujos críticos de banca entre MVP, MVVM y Clean Architecture.",
+                "Integración continua con Jenkins, GitHub y AppCenter.",
+                "Apoyo y mentoría a perfiles junior que entraban al proyecto."
             ),
             technologies = listOf("Kotlin", "Java", "Banking Apps", "Clean Architecture", "CI/CD", "Jenkins")
         ),
@@ -430,36 +465,23 @@ val SpanishStrings = AppStrings(
             role = "Mobile Developer (Android / iOS)",
             company = "Ecommerce Farm (Jerez de la Frontera, España)",
             period = "2019 - 2020",
-            summary = "Desarrollo y mantenimiento de aplicación de apuestas deportivas en tiempo real para Android e iOS.",
+            summary = "Apps de apuestas deportivas en tiempo real para Android e iOS.",
             highlights = listOf(
-                "Desarrollo y mantenimiento de aplicación de apuestas deportivas para Android e iOS.",
-                "Stack Android: MVVM, Retrofit, Firebase, RxJava y funcionalidades en tiempo real.",
-                "Desarrollo en iOS con Swift bajo patrones MVC/MVVM."
+                "Desarrollo Android con MVVM, Retrofit, Firebase y RxJava.",
+                "Módulos iOS en Swift con MVC y MVVM."
             ),
             technologies = listOf("Kotlin", "Swift", "Android", "iOS", "Firebase", "RxJava")
-        ),
-        MilestoneStrings(
-            role = "Pionera en Programación Agéntica & Creadora",
-            company = "HomeTutorPro e Investigación Independiente",
-            period = "2024 - Presente",
-            summary = "Diseño de herramientas personalizadas de orquestación multi-agente que automatizan auditorías arquitectónicas, revisiones de seguridad y scaffolding de tests.",
-            highlights = listOf(
-                "Diseñé un orquestador local de 5 agentes con modelos Gemini para validar código Android contra reglas estrictas de arquitectura.",
-                "Implementé control resiliente de límites de cuota (HTTP 429) con backoff exponencial y mocks para integraciones con LLMs.",
-                "Automaticé tareas rutinarias de ingeniería: autocompletado de KDocs, verificación de inyecciones Hilt y generación de tests JUnit."
-            ),
-            technologies = listOf("Gemini API", "Python", "Multi-Agent Systems", "Prompt Engineering", "CI Automation")
         )
     ),
 
-    blogEyebrow = "ARTÍCULOS Y PUBLICACIONES",
-    blogTitle = "Blog de Ingeniería y Notas Técnicas",
-    blogSubtitle = "Inmersiones técnicas en arquitectura de IA on-device, RAG local en Android, ingeniería de memoria RAM y flujos de trabajo agénticos.",
-    blogReadArticle = "Leer Artículo →",
+    blogEyebrow = "Artículos",
+    blogTitle = "Notas Técnicas",
+    blogSubtitle = "Cosas que he ido documentando sobre LLMs en local en Android, trucos de SQLite, límites de RAM y scripts de revisión.",
+    blogReadArticle = "Leer ->",
     blogPosts = listOf(
         BlogPostStrings(
             title = "Calendarios Recurrentes Infinitos sin Saturar SQLite: El Patrón Delta-Exception en Android y Clean Architecture",
-            description = "El dilema de la recurrencia en agendas móviles: por qué pregenerar filas destruye el rendimiento en SQLite y cómo la proyección en memoria con excepciones delta permite calendarios infinitos con cero coste de base de datos.",
+            description = "Por qué pregenerar filas frena SQLite y cómo calcular recurrencias en memoria con excepciones mantiene la base de datos ligera.",
             date = "2026-11-18",
             readingTime = "10 min de lectura",
             tags = listOf("Android", "Clean Architecture", "Room", "SQLite", "Algoritmos", "Kotlin"),
@@ -467,7 +489,7 @@ val SpanishStrings = AppStrings(
         ),
         BlogPostStrings(
             title = "Calidad Agéntica Shift-Left: Guardrails en CI, Optimización de Tokens y Git Hooks Pre-Push",
-            description = "Cómo escalar auditorías automáticas de código con IA sin agotar cuotas: clasificación por capas arquitectónicas con AST, 85% de ahorro de tokens, filtrado de ruido en PRs y barreras pre-push.",
+            description = "Cómo recorté un 85% los tokens de revisión y metí los scripts de chequeo en git hooks pre-push sin quemar cuotas.",
             date = "2026-11-09",
             readingTime = "9 min de lectura",
             tags = listOf("CI/CD", "Shift-Left", "Git Hooks", "OWASP Mobile", "Clean Architecture"),
@@ -475,7 +497,7 @@ val SpanishStrings = AppStrings(
         ),
         BlogPostStrings(
             title = "De Chatbots a Agentes Autónomos: Construyendo un Bucle ReAct con Auto-Sanación de Gradle para Android",
-            description = "Más allá de los chats pasivos: diseño de un motor ReAct en Python con parches quirúrgicos (patch_file), auto-sanación en bucle cerrado con Gradle y verificación humana obligatoria.",
+            description = "Un script ReAct en Python que aplica parches pequeños y vuelve a lanzar Gradle hasta que el proyecto compila.",
             date = "2026-11-06",
             readingTime = "10 min de lectura",
             tags = listOf("Android", "Agentic Coding", "Python", "Gradle", "Kotlin", "ReAct"),
@@ -483,15 +505,15 @@ val SpanishStrings = AppStrings(
         ),
         BlogPostStrings(
             title = "Kill-Switches Operativos en Android: Firebase Remote Config con Clean Architecture, Glance Widgets y Edge AI",
-            description = "Por qué las feature flags en producción móvil no son solo para A/B testing: implementación de frenos de emergencia operativos, reactividad con StateFlow, invalidación inmediata de widgets e invalidación de RAM de LLMs locales en tiempo real.",
+            description = "Cómo usar Firebase Remote Config como interruptor de emergencia para apagar funciones pesadas, widgets Glance o modelos locales.",
             date = "2026-11-02",
             readingTime = "9 min de lectura",
             tags = listOf("Android", "Firebase", "Clean Architecture", "Edge AI", "Glance Widget", "Kotlin"),
             slug = "es/operational-killswitches-remote-config-android"
         ),
         BlogPostStrings(
-            title = "Construyendo HomeTutorPro: Cómo Dominé la Programación Agéntica",
-            description = "Desglose práctico del diseño de una suite de 5 agentes para Android: control de cuotas, ingeniería de prompts y validación determinista de arquitectura.",
+            title = "Construyendo HomeTutorPro: Diseño de una Suite de 5 Agentes de Auditoría para Android",
+            description = "Cómo monté 5 scripts de revisión para HomeTutorPro, cómo gestiono los HTTP 429 y por qué las reglas están en AGENTS.md.",
             date = "2026-10-02",
             readingTime = "8 min de lectura",
             tags = listOf("Android", "Agentic Coding", "Kotlin", "Gemini"),
@@ -499,7 +521,7 @@ val SpanishStrings = AppStrings(
         ),
         BlogPostStrings(
             title = "IA On-Device y RAG Local en Android: Ejecutando Gemma con MediaPipe",
-            description = "Arquitectura para ejecutar un LLM 100% offline y conforme al RGPD en Android con 0€ de coste en APIs: RAG sobre Room DB, cuantización INT4 y aceleración GPU nativa.",
+            description = "Ejecutar Gemma sin internet en Android con MediaPipe, cuantización INT4 y RAG local sobre Room.",
             date = "2026-09-28",
             readingTime = "10 min de lectura",
             tags = listOf("Android", "On-Device AI", "Gemma", "MediaPipe", "Local RAG"),
@@ -507,7 +529,7 @@ val SpanishStrings = AppStrings(
         ),
         BlogPostStrings(
             title = "El Patrón Híbrido en IA Móvil: Fast-Path Determinista (<5ms) vs LLM",
-            description = "Por qué enviar todo al modelo de lenguaje es un antipatrón en móvil, y cómo una arquitectura en dos niveles ofrece resolución de conflictos en 0ms y cero alucinaciones.",
+            description = "Por qué pasar todo por un LLM en móvil es lento, y cómo resolver acciones simples en menos de 5ms sin usar el modelo.",
             date = "2026-09-15",
             readingTime = "7 min de lectura",
             tags = listOf("Clean Architecture", "Kotlin", "Performance", "Edge AI"),
@@ -515,7 +537,7 @@ val SpanishStrings = AppStrings(
         ),
         BlogPostStrings(
             title = "Ingeniería de Memoria RAM en Android 15-17: Ejecutando LLMs sin OOM Crashes",
-            description = "Cómo eludir los límites estrictos de memoria por app en Android moderno: alineación a páginas de 16 KB, calentamiento en paralelo durante la voz y descarga automática inteligente.",
+            description = "Lidiar con los límites de RAM por app en Android 15–17, alineación de páginas de 16 KB y descarga en reposo.",
             date = "2026-08-20",
             readingTime = "9 min de lectura",
             tags = listOf("Android 15-17", "Memory Management", "NDK", "MediaPipe"),
@@ -523,7 +545,7 @@ val SpanishStrings = AppStrings(
         )
     ),
 
-    footerCopyright = "© 2026 Susana Córdoba Serrano • Desarrollado con Kotlin y Kobweb • Alojado en Firebase Hosting"
+    footerCopyright = "© 2026 Susana Córdoba Serrano · Kotlin + Kobweb"
 )
 
 val LocalStrings = compositionLocalOf { EnglishStrings }

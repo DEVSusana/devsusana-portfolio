@@ -9,13 +9,13 @@ object LocalProjectsData {
     val homeTutorPro = Project(
         id = "hometutorpro",
         title = "HomeTutorPro",
-        subtitle = "Mobile Productivity for Private In-Home Tutors",
-        description = "A production-grade Android application engineered with Clean Architecture and Jetpack Compose, designed to solve scheduling, finance, and student tracking for mobile tutors.",
+        subtitle = "Offline-First Android App for Private In-Home Tutors",
+        description = "Android application built with Kotlin, Jetpack Compose, and 3-tier Clean Architecture to handle scheduling, billing, and student tracking without network dependency.",
         longDescription = """
-            HomeTutorPro was designed from the ground up as a resilient, real-world productivity system.
-            It tackles the friction private tutors face every day: navigating between locations, managing multi-tier pricing,
-            logging offline attendance in low-connectivity areas, and sharing class notes.
-            Built with strict Clean Architecture (Domain, Data, Presentation), offline-first Room persistence, and supported by a custom multi-agent AI audit suite.
+            HomeTutorPro solves daily operational friction for tutors traveling between student homes:
+            multi-tier hourly rates, offline attendance logging in low-connectivity areas, and route access.
+            Structured with strict layer isolation (pure Kotlin domain, Room offline-first data, Compose UDF presentation)
+            and verified by a 5-agent local audit pipeline.
         """.trimIndent(),
         iconPath = "/images/hometutor/ic_app_icon.png",
         bannerPath = "/images/hometutor/feature_graphic.png",

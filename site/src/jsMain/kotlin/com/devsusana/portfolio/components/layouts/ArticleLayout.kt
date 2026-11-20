@@ -15,6 +15,7 @@ import com.varabyte.kobweb.compose.ui.graphics.Color
 import com.varabyte.kobweb.compose.ui.modifiers.*
 import com.varabyte.kobweb.compose.ui.styleModifier
 import com.varabyte.kobweb.core.layout.Layout
+import com.varabyte.kobweb.silk.components.icons.fa.FaArrowLeft
 import com.varabyte.kobweb.silk.components.navigation.Link
 import com.varabyte.kobweb.silk.components.navigation.UncoloredLinkVariant
 import com.varabyte.kobweb.silk.components.navigation.UndecoratedLinkVariant
@@ -60,25 +61,17 @@ fun ArticleLayout(content: @Composable () -> Unit) {
                     variant = UndecoratedLinkVariant.then(UncoloredLinkVariant),
                     modifier = Modifier.cursor(Cursor.Pointer)
                 ) {
-                    Row(
+                    Box(
                         modifier = Modifier
-                            .size(32.px)
-                            .borderRadius(8.px)
-                            .backgroundColor(
-                                if (colorMode.isDark) Color.rgba(255, 255, 255, 0.05f)
-                                else Color.rgba(0, 0, 0, 0.04f)
-                            )
-                            .border(1.px, LineStyle.Solid, SitePalette.surfaceBorder(colorMode)),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.Center
+                            .size(34.px)
+                            .borderRadius(6.px)
+                            .backgroundColor(SitePalette.surface(colorMode))
+                            .border(1.px, LineStyle.Solid, SitePalette.surfaceBorder(colorMode))
+                            .color(SitePalette.primaryAction(colorMode))
+                            .fontSize(0.85.cssRem),
+                        contentAlignment = Alignment.Center
                     ) {
-                        SpanText(
-                            text = "←",
-                            modifier = Modifier
-                                .fontSize(1.15.cssRem)
-                                .fontWeight(FontWeight.Bold)
-                                .color(if (colorMode.isDark) SitePalette.androidGreen else Color.rgb(0x04, 0x78, 0x57))
-                        )
+                        FaArrowLeft()
                     }
                 }
             }

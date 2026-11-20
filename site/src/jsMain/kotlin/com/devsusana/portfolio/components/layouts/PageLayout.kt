@@ -2,10 +2,12 @@ package com.devsusana.portfolio.components.layouts
 
 import androidx.compose.runtime.*
 import com.devsusana.portfolio.components.widgets.LanguageToggle
+import com.devsusana.portfolio.components.widgets.ProfileAvatar
 import com.devsusana.portfolio.components.widgets.SocialLinks
 import com.devsusana.portfolio.components.widgets.ThemeToggle
 import com.devsusana.portfolio.i18n.rememberStrings
 import com.devsusana.portfolio.styles.SitePalette
+import com.devsusana.portfolio.styles.fontMono
 import com.varabyte.kobweb.compose.css.Cursor
 import com.varabyte.kobweb.compose.css.FontWeight
 import com.varabyte.kobweb.compose.foundation.layout.Arrangement
@@ -56,14 +58,14 @@ fun PageLayout(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .maxWidth(1120.px)
+                .maxWidth(896.px)
                 .styleModifier {
-                    property("padding-left", "clamp(0.75rem, 3vw, 1.5rem)")
-                    property("padding-right", "clamp(0.75rem, 3vw, 1.5rem)")
-                    property("padding-top", "1.5rem")
-                    property("padding-bottom", "2rem")
+                    property("padding-left", "clamp(1rem, 3vw, 1.5rem)")
+                    property("padding-right", "clamp(1rem, 3vw, 1.5rem)")
+                    property("padding-top", "2rem")
+                    property("padding-bottom", "3rem")
                 },
-            contentAlignment = Alignment.TopCenter
+            contentAlignment = Alignment.TopStart
         ) {
             content()
         }
@@ -143,8 +145,8 @@ private fun NavigationBar() {
     }
 
     val navBg = when (colorMode) {
-        ColorMode.LIGHT -> com.varabyte.kobweb.compose.ui.graphics.Color.rgba(255, 255, 255, 0.88f)
-        ColorMode.DARK -> com.varabyte.kobweb.compose.ui.graphics.Color.rgba(30, 41, 59, 0.88f)
+        ColorMode.LIGHT -> com.varabyte.kobweb.compose.ui.graphics.Color.rgba(250, 250, 249, 0.92f)
+        ColorMode.DARK -> com.varabyte.kobweb.compose.ui.graphics.Color.rgba(17, 17, 19, 0.90f)
     }
 
     Box(
@@ -168,7 +170,7 @@ private fun NavigationBar() {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .maxWidth(1120.px),
+                .maxWidth(896.px),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Row(
@@ -196,36 +198,23 @@ private fun NavigationBar() {
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(0.5.cssRem)
+                        horizontalArrangement = Arrangement.spacedBy(0.65.cssRem)
                     ) {
-                        Box(
-                            modifier = Modifier
-                                .size(34.px)
-                                .borderRadius(8.px)
-                                .backgroundColor(SitePalette.androidGreen),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            SpanText(
-                                text = "S",
-                                modifier = Modifier
-                                    .color(com.varabyte.kobweb.compose.ui.graphics.Color.rgb(0x0F, 0x17, 0x2A))
-                                    .fontWeight(FontWeight.Bold)
-                                    .fontSize(1.1.cssRem)
-                            )
-                        }
+                        ProfileAvatar(sizePx = 32)
                         Column {
                             SpanText(
                                 text = "Susana Córdoba",
                                 modifier = Modifier
                                     .color(SitePalette.textPrimary(colorMode))
-                                    .fontWeight(FontWeight.Bold)
-                                    .fontSize(1.cssRem)
+                                    .fontWeight(FontWeight.SemiBold)
+                                    .fontSize(0.95.cssRem)
                             )
                             SpanText(
                                 text = strings.navRole,
                                 modifier = Modifier
                                     .color(SitePalette.textSecondary(colorMode))
-                                    .fontSize(0.72.cssRem)
+                                    .fontMono()
+                                    .fontSize(0.70.cssRem)
                             )
                         }
                     }
@@ -327,11 +316,10 @@ private fun NavigationBar() {
                         Box(
                             modifier = Modifier
                                 .size(36.px)
-                                .borderRadius(8.px)
+                                .borderRadius(6.px)
                                 .backgroundColor(
-                                    if (isMobileMenuOpen) SitePalette.androidGreen
-                                    else if (colorMode.isDark) com.varabyte.kobweb.compose.ui.graphics.Color.rgba(255, 255, 255, 0.08f)
-                                    else com.varabyte.kobweb.compose.ui.graphics.Color.rgba(0, 0, 0, 0.06f)
+                                    if (isMobileMenuOpen) SitePalette.primaryActionBg(colorMode)
+                                    else SitePalette.surface(colorMode)
                                 )
                                 .border(1.px, org.jetbrains.compose.web.css.LineStyle.Solid, SitePalette.surfaceBorder(colorMode))
                                 .cursor(Cursor.Pointer)
@@ -341,10 +329,10 @@ private fun NavigationBar() {
                             SpanText(
                                 text = if (isMobileMenuOpen) "✕" else "☰",
                                 modifier = Modifier
-                                    .fontSize(1.15.cssRem)
-                                    .fontWeight(FontWeight.Bold)
+                                    .fontSize(1.05.cssRem)
+                                    .fontWeight(FontWeight.Medium)
                                     .color(
-                                        if (isMobileMenuOpen) com.varabyte.kobweb.compose.ui.graphics.Color.rgb(0x0F, 0x17, 0x2A)
+                                        if (isMobileMenuOpen) SitePalette.primaryAction(colorMode)
                                         else SitePalette.textPrimary(colorMode)
                                     )
                             )
@@ -473,12 +461,8 @@ private fun NavLinkItem(
             modifier = Modifier
                 .borderRadius(6.px)
                 .backgroundColor(
-                    if (isActive) {
-                        if (colorMode.isDark) com.varabyte.kobweb.compose.ui.graphics.Color.rgba(61, 220, 132, 0.15f)
-                        else com.varabyte.kobweb.compose.ui.graphics.Color.rgba(61, 220, 132, 0.15f)
-                    } else {
-                        com.varabyte.kobweb.compose.ui.graphics.Color.rgba(0, 0, 0, 0f)
-                    }
+                    if (isActive) SitePalette.primaryActionBg(colorMode)
+                    else com.varabyte.kobweb.compose.ui.graphics.Color.rgba(0, 0, 0, 0f)
                 )
                 .padding(leftRight = 10.px, topBottom = 6.px),
             contentAlignment = Alignment.Center
@@ -487,11 +471,11 @@ private fun NavLinkItem(
                 text = label,
                 modifier = Modifier
                     .color(
-                        if (isActive) SitePalette.androidGreen
+                        if (isActive) SitePalette.primaryAction(colorMode)
                         else SitePalette.textSecondary(colorMode)
                     )
-                    .fontSize(0.95.cssRem)
-                    .fontWeight(if (isActive) FontWeight.Bold else FontWeight.Medium)
+                    .fontSize(0.9.cssRem)
+                    .fontWeight(if (isActive) FontWeight.SemiBold else FontWeight.Medium)
             )
         }
     }
@@ -516,14 +500,10 @@ private fun MobileNavLinkItem(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .borderRadius(8.px)
+                .borderRadius(6.px)
                 .backgroundColor(
-                    if (isActive) {
-                        if (colorMode.isDark) com.varabyte.kobweb.compose.ui.graphics.Color.rgba(61, 220, 132, 0.15f)
-                        else com.varabyte.kobweb.compose.ui.graphics.Color.rgba(61, 220, 132, 0.15f)
-                    } else {
-                        com.varabyte.kobweb.compose.ui.graphics.Color.rgba(0, 0, 0, 0f)
-                    }
+                    if (isActive) SitePalette.primaryActionBg(colorMode)
+                    else com.varabyte.kobweb.compose.ui.graphics.Color.rgba(0, 0, 0, 0f)
                 )
                 .padding(leftRight = 1.cssRem, topBottom = 0.75.cssRem),
             contentAlignment = Alignment.CenterStart
@@ -532,11 +512,11 @@ private fun MobileNavLinkItem(
                 text = label,
                 modifier = Modifier
                     .color(
-                        if (isActive) SitePalette.androidGreen
+                        if (isActive) SitePalette.primaryAction(colorMode)
                         else SitePalette.textPrimary(colorMode)
                     )
-                    .fontSize(1.cssRem)
-                    .fontWeight(if (isActive) FontWeight.Bold else FontWeight.Medium)
+                    .fontSize(0.95.cssRem)
+                    .fontWeight(if (isActive) FontWeight.SemiBold else FontWeight.Medium)
             )
         }
     }
@@ -550,7 +530,7 @@ private fun Footer() {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .backgroundColor(SitePalette.surface(colorMode))
+            .backgroundColor(SitePalette.background(colorMode))
             .borderTop(1.px, org.jetbrains.compose.web.css.LineStyle.Solid, SitePalette.surfaceBorder(colorMode))
             .padding(topBottom = 2.cssRem, leftRight = 1.5.cssRem),
         contentAlignment = Alignment.Center
@@ -558,8 +538,8 @@ private fun Footer() {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .maxWidth(1120.px),
-            horizontalAlignment = Alignment.CenterHorizontally,
+                .maxWidth(896.px),
+            horizontalAlignment = Alignment.Start,
             verticalArrangement = Arrangement.spacedBy(1.cssRem)
         ) {
             SocialLinks()
@@ -568,7 +548,8 @@ private fun Footer() {
                 text = strings.footerCopyright,
                 modifier = Modifier
                     .color(SitePalette.textSecondary(colorMode))
-                    .fontSize(0.85.cssRem)
+                    .fontMono()
+                    .fontSize(0.8.cssRem)
             )
         }
     }

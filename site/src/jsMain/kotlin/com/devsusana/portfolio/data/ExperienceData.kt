@@ -8,10 +8,8 @@ import com.devsusana.portfolio.models.Experience
 object ExperienceData {
     val careerSummary = """
         Senior Android Engineer and Tech Lead with 7+ years of experience building and maintaining
-        production mobile systems in demanding environments like banking and high-scale consumer products.
-        Specialized in Kotlin, Jetpack Compose, robust Clean Architecture, and legacy system recovery.
-        Pioneering practical Agentic Programming workflows that integrate AI agents directly into
-        daily mobile development to boost code quality, consistency, and automated architectural audits.
+        mobile applications in banking and consumer products. Focused on Kotlin, Jetpack Compose,
+        strict layer isolation, legacy recovery, and deterministic CI checks.
     """.trimIndent()
 
     val skillsList = listOf(

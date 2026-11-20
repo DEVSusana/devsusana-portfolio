@@ -2,6 +2,7 @@ package com.devsusana.portfolio.components.widgets
 
 import androidx.compose.runtime.Composable
 import com.devsusana.portfolio.styles.SitePalette
+import com.devsusana.portfolio.styles.fontMono
 import com.varabyte.kobweb.compose.css.FontWeight
 import com.varabyte.kobweb.compose.foundation.layout.Arrangement
 import com.varabyte.kobweb.compose.foundation.layout.Row
@@ -52,17 +53,18 @@ private fun SocialLinkItem(label: String, url: String, colorMode: ColorMode) {
         path = url,
         variant = UndecoratedLinkVariant.then(UncoloredLinkVariant),
         modifier = Modifier
-            .padding(leftRight = 0.75.cssRem, topBottom = 0.4.cssRem)
-            .borderRadius(8.px)
-            .border(1.px, org.jetbrains.compose.web.css.LineStyle.Solid, SitePalette.surfaceBorder(colorMode))
-            .backgroundColor(SitePalette.surface(colorMode))
+            .padding(leftRight = 0.75.cssRem, topBottom = 0.35.cssRem)
+            .borderRadius(6.px)
+            .border(1.px, org.jetbrains.compose.web.css.LineStyle.Solid, SitePalette.primaryAction(colorMode))
+            .backgroundColor(SitePalette.primaryActionBg(colorMode))
     ) {
         SpanText(
-            text = label,
+            text = "$label ↗",
             modifier = Modifier
                 .color(SitePalette.primaryAction(colorMode))
+                .fontMono()
                 .fontWeight(FontWeight.Medium)
-                .fontSize(0.9.cssRem)
+                .fontSize(0.82.cssRem)
         )
     }
 }

@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import com.devsusana.portfolio.i18n.AppLanguage
 import com.devsusana.portfolio.i18n.LanguageState
 import com.devsusana.portfolio.styles.SitePalette
+import com.devsusana.portfolio.styles.fontMono
 import com.varabyte.kobweb.compose.css.Cursor
 import com.varabyte.kobweb.compose.css.FontWeight
 import com.varabyte.kobweb.compose.foundation.layout.Arrangement
@@ -89,14 +90,10 @@ private fun LanguageOptionPill(
 ) {
     Box(
         modifier = Modifier
-            .borderRadius(6.px)
+            .borderRadius(4.px)
             .backgroundColor(
-                if (isActive) {
-                    if (colorMode.isDark) com.varabyte.kobweb.compose.ui.graphics.Color.rgba(61, 220, 132, 0.25f)
-                    else com.varabyte.kobweb.compose.ui.graphics.Color.rgba(61, 220, 132, 0.2f)
-                } else {
-                    com.varabyte.kobweb.compose.ui.graphics.Color.rgba(0, 0, 0, 0f)
-                }
+                if (isActive) SitePalette.primaryActionBg(colorMode)
+                else com.varabyte.kobweb.compose.ui.graphics.Color.rgba(0, 0, 0, 0f)
             )
             .padding(leftRight = 8.px, topBottom = 4.px)
             .cursor(Cursor.Pointer)
@@ -104,12 +101,13 @@ private fun LanguageOptionPill(
         contentAlignment = Alignment.Center
     ) {
         SpanText(
-            text = "${language.flag} ${language.code.uppercase()}",
+            text = language.code.uppercase(),
             modifier = Modifier
-                .fontSize(0.8.cssRem)
-                .fontWeight(if (isActive) FontWeight.Bold else FontWeight.Medium)
+                .fontMono()
+                .fontSize(0.76.cssRem)
+                .fontWeight(if (isActive) FontWeight.SemiBold else FontWeight.Medium)
                 .color(
-                    if (isActive) SitePalette.androidGreen
+                    if (isActive) SitePalette.primaryAction(colorMode)
                     else SitePalette.textSecondary(colorMode)
                 )
         )

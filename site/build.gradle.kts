@@ -1,4 +1,7 @@
 import com.varabyte.kobweb.gradle.application.util.configAsKobwebApplication
+import kotlinx.html.link
+import kotlinx.html.script
+import kotlinx.html.unsafe
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
@@ -13,7 +16,36 @@ version = "1.0.0"
 kobweb {
     app {
         index {
-            description.set("Susana Córdoba - Senior Android Engineer / Tech Lead. Building production-grade mobile systems & mastering Agentic Programming.")
+            description.set("Susana Córdoba - Senior Android Engineer & Tech Lead. Kotlin, Jetpack Compose, Clean Architecture, and deterministic agentic workflows.")
+            head.add {
+                link(rel = "preconnect", href = "https://fonts.googleapis.com")
+                link(rel = "preconnect", href = "https://fonts.gstatic.com") {
+                    attributes["crossorigin"] = ""
+                }
+                link(
+                    rel = "stylesheet",
+                    href = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+                )
+                script {
+                    unsafe {
+                        raw(
+                            """
+                            (function() {
+                              try {
+                                if (localStorage.getItem('devsusana:colorMode') === 'DARK') {
+                                  document.documentElement.style.backgroundColor = '#111113';
+                                  var s = document.createElement('style');
+                                  s.id = 'pre-dark-mask';
+                                  s.textContent = 'body{background-color:#111113!important;opacity:0;}';
+                                  document.head.appendChild(s);
+                                }
+                              } catch (e) {}
+                            })();
+                            """.trimIndent()
+                        )
+                    }
+                }
+            }
         }
     }
 }
