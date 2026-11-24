@@ -2,6 +2,7 @@ package com.devsusana.portfolio.components.blog
 
 import androidx.compose.runtime.*
 import com.devsusana.portfolio.components.layouts.PageLayout
+import com.devsusana.portfolio.components.widgets.NightOwlCode
 import com.devsusana.portfolio.components.widgets.TechBadge
 import com.devsusana.portfolio.styles.SitePalette
 import com.varabyte.kobweb.compose.css.Cursor
@@ -307,27 +308,12 @@ fun CodeSnippet(code: String, language: String = "Kotlin") {
                         property("overflow-x", "auto")
                     }
             ) {
-                Pre(
-                    attrs = {
-                        style {
-                            property("margin", "0")
-                            property("padding", "0")
-                            property("box-sizing", "border-box")
-                            property("width", "100%")
-                            property("white-space", "pre-wrap")
-                            property("word-break", "break-word")
-                            property("overflow-wrap", "anywhere")
-                            property("font-family", "ui-monospace, 'JetBrains Mono', 'Fira Code', monospace")
-                            property("font-size", "0.9rem")
-                            property("line-height", "1.65")
-                            property("color", "#D6DEEB")
-                        }
-                    }
-                ) {
-                    Code {
-                        Text(code)
-                    }
-                }
+                NightOwlCode(
+                    code = code,
+                    fontSize = "0.9rem",
+                    lineHeight = "1.65",
+                    wrap = true
+                )
             }
         }
     }

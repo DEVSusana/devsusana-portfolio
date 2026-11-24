@@ -153,18 +153,18 @@ gtag('config', 'G-RWDK35L1YX');</script>
             </div>
            </div>
            <div class="kobweb-box kobweb-align-top-start" style="width: 100%; padding: 1.25rem; overflow-x: auto;">
-            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235);"><code>           ┌────────────────────────────────────────┐
-           │          Incoming User Intent          │
+            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235); white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;"><code>           ┌────────────────────────────────────────┐
+           │          <span style="color: rgb(255, 203, 139);">Incoming</span> <span style="color: rgb(255, 203, 139);">User</span> <span style="color: rgb(255, 203, 139);">Intent</span>          │
            └───────────────────┬────────────────────┘
                                │
                 ┌──────────────┴──────────────┐
                 ▼                             ▼
-    [TIER 1: FAST-PATH]            [TIER 2: GENERATIVE LLM]
-    • Pure Kotlin / Room SQL       • Local RAG + MediaPipe
-    • Structured balance &amp; agenda  • Complex pedagogical queries
-    • Sub-5ms execution time       • Open-ended synthesis
-    • 0% GPU utilization           • GPU-accelerated inference
-    • 100% precision (0 halluc.)   • 2048 token context window</code></pre>
+    <span style="color: rgb(127, 219, 202);">[</span><span style="color: rgb(255, 203, 139);">TIER</span> <span style="color: rgb(247, 140, 108);">1</span><span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">FAST</span><span style="color: rgb(127, 219, 202);">-</span><span style="color: rgb(255, 203, 139);">PATH</span><span style="color: rgb(127, 219, 202);">]</span>            <span style="color: rgb(127, 219, 202);">[</span><span style="color: rgb(255, 203, 139);">TIER</span> <span style="color: rgb(247, 140, 108);">2</span><span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">GENERATIVE</span> <span style="color: rgb(255, 203, 139);">LLM</span><span style="color: rgb(127, 219, 202);">]</span>
+    • <span style="color: rgb(255, 203, 139);">Pure</span> <span style="color: rgb(255, 203, 139);">Kotlin</span> <span style="color: rgb(127, 219, 202);">/</span> <span style="color: rgb(255, 203, 139);">Room</span> <span style="color: rgb(255, 203, 139);">SQL</span>       • <span style="color: rgb(255, 203, 139);">Local</span> <span style="color: rgb(255, 203, 139);">RAG</span> <span style="color: rgb(127, 219, 202);">+</span> <span style="color: rgb(255, 203, 139);">MediaPipe</span>
+    • <span style="color: rgb(255, 203, 139);">Structured</span> balance <span style="color: rgb(127, 219, 202);">&amp;</span> agenda  • <span style="color: rgb(255, 203, 139);">Complex</span> pedagogical queries
+    • <span style="color: rgb(255, 203, 139);">Sub</span><span style="color: rgb(127, 219, 202);">-</span><span style="color: rgb(247, 140, 108);">5</span>ms execution time       • <span style="color: rgb(255, 203, 139);">Open</span><span style="color: rgb(127, 219, 202);">-</span>ended synthesis
+    • <span style="color: rgb(247, 140, 108);">0</span>% <span style="color: rgb(255, 203, 139);">GPU</span> utilization           • <span style="color: rgb(255, 203, 139);">GPU</span><span style="color: rgb(127, 219, 202);">-</span>accelerated inference
+    • <span style="color: rgb(247, 140, 108);">100</span>% precision <span style="color: rgb(127, 219, 202);">(</span><span style="color: rgb(247, 140, 108);">0</span> halluc<span style="color: rgb(127, 219, 202);">.)</span>   • <span style="color: rgb(247, 140, 108);">2048</span> token context window</code></pre>
            </div>
           </div>
          </div>
@@ -194,35 +194,35 @@ gtag('config', 'G-RWDK35L1YX');</script>
             </div>
            </div>
            <div class="kobweb-box kobweb-align-top-start" style="width: 100%; padding: 1.25rem; overflow-x: auto;">
-            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235);"><code>// Example: Deterministic collision evaluation in Domain Layer
-class SaveScheduleExceptionUseCase @Inject constructor(
-    private val repository: ScheduleExceptionRepository,
-    private val studentRepository: StudentRepository
-) : ISaveScheduleExceptionUseCase {
+            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235); white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;"><code><span style="color: rgb(99, 119, 119); font-style: italic;">// Example: Deterministic collision evaluation in Domain Layer</span>
+<span style="color: rgb(199, 146, 234);">class</span> <span style="color: rgb(255, 203, 139);">SaveScheduleExceptionUseCase</span> <span style="color: rgb(255, 203, 139);">@Inject</span> <span style="color: rgb(199, 146, 234);">constructor</span><span style="color: rgb(127, 219, 202);">(</span>
+    <span style="color: rgb(199, 146, 234);">private</span> <span style="color: rgb(199, 146, 234);">val</span> repository<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">ScheduleExceptionRepository</span><span style="color: rgb(127, 219, 202);">,</span>
+    <span style="color: rgb(199, 146, 234);">private</span> <span style="color: rgb(199, 146, 234);">val</span> studentRepository<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">StudentRepository</span>
+<span style="color: rgb(127, 219, 202);">)</span> <span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">ISaveScheduleExceptionUseCase</span> <span style="color: rgb(127, 219, 202);">{</span>
 
-    override suspend operator fun invoke(
-        professorId: String,
-        studentId: String,
-        exception: ScheduleException
-    ): Result&lt;Unit, DomainError&gt; {
-        val allSchedules = studentRepository.getAllSchedules(professorId).first()
+    <span style="color: rgb(199, 146, 234);">override</span> <span style="color: rgb(199, 146, 234);">suspend</span> <span style="color: rgb(199, 146, 234);">operator</span> <span style="color: rgb(199, 146, 234);">fun</span> <span style="color: rgb(130, 170, 255);">invoke</span><span style="color: rgb(127, 219, 202);">(</span>
+        professorId<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">String</span><span style="color: rgb(127, 219, 202);">,</span>
+        studentId<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">String</span><span style="color: rgb(127, 219, 202);">,</span>
+        exception<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">ScheduleException</span>
+    <span style="color: rgb(127, 219, 202);">):</span> <span style="color: rgb(255, 203, 139);">Result</span><span style="color: rgb(127, 219, 202);">&lt;</span><span style="color: rgb(255, 88, 116);">Unit</span><span style="color: rgb(127, 219, 202);">,</span> <span style="color: rgb(255, 203, 139);">DomainError</span><span style="color: rgb(127, 219, 202);">&gt;</span> <span style="color: rgb(127, 219, 202);">{</span>
+        <span style="color: rgb(199, 146, 234);">val</span> allSchedules <span style="color: rgb(127, 219, 202);">=</span> studentRepository<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">getAllSchedules</span><span style="color: rgb(127, 219, 202);">(</span>professorId<span style="color: rgb(127, 219, 202);">).</span><span style="color: rgb(130, 170, 255);">first</span><span style="color: rgb(127, 219, 202);">()</span>
         
-        // Fast-path deterministic collision check in &lt; 5 ms
-        for (existing in allSchedules) {
-            if (isTimeOverlap(exception.newStartTime, exception.newEndTime, existing.startTime, existing.endTime)) {
-                val studentName = studentRepository.getStudentById(existing.studentId)?.name ?: "Student"
-                return Result.Error(
-                    DomainError.ConflictingStudent(
-                        studentName = studentName,
-                        time = "${existing.startTime} - ${existing.endTime}"
-                    )
-                )
-            }
-        }
-        repository.saveException(professorId, studentId, exception)
-        return Result.Success(Unit)
-    }
-}</code></pre>
+        <span style="color: rgb(99, 119, 119); font-style: italic;">// Fast-path deterministic collision check in &lt; 5 ms</span>
+        <span style="color: rgb(199, 146, 234);">for</span> <span style="color: rgb(127, 219, 202);">(</span>existing <span style="color: rgb(199, 146, 234);">in</span> allSchedules<span style="color: rgb(127, 219, 202);">)</span> <span style="color: rgb(127, 219, 202);">{</span>
+            <span style="color: rgb(199, 146, 234);">if</span> <span style="color: rgb(127, 219, 202);">(</span><span style="color: rgb(130, 170, 255);">isTimeOverlap</span><span style="color: rgb(127, 219, 202);">(</span>exception<span style="color: rgb(127, 219, 202);">.</span>newStartTime<span style="color: rgb(127, 219, 202);">,</span> exception<span style="color: rgb(127, 219, 202);">.</span>newEndTime<span style="color: rgb(127, 219, 202);">,</span> existing<span style="color: rgb(127, 219, 202);">.</span>startTime<span style="color: rgb(127, 219, 202);">,</span> existing<span style="color: rgb(127, 219, 202);">.</span>endTime<span style="color: rgb(127, 219, 202);">))</span> <span style="color: rgb(127, 219, 202);">{</span>
+                <span style="color: rgb(199, 146, 234);">val</span> studentName <span style="color: rgb(127, 219, 202);">=</span> studentRepository<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">getStudentById</span><span style="color: rgb(127, 219, 202);">(</span>existing<span style="color: rgb(127, 219, 202);">.</span>studentId<span style="color: rgb(127, 219, 202);">)?.</span>name <span style="color: rgb(127, 219, 202);">?:</span> <span style="color: rgb(236, 196, 141);">"Student"</span>
+                <span style="color: rgb(199, 146, 234);">return</span> <span style="color: rgb(255, 203, 139);">Result</span><span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(255, 203, 139);">Error</span><span style="color: rgb(127, 219, 202);">(</span>
+                    <span style="color: rgb(255, 203, 139);">DomainError</span><span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(255, 203, 139);">ConflictingStudent</span><span style="color: rgb(127, 219, 202);">(</span>
+                        studentName <span style="color: rgb(127, 219, 202);">=</span> studentName<span style="color: rgb(127, 219, 202);">,</span>
+                        time <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(236, 196, 141);">"${existing.startTime} - ${existing.endTime}"</span>
+                    <span style="color: rgb(127, 219, 202);">)</span>
+                <span style="color: rgb(127, 219, 202);">)</span>
+            <span style="color: rgb(127, 219, 202);">}</span>
+        <span style="color: rgb(127, 219, 202);">}</span>
+        repository<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">saveException</span><span style="color: rgb(127, 219, 202);">(</span>professorId<span style="color: rgb(127, 219, 202);">,</span> studentId<span style="color: rgb(127, 219, 202);">,</span> exception<span style="color: rgb(127, 219, 202);">)</span>
+        <span style="color: rgb(199, 146, 234);">return</span> <span style="color: rgb(255, 203, 139);">Result</span><span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(255, 203, 139);">Success</span><span style="color: rgb(127, 219, 202);">(</span><span style="color: rgb(255, 88, 116);">Unit</span><span style="color: rgb(127, 219, 202);">)</span>
+    <span style="color: rgb(127, 219, 202);">}</span>
+<span style="color: rgb(127, 219, 202);">}</span></code></pre>
            </div>
           </div>
          </div>

@@ -24,34 +24,9 @@ import com.varabyte.kobweb.silk.theme.colors.ColorMode
 import org.jetbrains.compose.web.css.LineStyle
 import org.jetbrains.compose.web.css.cssRem
 import org.jetbrains.compose.web.css.px
-import org.jetbrains.compose.web.dom.Code
 import org.jetbrains.compose.web.dom.H2
 import org.jetbrains.compose.web.dom.H3
 import org.jetbrains.compose.web.dom.P
-import org.jetbrains.compose.web.dom.Pre
-import org.jetbrains.compose.web.dom.Text
-
-private const val PIPELINE_CODE_SNIPPET = """# agents_dev/orchestrator.py: Deterministic diff routing + HTTP 429 backoff
-def run_audit_pipeline(git_diff: str, rules_path: str = "AGENTS.md") -> AuditReport:
-    layers = classify_ast_layers(git_diff)  # domain/ (pure Kotlin), data/, presentation/
-    results = []
-
-    for agent in [
-        ArchitectureAuditor(rules_path),
-        SecurityScanner(owasp_mobile=True),
-        TestScaffolder(framework="junit5"),
-        KDocSpecialist(),
-        RefactorAssistant(),
-    ]:
-        response = call_with_exponential_backoff(
-            agent=agent,
-            payload={"diff": git_diff, "layers": layers},
-            retry_on=(429, 503),
-            max_retries=4,
-        )
-        results.append(response)
-
-    return AuditReport.gate_on_compiler_and_tests(results)"""
 
 /**
  * Technical pipeline section detailing the 5-agent audit architecture,
@@ -149,77 +124,6 @@ fun AgenticJourneySection(modifier: Modifier = Modifier) {
                     isLast = index == strings.agenticStages.lastIndex,
                     colorMode = colorMode
                 )
-            }
-        }
-
-        // Real Orchestrator Snippet (Night Owl code block)
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .backgroundColor(com.varabyte.kobweb.compose.ui.graphics.Color.rgb(0x01, 0x16, 0x27))
-                .borderRadius(8.px)
-                .border(1.px, LineStyle.Solid, com.varabyte.kobweb.compose.ui.graphics.Color.rgb(0x1D, 0x3B, 0x53))
-                .overflow(com.varabyte.kobweb.compose.css.Overflow.Hidden)
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .backgroundColor(com.varabyte.kobweb.compose.ui.graphics.Color.rgb(0x01, 0x11, 0x1D))
-                    .padding(leftRight = 1.25.cssRem, topBottom = 0.7.cssRem)
-                    .borderBottom(1.px, LineStyle.Solid, com.varabyte.kobweb.compose.ui.graphics.Color.rgb(0x1D, 0x3B, 0x53))
-                    .styleModifier {
-                        property("justify-content", "space-between")
-                        property("align-items", "center")
-                        property("flex-wrap", "wrap")
-                        property("gap", "0.5rem")
-                    }
-            ) {
-                SpanText(
-                    text = strings.agenticSnippetTitle,
-                    modifier = Modifier
-                        .color(com.varabyte.kobweb.compose.ui.graphics.Color.rgb(0x7F, 0xDB, 0xCA))
-                        .fontMono()
-                        .fontSize(0.8.cssRem)
-                )
-                Box(
-                    modifier = Modifier
-                        .backgroundColor(com.varabyte.kobweb.compose.ui.graphics.Color.rgba(130, 170, 255, 0.12f))
-                        .borderRadius(4.px)
-                        .padding(leftRight = 0.55.cssRem, topBottom = 0.2.cssRem)
-                        .border(1.px, LineStyle.Solid, com.varabyte.kobweb.compose.ui.graphics.Color.rgb(0x1D, 0x3B, 0x53))
-                ) {
-                    SpanText(
-                        text = "HTTP 429 Backoff",
-                        modifier = Modifier
-                            .color(com.varabyte.kobweb.compose.ui.graphics.Color.rgb(0x82, 0xAA, 0xFF))
-                            .fontMono()
-                            .fontSize(0.76.cssRem)
-                            .fontWeight(FontWeight.Medium)
-                    )
-                }
-            }
-
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(1.25.cssRem)
-                    .styleModifier {
-                        property("overflow-x", "auto")
-                    }
-            ) {
-                Pre(attrs = {
-                    style {
-                        property("margin", "0")
-                        property("font-family", SitePalette.FONT_MONO)
-                        property("font-size", "0.82rem")
-                        property("line-height", "1.55")
-                        property("color", "#D6DEEB")
-                    }
-                }) {
-                    Code {
-                        Text(PIPELINE_CODE_SNIPPET)
-                    }
-                }
             }
         }
 

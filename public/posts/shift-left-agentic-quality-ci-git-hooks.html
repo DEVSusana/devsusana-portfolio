@@ -186,33 +186,33 @@ gtag('config', 'G-RWDK35L1YX');</script>
             </div>
            </div>
            <div class="kobweb-box kobweb-align-top-start" style="width: 100%; padding: 1.25rem; overflow-x: auto;">
-            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235);"><code># Extract from context_engine.py: Defining in-scope and out-of-scope rules
-ARCHETYPE_BOUNDARIES = {
-    "ROOM_DAO": {
-        "title": "Room Data Access Object (Data Layer)",
-        "in_scope": [
-            "Verify @Query statements use parameterized bindings (:param) to prevent SQL injection.",
-            "Ensure reactive methods return Flow&lt;T&gt; or suspend functions for coroutine safety.",
-            "Verify @Insert, @Update, and @Delete methods have explicit OnConflictStrategy."
-        ],
-        "out_of_scope": [
-            "DO NOT report missing database-level encryption (SQLCipher) or KeyStore management.",
-            "DO NOT flag DAOs for handling sensitive student entities; DAOs are low-level persistence.",
-            "DO NOT suggest business validation rules; validation belongs strictly in Domain Use Cases."
-        ]
-    },
-    "DOMAIN_USE_CASE": {
-        "title": "Domain Use Case (Domain Layer)",
-        "in_scope": [
-            "Strictly enforce pure Kotlin: ZERO imports of android.* or external UI frameworks.",
-            "Verify adherence to single-responsibility (operator fun invoke()).",
-            "Ensure business rules comply with BUSINESS_RULES.md specifications."
-        ],
-        "out_of_scope": [
-            "DO NOT suggest Android Context, SharedPreferences, or Room annotations."
-        ]
-    }
-}</code></pre>
+            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235); white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;"><code><span style="color: rgb(99, 119, 119); font-style: italic;"># Extract from context_engine.py: Defining in-scope and out-of-scope rules</span>
+<span style="color: rgb(255, 203, 139);">ARCHETYPE_BOUNDARIES</span> <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(127, 219, 202);">{</span>
+    <span style="color: rgb(236, 196, 141);">"ROOM_DAO"</span><span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(127, 219, 202);">{</span>
+        <span style="color: rgb(236, 196, 141);">"title"</span><span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(236, 196, 141);">"Room Data Access Object (Data Layer)"</span><span style="color: rgb(127, 219, 202);">,</span>
+        <span style="color: rgb(236, 196, 141);">"in_scope"</span><span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(127, 219, 202);">[</span>
+            <span style="color: rgb(236, 196, 141);">"Verify @Query statements use parameterized bindings (:param) to prevent SQL injection."</span><span style="color: rgb(127, 219, 202);">,</span>
+            <span style="color: rgb(236, 196, 141);">"Ensure reactive methods return Flow&lt;T&gt; or suspend functions for coroutine safety."</span><span style="color: rgb(127, 219, 202);">,</span>
+            <span style="color: rgb(236, 196, 141);">"Verify @Insert, @Update, and @Delete methods have explicit OnConflictStrategy."</span>
+        <span style="color: rgb(127, 219, 202);">],</span>
+        <span style="color: rgb(236, 196, 141);">"out_of_scope"</span><span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(127, 219, 202);">[</span>
+            <span style="color: rgb(236, 196, 141);">"DO NOT report missing database-level encryption (SQLCipher) or KeyStore management."</span><span style="color: rgb(127, 219, 202);">,</span>
+            <span style="color: rgb(236, 196, 141);">"DO NOT flag DAOs for handling sensitive student entities; DAOs are low-level persistence."</span><span style="color: rgb(127, 219, 202);">,</span>
+            <span style="color: rgb(236, 196, 141);">"DO NOT suggest business validation rules; validation belongs strictly in Domain Use Cases."</span>
+        <span style="color: rgb(127, 219, 202);">]</span>
+    <span style="color: rgb(127, 219, 202);">},</span>
+    <span style="color: rgb(236, 196, 141);">"DOMAIN_USE_CASE"</span><span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(127, 219, 202);">{</span>
+        <span style="color: rgb(236, 196, 141);">"title"</span><span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(236, 196, 141);">"Domain Use Case (Domain Layer)"</span><span style="color: rgb(127, 219, 202);">,</span>
+        <span style="color: rgb(236, 196, 141);">"in_scope"</span><span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(127, 219, 202);">[</span>
+            <span style="color: rgb(236, 196, 141);">"Strictly enforce pure Kotlin: ZERO imports of android.* or external UI frameworks."</span><span style="color: rgb(127, 219, 202);">,</span>
+            <span style="color: rgb(236, 196, 141);">"Verify adherence to single-responsibility (operator fun invoke())."</span><span style="color: rgb(127, 219, 202);">,</span>
+            <span style="color: rgb(236, 196, 141);">"Ensure business rules comply with BUSINESS_RULES.md specifications."</span>
+        <span style="color: rgb(127, 219, 202);">],</span>
+        <span style="color: rgb(236, 196, 141);">"out_of_scope"</span><span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(127, 219, 202);">[</span>
+            <span style="color: rgb(236, 196, 141);">"DO NOT suggest Android Context, SharedPreferences, or Room annotations."</span>
+        <span style="color: rgb(127, 219, 202);">]</span>
+    <span style="color: rgb(127, 219, 202);">}</span>
+<span style="color: rgb(127, 219, 202);">}</span></code></pre>
            </div>
           </div>
          </div>
@@ -230,36 +230,36 @@ ARCHETYPE_BOUNDARIES = {
             </div>
            </div>
            <div class="kobweb-box kobweb-align-top-start" style="width: 100%; padding: 1.25rem; overflow-x: auto;">
-            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235);"><code>def run_unified_review(file_path: str) -&gt; dict:
-    comp_type = classify_component(file_path, code)
-    boundaries = get_component_boundaries(comp_type)
-    sibling_context = get_related_project_context(file_path)
+            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235); white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;"><code><span style="color: rgb(199, 146, 234);">def</span> <span style="color: rgb(130, 170, 255);">run_unified_review</span><span style="color: rgb(127, 219, 202);">(</span>file_path<span style="color: rgb(127, 219, 202);">:</span> str<span style="color: rgb(127, 219, 202);">)</span> <span style="color: rgb(127, 219, 202);">-&gt;</span> dict<span style="color: rgb(127, 219, 202);">:</span>
+    comp_type <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(130, 170, 255);">classify_component</span><span style="color: rgb(127, 219, 202);">(</span>file_path<span style="color: rgb(127, 219, 202);">,</span> code<span style="color: rgb(127, 219, 202);">)</span>
+    boundaries <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(130, 170, 255);">get_component_boundaries</span><span style="color: rgb(127, 219, 202);">(</span>comp_type<span style="color: rgb(127, 219, 202);">)</span>
+    sibling_context <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(130, 170, 255);">get_related_project_context</span><span style="color: rgb(127, 219, 202);">(</span>file_path<span style="color: rgb(127, 219, 202);">)</span>
 
-    prompt = f\"\"\"
-Act as a Principal Android Software Engineer &amp; Security Auditor.
-Perform a surgical code review on this Kotlin file.
+    prompt <span style="color: rgb(127, 219, 202);">=</span> f\<span style="color: rgb(236, 196, 141);">"\"\"</span>
+<span style="color: rgb(255, 203, 139);">Act</span> <span style="color: rgb(199, 146, 234);">as</span> a <span style="color: rgb(255, 203, 139);">Principal</span> <span style="color: rgb(255, 203, 139);">Android</span> <span style="color: rgb(255, 203, 139);">Software</span> <span style="color: rgb(255, 203, 139);">Engineer</span> <span style="color: rgb(127, 219, 202);">&amp;</span> <span style="color: rgb(255, 203, 139);">Security</span> <span style="color: rgb(255, 203, 139);">Auditor</span><span style="color: rgb(127, 219, 202);">.</span>
+<span style="color: rgb(255, 203, 139);">Perform</span> a surgical code review on <span style="color: rgb(199, 146, 234);">this</span> <span style="color: rgb(255, 203, 139);">Kotlin</span> file<span style="color: rgb(127, 219, 202);">.</span>
 
-TARGET COMPONENT: {boundaries['title']} ({comp_type})
-FILE: {file_path}
+<span style="color: rgb(255, 203, 139);">TARGET</span> <span style="color: rgb(255, 203, 139);">COMPONENT</span><span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(127, 219, 202);">{</span>boundaries<span style="color: rgb(127, 219, 202);">[</span><span style="color: rgb(236, 196, 141);">'title'</span><span style="color: rgb(127, 219, 202);">]}</span> <span style="color: rgb(127, 219, 202);">({</span>comp_type<span style="color: rgb(127, 219, 202);">})</span>
+<span style="color: rgb(255, 203, 139);">FILE</span><span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(127, 219, 202);">{</span>file_path<span style="color: rgb(127, 219, 202);">}</span>
 
-VERIFICATION CHECKLIST (IN-SCOPE):
-{\"\n\".join(f"- {item}" for item in boundaries['in_scope'])}
+<span style="color: rgb(255, 203, 139);">VERIFICATION</span> <span style="color: rgb(255, 203, 139);">CHECKLIST</span> <span style="color: rgb(127, 219, 202);">(</span><span style="color: rgb(255, 203, 139);">IN</span><span style="color: rgb(127, 219, 202);">-</span><span style="color: rgb(255, 203, 139);">SCOPE</span><span style="color: rgb(127, 219, 202);">):</span>
+<span style="color: rgb(127, 219, 202);">{</span>\<span style="color: rgb(236, 196, 141);">"\n\".join(f"</span><span style="color: rgb(127, 219, 202);">-</span> <span style="color: rgb(127, 219, 202);">{</span>item<span style="color: rgb(127, 219, 202);">}</span><span style="color: rgb(236, 196, 141);">" for item in boundaries['in_scope'])}</span>
 
-STRICT ANTI-HALLUCINATION BOUNDARIES:
-{\"\n\".join(f"- {item}" for item in boundaries['out_of_scope'])}
-- Do NOT generate informational test cases or stylistic nitpicks. Report ONLY actionable defects.
+<span style="color: rgb(255, 203, 139);">STRICT</span> <span style="color: rgb(255, 203, 139);">ANTI</span><span style="color: rgb(127, 219, 202);">-</span><span style="color: rgb(255, 203, 139);">HALLUCINATION</span> <span style="color: rgb(255, 203, 139);">BOUNDARIES</span><span style="color: rgb(127, 219, 202);">:</span>
+<span style="color: rgb(127, 219, 202);">{</span>\<span style="color: rgb(236, 196, 141);">"\n\".join(f"</span><span style="color: rgb(127, 219, 202);">-</span> <span style="color: rgb(127, 219, 202);">{</span>item<span style="color: rgb(127, 219, 202);">}</span><span style="color: rgb(236, 196, 141);">" for item in boundaries['out_of_scope'])}</span>
+<span style="color: rgb(127, 219, 202);">-</span> <span style="color: rgb(255, 203, 139);">Do</span> <span style="color: rgb(255, 203, 139);">NOT</span> generate informational test cases <span style="color: rgb(199, 146, 234);">or</span> stylistic nitpicks<span style="color: rgb(127, 219, 202);">.</span> <span style="color: rgb(255, 203, 139);">Report</span> <span style="color: rgb(255, 203, 139);">ONLY</span> actionable defects<span style="color: rgb(127, 219, 202);">.</span>
 
-OUTPUT FORMAT: Return strictly valid JSON:
-{{
-  \"critical_count\": int,
-  \"warning_count\": int,
-  \"findings\": [
-    {{\"severity\": \"CRITICAL|WARNING\", \"category\": \"ARCHITECTURE|SECURITY|KDOC\", \"line\": int, \"message\": str}}
-  ]
-}}
-\"\"\"
-    # Single LLM call with structured output
-    return client.models.generate_content(...)</code></pre>
+<span style="color: rgb(255, 203, 139);">OUTPUT</span> <span style="color: rgb(255, 203, 139);">FORMAT</span><span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">Return</span> strictly valid <span style="color: rgb(255, 203, 139);">JSON</span><span style="color: rgb(127, 219, 202);">:</span>
+<span style="color: rgb(127, 219, 202);">{{</span>
+  \<span style="color: rgb(236, 196, 141);">"critical_count\": int,</span>
+  \<span style="color: rgb(236, 196, 141);">"warning_count\": int,</span>
+  \<span style="color: rgb(236, 196, 141);">"findings\": [</span>
+    <span style="color: rgb(127, 219, 202);">{{</span>\<span style="color: rgb(236, 196, 141);">"severity\": \"CRITICAL|WARNING\", \"category\": \"ARCHITECTURE|SECURITY|KDOC\", \"line\": int, \"message\": str}}</span>
+  <span style="color: rgb(127, 219, 202);">]</span>
+<span style="color: rgb(127, 219, 202);">}}</span>
+\<span style="color: rgb(236, 196, 141);">"\"\"</span>
+    <span style="color: rgb(99, 119, 119); font-style: italic;"># Single LLM call with structured output</span>
+    <span style="color: rgb(199, 146, 234);">return</span> client<span style="color: rgb(127, 219, 202);">.</span>models<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">generate_content</span><span style="color: rgb(127, 219, 202);">(...)</span></code></pre>
            </div>
           </div>
          </div>
@@ -321,24 +321,24 @@ OUTPUT FORMAT: Return strictly valid JSON:
             </div>
            </div>
            <div class="kobweb-box kobweb-align-top-start" style="width: 100%; padding: 1.25rem; overflow-x: auto;">
-            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235);"><code>#!/bin/bash
-# .git/hooks/pre-push: Shift-Left Agentic Guardrail
-echo "🔍 Running pre-push Agentic Quality Audit..."
+            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235); white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;"><code><span style="color: rgb(99, 119, 119); font-style: italic;">#!/bin/bash</span>
+<span style="color: rgb(99, 119, 119); font-style: italic;"># .git/hooks/pre-push: Shift-Left Agentic Guardrail</span>
+echo <span style="color: rgb(236, 196, 141);">"🔍 Running pre-push Agentic Quality Audit..."</span>
 
-# Activate agent environment
-source agents_dev/.venv_agente/bin/activate
+<span style="color: rgb(99, 119, 119); font-style: italic;"># Activate agent environment</span>
+source agents_dev<span style="color: rgb(127, 219, 202);">/.</span>venv_agente<span style="color: rgb(127, 219, 202);">/</span>bin<span style="color: rgb(127, 219, 202);">/</span>activate
 
-# Execute unified reviewer against files changed in this branch
-python3 agents_dev/ci/pr_review.py --local-pre-push
+<span style="color: rgb(99, 119, 119); font-style: italic;"># Execute unified reviewer against files changed in this branch</span>
+python3 agents_dev<span style="color: rgb(127, 219, 202);">/</span>ci<span style="color: rgb(127, 219, 202);">/</span>pr_review<span style="color: rgb(127, 219, 202);">.</span>py <span style="color: rgb(127, 219, 202);">--</span>local<span style="color: rgb(127, 219, 202);">-</span>pre<span style="color: rgb(127, 219, 202);">-</span>push
 
-if [ $? -ne 0 ]; then
-    echo "❌ PUSH REJECTED: Critical architectural or security violations detected."
-    echo "👉 Fix the issues listed above or run 'python -m agents_dev run' to auto-patch."
-    exit 1
+<span style="color: rgb(199, 146, 234);">if</span> <span style="color: rgb(127, 219, 202);">[</span> $<span style="color: rgb(127, 219, 202);">?</span> <span style="color: rgb(127, 219, 202);">-</span>ne <span style="color: rgb(247, 140, 108);">0</span> <span style="color: rgb(127, 219, 202);">]</span>; then
+    echo <span style="color: rgb(236, 196, 141);">"❌ PUSH REJECTED: Critical architectural or security violations detected."</span>
+    echo <span style="color: rgb(236, 196, 141);">"👉 Fix the issues listed above or run 'python -m agents_dev run' to auto-patch."</span>
+    exit <span style="color: rgb(247, 140, 108);">1</span>
 fi
 
-echo "✅ All Agentic Quality checks passed. Pushing to remote..."
-exit 0</code></pre>
+echo <span style="color: rgb(236, 196, 141);">"✅ All Agentic Quality checks passed. Pushing to remote..."</span>
+exit <span style="color: rgb(247, 140, 108);">0</span></code></pre>
            </div>
           </div>
          </div>

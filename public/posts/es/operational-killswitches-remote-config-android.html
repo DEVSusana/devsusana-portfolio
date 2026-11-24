@@ -179,30 +179,30 @@ gtag('config', 'G-RWDK35L1YX');</script>
             </div>
            </div>
            <div class="kobweb-box kobweb-align-top-start" style="width: 100%; padding: 1.25rem; overflow-x: auto;">
-            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235);"><code>// 1. Capa de Dominio: Data class inmutable en Kotlin puro (Cero dependencias de Android / Firebase)
-package com.devsusana.hometutorpro.domain.entities
+            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235); white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;"><code><span style="color: rgb(99, 119, 119); font-style: italic;">// 1. Capa de Dominio: Data class inmutable en Kotlin puro (Cero dependencias de Android / Firebase)</span>
+<span style="color: rgb(199, 146, 234);">package</span> com<span style="color: rgb(127, 219, 202);">.</span>devsusana<span style="color: rgb(127, 219, 202);">.</span>hometutorpro<span style="color: rgb(127, 219, 202);">.</span>domain<span style="color: rgb(127, 219, 202);">.</span>entities
 
-data class AppFeatureFlags(
-    val isWidgetActionsEnabled: Boolean = true,
-    val isSueLocalAiEnabled: Boolean = true,
-    val sueModelUrl: String = "",
-    val maintenanceMessage: String = ""
-)
+<span style="color: rgb(199, 146, 234);">data</span> <span style="color: rgb(199, 146, 234);">class</span> <span style="color: rgb(255, 203, 139);">AppFeatureFlags</span><span style="color: rgb(127, 219, 202);">(</span>
+    <span style="color: rgb(199, 146, 234);">val</span> isWidgetActionsEnabled<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">Boolean</span> <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(255, 88, 116);">true</span><span style="color: rgb(127, 219, 202);">,</span>
+    <span style="color: rgb(199, 146, 234);">val</span> isSueLocalAiEnabled<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">Boolean</span> <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(255, 88, 116);">true</span><span style="color: rgb(127, 219, 202);">,</span>
+    <span style="color: rgb(199, 146, 234);">val</span> sueModelUrl<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">String</span> <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(236, 196, 141);">""</span><span style="color: rgb(127, 219, 202);">,</span>
+    <span style="color: rgb(199, 146, 234);">val</span> maintenanceMessage<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">String</span> <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(236, 196, 141);">""</span>
+<span style="color: rgb(127, 219, 202);">)</span>
 
-// 2. Capa de Dominio: Contrato que expone flujos reactivos StateFlow y operaciones de fetch
-package com.devsusana.hometutorpro.domain.repository
+<span style="color: rgb(99, 119, 119); font-style: italic;">// 2. Capa de Dominio: Contrato que expone flujos reactivos StateFlow y operaciones de fetch</span>
+<span style="color: rgb(199, 146, 234);">package</span> com<span style="color: rgb(127, 219, 202);">.</span>devsusana<span style="color: rgb(127, 219, 202);">.</span>hometutorpro<span style="color: rgb(127, 219, 202);">.</span>domain<span style="color: rgb(127, 219, 202);">.</span>repository
 
-import com.devsusana.hometutorpro.domain.entities.AppFeatureFlags
-import kotlinx.coroutines.flow.StateFlow
+<span style="color: rgb(199, 146, 234);">import</span> com<span style="color: rgb(127, 219, 202);">.</span>devsusana<span style="color: rgb(127, 219, 202);">.</span>hometutorpro<span style="color: rgb(127, 219, 202);">.</span>domain<span style="color: rgb(127, 219, 202);">.</span>entities<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(255, 203, 139);">AppFeatureFlags</span>
+<span style="color: rgb(199, 146, 234);">import</span> kotlinx<span style="color: rgb(127, 219, 202);">.</span>coroutines<span style="color: rgb(127, 219, 202);">.</span>flow<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(255, 203, 139);">StateFlow</span>
 
-interface IConfigRepository {
-    val featureFlags: StateFlow&lt;AppFeatureFlags&gt;
-    suspend fun fetchAndActivate(): Boolean
-    fun isWidgetActionsEnabled(): Boolean
-    fun isSueLocalAiEnabled(): Boolean
-    fun getSueModelUrl(): String
-    fun getMaintenanceMessage(): String
-}</code></pre>
+<span style="color: rgb(199, 146, 234);">interface</span> <span style="color: rgb(255, 203, 139);">IConfigRepository</span> <span style="color: rgb(127, 219, 202);">{</span>
+    <span style="color: rgb(199, 146, 234);">val</span> featureFlags<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">StateFlow</span><span style="color: rgb(127, 219, 202);">&lt;</span><span style="color: rgb(255, 203, 139);">AppFeatureFlags</span><span style="color: rgb(127, 219, 202);">&gt;</span>
+    <span style="color: rgb(199, 146, 234);">suspend</span> <span style="color: rgb(199, 146, 234);">fun</span> <span style="color: rgb(130, 170, 255);">fetchAndActivate</span><span style="color: rgb(127, 219, 202);">():</span> <span style="color: rgb(255, 203, 139);">Boolean</span>
+    <span style="color: rgb(199, 146, 234);">fun</span> <span style="color: rgb(130, 170, 255);">isWidgetActionsEnabled</span><span style="color: rgb(127, 219, 202);">():</span> <span style="color: rgb(255, 203, 139);">Boolean</span>
+    <span style="color: rgb(199, 146, 234);">fun</span> <span style="color: rgb(130, 170, 255);">isSueLocalAiEnabled</span><span style="color: rgb(127, 219, 202);">():</span> <span style="color: rgb(255, 203, 139);">Boolean</span>
+    <span style="color: rgb(199, 146, 234);">fun</span> <span style="color: rgb(130, 170, 255);">getSueModelUrl</span><span style="color: rgb(127, 219, 202);">():</span> <span style="color: rgb(255, 203, 139);">String</span>
+    <span style="color: rgb(199, 146, 234);">fun</span> <span style="color: rgb(130, 170, 255);">getMaintenanceMessage</span><span style="color: rgb(127, 219, 202);">():</span> <span style="color: rgb(255, 203, 139);">String</span>
+<span style="color: rgb(127, 219, 202);">}</span></code></pre>
            </div>
           </div>
          </div>
@@ -232,52 +232,52 @@ interface IConfigRepository {
             </div>
            </div>
            <div class="kobweb-box kobweb-align-top-start" style="width: 100%; padding: 1.25rem; overflow-x: auto;">
-            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235);"><code>@Singleton
-class FirebaseConfigRepositoryImpl @Inject constructor(
-    @ApplicationContext private val context: Context,
-    private val remoteConfig: FirebaseRemoteConfig
-) : IConfigRepository {
+            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235); white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;"><code><span style="color: rgb(255, 203, 139);">@Singleton</span>
+<span style="color: rgb(199, 146, 234);">class</span> <span style="color: rgb(255, 203, 139);">FirebaseConfigRepositoryImpl</span> <span style="color: rgb(255, 203, 139);">@Inject</span> <span style="color: rgb(199, 146, 234);">constructor</span><span style="color: rgb(127, 219, 202);">(</span>
+    <span style="color: rgb(255, 203, 139);">@ApplicationContext</span> <span style="color: rgb(199, 146, 234);">private</span> <span style="color: rgb(199, 146, 234);">val</span> context<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">Context</span><span style="color: rgb(127, 219, 202);">,</span>
+    <span style="color: rgb(199, 146, 234);">private</span> <span style="color: rgb(199, 146, 234);">val</span> remoteConfig<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">FirebaseRemoteConfig</span>
+<span style="color: rgb(127, 219, 202);">)</span> <span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">IConfigRepository</span> <span style="color: rgb(127, 219, 202);">{</span>
 
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    private val _featureFlags = MutableStateFlow(readCurrentFlags())
-    override val featureFlags: StateFlow&lt;AppFeatureFlags&gt; = _featureFlags.asStateFlow()
+    <span style="color: rgb(199, 146, 234);">private</span> <span style="color: rgb(199, 146, 234);">val</span> scope <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(255, 203, 139);">CoroutineScope</span><span style="color: rgb(127, 219, 202);">(</span><span style="color: rgb(255, 203, 139);">SupervisorJob</span><span style="color: rgb(127, 219, 202);">()</span> <span style="color: rgb(127, 219, 202);">+</span> <span style="color: rgb(255, 203, 139);">Dispatchers</span><span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(255, 203, 139);">IO</span><span style="color: rgb(127, 219, 202);">)</span>
+    <span style="color: rgb(199, 146, 234);">private</span> <span style="color: rgb(199, 146, 234);">val</span> _featureFlags <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(255, 203, 139);">MutableStateFlow</span><span style="color: rgb(127, 219, 202);">(</span><span style="color: rgb(130, 170, 255);">readCurrentFlags</span><span style="color: rgb(127, 219, 202);">())</span>
+    <span style="color: rgb(199, 146, 234);">override</span> <span style="color: rgb(199, 146, 234);">val</span> featureFlags<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">StateFlow</span><span style="color: rgb(127, 219, 202);">&lt;</span><span style="color: rgb(255, 203, 139);">AppFeatureFlags</span><span style="color: rgb(127, 219, 202);">&gt;</span> <span style="color: rgb(127, 219, 202);">=</span> _featureFlags<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">asStateFlow</span><span style="color: rgb(127, 219, 202);">()</span>
 
-    init {
-        initializeConfig()
-    }
+    <span style="color: rgb(199, 146, 234);">init</span> <span style="color: rgb(127, 219, 202);">{</span>
+        <span style="color: rgb(130, 170, 255);">initializeConfig</span><span style="color: rgb(127, 219, 202);">()</span>
+    <span style="color: rgb(127, 219, 202);">}</span>
 
-    private fun initializeConfig() {
-        val configSettings = FirebaseRemoteConfigSettings.Builder()
-            .setFetchTimeoutInSeconds(10L)
-            .setMinimumFetchIntervalInSeconds(if (BuildConfig.DEBUG) 0L else 60L)
-            .build()
+    <span style="color: rgb(199, 146, 234);">private</span> <span style="color: rgb(199, 146, 234);">fun</span> <span style="color: rgb(130, 170, 255);">initializeConfig</span><span style="color: rgb(127, 219, 202);">()</span> <span style="color: rgb(127, 219, 202);">{</span>
+        <span style="color: rgb(199, 146, 234);">val</span> configSettings <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(255, 203, 139);">FirebaseRemoteConfigSettings</span><span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(255, 203, 139);">Builder</span><span style="color: rgb(127, 219, 202);">()</span>
+            <span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">setFetchTimeoutInSeconds</span><span style="color: rgb(127, 219, 202);">(</span><span style="color: rgb(247, 140, 108);">10L</span><span style="color: rgb(127, 219, 202);">)</span>
+            <span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">setMinimumFetchIntervalInSeconds</span><span style="color: rgb(127, 219, 202);">(</span><span style="color: rgb(199, 146, 234);">if</span> <span style="color: rgb(127, 219, 202);">(</span><span style="color: rgb(255, 203, 139);">BuildConfig</span><span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(255, 203, 139);">DEBUG</span><span style="color: rgb(127, 219, 202);">)</span> <span style="color: rgb(247, 140, 108);">0L</span> <span style="color: rgb(199, 146, 234);">else</span> <span style="color: rgb(247, 140, 108);">60L</span><span style="color: rgb(127, 219, 202);">)</span>
+            <span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">build</span><span style="color: rgb(127, 219, 202);">()</span>
 
-        remoteConfig.setConfigSettingsAsync(configSettings)
-        remoteConfig.setDefaultsAsync(R.xml.remote_config_defaults)
+        remoteConfig<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">setConfigSettingsAsync</span><span style="color: rgb(127, 219, 202);">(</span>configSettings<span style="color: rgb(127, 219, 202);">)</span>
+        remoteConfig<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">setDefaultsAsync</span><span style="color: rgb(127, 219, 202);">(</span><span style="color: rgb(255, 203, 139);">R</span><span style="color: rgb(127, 219, 202);">.</span>xml<span style="color: rgb(127, 219, 202);">.</span>remote_config_defaults<span style="color: rgb(127, 219, 202);">)</span>
 
-        // 1. Activar valores cacheados previos al instante (Arranque ultra-rápido)
-        remoteConfig.activate().addOnCompleteListener {
-            _featureFlags.value = readCurrentFlags()
-            notifyWidgetUpdate()
-        }
+        <span style="color: rgb(99, 119, 119); font-style: italic;">// 1. Activar valores cacheados previos al instante (Arranque ultra-rápido)</span>
+        remoteConfig<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">activate</span><span style="color: rgb(127, 219, 202);">().</span>addOnCompleteListener <span style="color: rgb(127, 219, 202);">{</span>
+            _featureFlags<span style="color: rgb(127, 219, 202);">.</span>value <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(130, 170, 255);">readCurrentFlags</span><span style="color: rgb(127, 219, 202);">()</span>
+            <span style="color: rgb(130, 170, 255);">notifyWidgetUpdate</span><span style="color: rgb(127, 219, 202);">()</span>
+        <span style="color: rgb(127, 219, 202);">}</span>
 
-        // 2. Listener en tiempo real: reacciona en segundos ante cambios en la consola
-        remoteConfig.addOnConfigUpdateListener(object : ConfigUpdateListener {
-            override fun onUpdate(configUpdate: ConfigUpdate) {
-                remoteConfig.activate().addOnCompleteListener {
-                    _featureFlags.value = readCurrentFlags()
-                    notifyWidgetUpdate()
-                }
-            }
-            override fun onError(error: FirebaseRemoteConfigException) {
-                SafeLogger.w(TAG, "Error en listener de Remote Config: ${error.message}")
-            }
-        })
+        <span style="color: rgb(99, 119, 119); font-style: italic;">// 2. Listener en tiempo real: reacciona en segundos ante cambios en la consola</span>
+        remoteConfig<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">addOnConfigUpdateListener</span><span style="color: rgb(127, 219, 202);">(</span><span style="color: rgb(199, 146, 234);">object</span> <span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">ConfigUpdateListener</span> <span style="color: rgb(127, 219, 202);">{</span>
+            <span style="color: rgb(199, 146, 234);">override</span> <span style="color: rgb(199, 146, 234);">fun</span> <span style="color: rgb(130, 170, 255);">onUpdate</span><span style="color: rgb(127, 219, 202);">(</span>configUpdate<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">ConfigUpdate</span><span style="color: rgb(127, 219, 202);">)</span> <span style="color: rgb(127, 219, 202);">{</span>
+                remoteConfig<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">activate</span><span style="color: rgb(127, 219, 202);">().</span>addOnCompleteListener <span style="color: rgb(127, 219, 202);">{</span>
+                    _featureFlags<span style="color: rgb(127, 219, 202);">.</span>value <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(130, 170, 255);">readCurrentFlags</span><span style="color: rgb(127, 219, 202);">()</span>
+                    <span style="color: rgb(130, 170, 255);">notifyWidgetUpdate</span><span style="color: rgb(127, 219, 202);">()</span>
+                <span style="color: rgb(127, 219, 202);">}</span>
+            <span style="color: rgb(127, 219, 202);">}</span>
+            <span style="color: rgb(199, 146, 234);">override</span> <span style="color: rgb(199, 146, 234);">fun</span> <span style="color: rgb(130, 170, 255);">onError</span><span style="color: rgb(127, 219, 202);">(</span>error<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">FirebaseRemoteConfigException</span><span style="color: rgb(127, 219, 202);">)</span> <span style="color: rgb(127, 219, 202);">{</span>
+                <span style="color: rgb(255, 203, 139);">SafeLogger</span><span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">w</span><span style="color: rgb(127, 219, 202);">(</span><span style="color: rgb(255, 203, 139);">TAG</span><span style="color: rgb(127, 219, 202);">,</span> <span style="color: rgb(236, 196, 141);">"Error en listener de Remote Config: ${error.message}"</span><span style="color: rgb(127, 219, 202);">)</span>
+            <span style="color: rgb(127, 219, 202);">}</span>
+        <span style="color: rgb(127, 219, 202);">})</span>
 
-        // 3. Petición en segundo plano sin bloquear el arranque
-        scope.launch { fetchAndActivate() }
-    }
-}</code></pre>
+        <span style="color: rgb(99, 119, 119); font-style: italic;">// 3. Petición en segundo plano sin bloquear el arranque</span>
+        scope<span style="color: rgb(127, 219, 202);">.</span>launch <span style="color: rgb(127, 219, 202);">{</span> <span style="color: rgb(130, 170, 255);">fetchAndActivate</span><span style="color: rgb(127, 219, 202);">()</span> <span style="color: rgb(127, 219, 202);">}</span>
+    <span style="color: rgb(127, 219, 202);">}</span>
+<span style="color: rgb(127, 219, 202);">}</span></code></pre>
            </div>
           </div>
          </div>
@@ -304,38 +304,38 @@ class FirebaseConfigRepositoryImpl @Inject constructor(
             </div>
            </div>
            <div class="kobweb-box kobweb-align-top-start" style="width: 100%; padding: 1.25rem; overflow-x: auto;">
-            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235);"><code>@AndroidEntryPoint
-class ClassTimerActionReceiver : BroadcastReceiver() {
+            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235); white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;"><code><span style="color: rgb(255, 203, 139);">@AndroidEntryPoint</span>
+<span style="color: rgb(199, 146, 234);">class</span> <span style="color: rgb(255, 203, 139);">ClassTimerActionReceiver</span> <span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">BroadcastReceiver</span><span style="color: rgb(127, 219, 202);">()</span> <span style="color: rgb(127, 219, 202);">{</span>
 
-    @Inject lateinit var configRepository: IConfigRepository
+    <span style="color: rgb(255, 203, 139);">@Inject</span> <span style="color: rgb(199, 146, 234);">lateinit</span> <span style="color: rgb(199, 146, 234);">var</span> configRepository<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">IConfigRepository</span>
 
-    override fun onReceive(context: Context, intent: Intent) {
-        val action = intent.action ?: return
-        if (action != ACTION_START_CLASS &amp;&amp; action != ACTION_STOP_CLASS) return
+    <span style="color: rgb(199, 146, 234);">override</span> <span style="color: rgb(199, 146, 234);">fun</span> <span style="color: rgb(130, 170, 255);">onReceive</span><span style="color: rgb(127, 219, 202);">(</span>context<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">Context</span><span style="color: rgb(127, 219, 202);">,</span> intent<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">Intent</span><span style="color: rgb(127, 219, 202);">)</span> <span style="color: rgb(127, 219, 202);">{</span>
+        <span style="color: rgb(199, 146, 234);">val</span> action <span style="color: rgb(127, 219, 202);">=</span> intent<span style="color: rgb(127, 219, 202);">.</span>action <span style="color: rgb(127, 219, 202);">?:</span> <span style="color: rgb(199, 146, 234);">return</span>
+        <span style="color: rgb(199, 146, 234);">if</span> <span style="color: rgb(127, 219, 202);">(</span>action <span style="color: rgb(127, 219, 202);">!=</span> <span style="color: rgb(255, 203, 139);">ACTION_START_CLASS</span> <span style="color: rgb(127, 219, 202);">&amp;&amp;</span> action <span style="color: rgb(127, 219, 202);">!=</span> <span style="color: rgb(255, 203, 139);">ACTION_STOP_CLASS</span><span style="color: rgb(127, 219, 202);">)</span> <span style="color: rgb(199, 146, 234);">return</span>
 
-        val isActionsEnabled = try {
-            configRepository.isWidgetActionsEnabled()
-        } catch (_: Exception) { true }
+        <span style="color: rgb(199, 146, 234);">val</span> isActionsEnabled <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(199, 146, 234);">try</span> <span style="color: rgb(127, 219, 202);">{</span>
+            configRepository<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">isWidgetActionsEnabled</span><span style="color: rgb(127, 219, 202);">()</span>
+        <span style="color: rgb(127, 219, 202);">}</span> <span style="color: rgb(199, 146, 234);">catch</span> <span style="color: rgb(127, 219, 202);">(</span>_<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">Exception</span><span style="color: rgb(127, 219, 202);">)</span> <span style="color: rgb(127, 219, 202);">{</span> <span style="color: rgb(255, 88, 116);">true</span> <span style="color: rgb(127, 219, 202);">}</span>
 
-        // GUARDA DEL KILL-SWITCH: Rechaza iniciar nuevas clases si la operativa está apagada
-        if (action == ACTION_START_CLASS &amp;&amp; !isActionsEnabled) {
-            SafeLogger.w(TAG, "Acción de widget rechazada: inicio de clase deshabilitado por kill-switch remoto")
-            return
-        }
+        <span style="color: rgb(99, 119, 119); font-style: italic;">// GUARDA DEL KILL-SWITCH: Rechaza iniciar nuevas clases si la operativa está apagada</span>
+        <span style="color: rgb(199, 146, 234);">if</span> <span style="color: rgb(127, 219, 202);">(</span>action <span style="color: rgb(127, 219, 202);">==</span> <span style="color: rgb(255, 203, 139);">ACTION_START_CLASS</span> <span style="color: rgb(127, 219, 202);">&amp;&amp;</span> <span style="color: rgb(127, 219, 202);">!</span>isActionsEnabled<span style="color: rgb(127, 219, 202);">)</span> <span style="color: rgb(127, 219, 202);">{</span>
+            <span style="color: rgb(255, 203, 139);">SafeLogger</span><span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">w</span><span style="color: rgb(127, 219, 202);">(</span><span style="color: rgb(255, 203, 139);">TAG</span><span style="color: rgb(127, 219, 202);">,</span> <span style="color: rgb(236, 196, 141);">"Acción de widget rechazada: inicio de clase deshabilitado por kill-switch remoto"</span><span style="color: rgb(127, 219, 202);">)</span>
+            <span style="color: rgb(199, 146, 234);">return</span>
+        <span style="color: rgb(127, 219, 202);">}</span>
 
-        // Diseño Senior Defensivo: ACTION_STOP_CLASS se permite intencionadamente para que las clases
-        // en curso siempre puedan cerrarse, evitando que el profesor quede atrapado en un cobro infinito.
-        val pendingResult = goAsync()
-        coroutineScope.launch {
-            try {
-                if (action == ACTION_START_CLASS) handleStartClass(context, intent)
-                else handleStopClass(context)
-            } finally {
-                pendingResult?.finish()
-            }
-        }
-    }
-}</code></pre>
+        <span style="color: rgb(99, 119, 119); font-style: italic;">// Diseño Senior Defensivo: ACTION_STOP_CLASS se permite intencionadamente para que las clases</span>
+        <span style="color: rgb(99, 119, 119); font-style: italic;">// en curso siempre puedan cerrarse, evitando que el profesor quede atrapado en un cobro infinito.</span>
+        <span style="color: rgb(199, 146, 234);">val</span> pendingResult <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(130, 170, 255);">goAsync</span><span style="color: rgb(127, 219, 202);">()</span>
+        coroutineScope<span style="color: rgb(127, 219, 202);">.</span>launch <span style="color: rgb(127, 219, 202);">{</span>
+            <span style="color: rgb(199, 146, 234);">try</span> <span style="color: rgb(127, 219, 202);">{</span>
+                <span style="color: rgb(199, 146, 234);">if</span> <span style="color: rgb(127, 219, 202);">(</span>action <span style="color: rgb(127, 219, 202);">==</span> <span style="color: rgb(255, 203, 139);">ACTION_START_CLASS</span><span style="color: rgb(127, 219, 202);">)</span> <span style="color: rgb(130, 170, 255);">handleStartClass</span><span style="color: rgb(127, 219, 202);">(</span>context<span style="color: rgb(127, 219, 202);">,</span> intent<span style="color: rgb(127, 219, 202);">)</span>
+                <span style="color: rgb(199, 146, 234);">else</span> <span style="color: rgb(130, 170, 255);">handleStopClass</span><span style="color: rgb(127, 219, 202);">(</span>context<span style="color: rgb(127, 219, 202);">)</span>
+            <span style="color: rgb(127, 219, 202);">}</span> <span style="color: rgb(199, 146, 234);">finally</span> <span style="color: rgb(127, 219, 202);">{</span>
+                pendingResult<span style="color: rgb(127, 219, 202);">?.</span><span style="color: rgb(130, 170, 255);">finish</span><span style="color: rgb(127, 219, 202);">()</span>
+            <span style="color: rgb(127, 219, 202);">}</span>
+        <span style="color: rgb(127, 219, 202);">}</span>
+    <span style="color: rgb(127, 219, 202);">}</span>
+<span style="color: rgb(127, 219, 202);">}</span></code></pre>
            </div>
           </div>
          </div>
@@ -354,28 +354,28 @@ class ClassTimerActionReceiver : BroadcastReceiver() {
             </div>
            </div>
            <div class="kobweb-box kobweb-align-top-start" style="width: 100%; padding: 1.25rem; overflow-x: auto;">
-            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235);"><code>init {
-    // Liberación automática del modelo de la RAM si se activa el kill-switch remoto
-    repositoryScope.launch {
-        configRepository.featureFlags.collect { flags -&gt;
-            if (!flags.isSueLocalAiEnabled &amp;&amp; _isModelLoaded.value) {
-                SafeLogger.w(TAG, "Kill-switch de IA local activado: liberando el modelo cargado en memoria.")
-                release() // Libera al instante entre 1,5 y 2 GB de memoria RAM física
-            }
-        }
-    }
-}
+            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235); white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;"><code><span style="color: rgb(199, 146, 234);">init</span> <span style="color: rgb(127, 219, 202);">{</span>
+    <span style="color: rgb(99, 119, 119); font-style: italic;">// Liberación automática del modelo de la RAM si se activa el kill-switch remoto</span>
+    repositoryScope<span style="color: rgb(127, 219, 202);">.</span>launch <span style="color: rgb(127, 219, 202);">{</span>
+        configRepository<span style="color: rgb(127, 219, 202);">.</span>featureFlags<span style="color: rgb(127, 219, 202);">.</span>collect <span style="color: rgb(127, 219, 202);">{</span> flags <span style="color: rgb(127, 219, 202);">-&gt;</span>
+            <span style="color: rgb(199, 146, 234);">if</span> <span style="color: rgb(127, 219, 202);">(!</span>flags<span style="color: rgb(127, 219, 202);">.</span>isSueLocalAiEnabled <span style="color: rgb(127, 219, 202);">&amp;&amp;</span> _isModelLoaded<span style="color: rgb(127, 219, 202);">.</span>value<span style="color: rgb(127, 219, 202);">)</span> <span style="color: rgb(127, 219, 202);">{</span>
+                <span style="color: rgb(255, 203, 139);">SafeLogger</span><span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">w</span><span style="color: rgb(127, 219, 202);">(</span><span style="color: rgb(255, 203, 139);">TAG</span><span style="color: rgb(127, 219, 202);">,</span> <span style="color: rgb(236, 196, 141);">"Kill-switch de IA local activado: liberando el modelo cargado en memoria."</span><span style="color: rgb(127, 219, 202);">)</span>
+                <span style="color: rgb(130, 170, 255);">release</span><span style="color: rgb(127, 219, 202);">()</span> <span style="color: rgb(99, 119, 119); font-style: italic;">// Libera al instante entre 1,5 y 2 GB de memoria RAM física</span>
+            <span style="color: rgb(127, 219, 202);">}</span>
+        <span style="color: rgb(127, 219, 202);">}</span>
+    <span style="color: rgb(127, 219, 202);">}</span>
+<span style="color: rgb(127, 219, 202);">}</span>
 
-override suspend fun generateResponse(prompt: String): String = withContext(Dispatchers.Default) {
-    if (!configRepository.isSueLocalAiEnabled()) {
-        SafeLogger.w(TAG, "Inferencia LLM local deshabilitada mediante kill-switch remoto.")
-        release()
-        val customMsg = configRepository.getMaintenanceMessage().trim()
-        return@withContext if (customMsg.isNotBlank()) customMsg 
-            else "La asistente de IA local está pausada temporalmente por mantenimiento programado."
-    }
-    // Proceder con la inferencia normal en MediaPipe...
-}</code></pre>
+<span style="color: rgb(199, 146, 234);">override</span> <span style="color: rgb(199, 146, 234);">suspend</span> <span style="color: rgb(199, 146, 234);">fun</span> <span style="color: rgb(130, 170, 255);">generateResponse</span><span style="color: rgb(127, 219, 202);">(</span>prompt<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">String</span><span style="color: rgb(127, 219, 202);">):</span> <span style="color: rgb(255, 203, 139);">String</span> <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(130, 170, 255);">withContext</span><span style="color: rgb(127, 219, 202);">(</span><span style="color: rgb(255, 203, 139);">Dispatchers</span><span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(255, 203, 139);">Default</span><span style="color: rgb(127, 219, 202);">)</span> <span style="color: rgb(127, 219, 202);">{</span>
+    <span style="color: rgb(199, 146, 234);">if</span> <span style="color: rgb(127, 219, 202);">(!</span>configRepository<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">isSueLocalAiEnabled</span><span style="color: rgb(127, 219, 202);">())</span> <span style="color: rgb(127, 219, 202);">{</span>
+        <span style="color: rgb(255, 203, 139);">SafeLogger</span><span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">w</span><span style="color: rgb(127, 219, 202);">(</span><span style="color: rgb(255, 203, 139);">TAG</span><span style="color: rgb(127, 219, 202);">,</span> <span style="color: rgb(236, 196, 141);">"Inferencia LLM local deshabilitada mediante kill-switch remoto."</span><span style="color: rgb(127, 219, 202);">)</span>
+        <span style="color: rgb(130, 170, 255);">release</span><span style="color: rgb(127, 219, 202);">()</span>
+        <span style="color: rgb(199, 146, 234);">val</span> customMsg <span style="color: rgb(127, 219, 202);">=</span> configRepository<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">getMaintenanceMessage</span><span style="color: rgb(127, 219, 202);">().</span><span style="color: rgb(130, 170, 255);">trim</span><span style="color: rgb(127, 219, 202);">()</span>
+        <span style="color: rgb(199, 146, 234);">return</span><span style="color: rgb(255, 203, 139);">@withContext</span> <span style="color: rgb(199, 146, 234);">if</span> <span style="color: rgb(127, 219, 202);">(</span>customMsg<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">isNotBlank</span><span style="color: rgb(127, 219, 202);">())</span> customMsg 
+            <span style="color: rgb(199, 146, 234);">else</span> <span style="color: rgb(236, 196, 141);">"La asistente de IA local está pausada temporalmente por mantenimiento programado."</span>
+    <span style="color: rgb(127, 219, 202);">}</span>
+    <span style="color: rgb(99, 119, 119); font-style: italic;">// Proceder con la inferencia normal en MediaPipe...</span>
+<span style="color: rgb(127, 219, 202);">}</span></code></pre>
            </div>
           </div>
          </div>
@@ -394,21 +394,21 @@ override suspend fun generateResponse(prompt: String): String = withContext(Disp
             </div>
            </div>
            <div class="kobweb-box kobweb-align-top-start" style="width: 100%; padding: 1.25rem; overflow-x: auto;">
-            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235);"><code>@Test
-fun `when kill-switch is disabled then start class action is safely rejected`() {
-    // Arrange: Simular repositorio devolviendo false para acciones de widgets
-    val mockConfigRepo = mockk&lt;IConfigRepository&gt; {
-        every { isWidgetActionsEnabled() } returns false
-    }
-    receiver.configRepository = mockConfigRepo
+            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235); white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;"><code><span style="color: rgb(255, 203, 139);">@Test</span>
+<span style="color: rgb(199, 146, 234);">fun</span> `<span style="color: rgb(199, 146, 234);">when</span> kill<span style="color: rgb(127, 219, 202);">-</span>switch <span style="color: rgb(199, 146, 234);">is</span> disabled then start <span style="color: rgb(199, 146, 234);">class</span> action <span style="color: rgb(199, 146, 234);">is</span> safely rejected`<span style="color: rgb(127, 219, 202);">()</span> <span style="color: rgb(127, 219, 202);">{</span>
+    <span style="color: rgb(99, 119, 119); font-style: italic;">// Arrange: Simular repositorio devolviendo false para acciones de widgets</span>
+    <span style="color: rgb(199, 146, 234);">val</span> mockConfigRepo <span style="color: rgb(127, 219, 202);">=</span> mockk<span style="color: rgb(127, 219, 202);">&lt;</span><span style="color: rgb(255, 203, 139);">IConfigRepository</span><span style="color: rgb(127, 219, 202);">&gt;</span> <span style="color: rgb(127, 219, 202);">{</span>
+        every <span style="color: rgb(127, 219, 202);">{</span> <span style="color: rgb(130, 170, 255);">isWidgetActionsEnabled</span><span style="color: rgb(127, 219, 202);">()</span> <span style="color: rgb(127, 219, 202);">}</span> returns <span style="color: rgb(255, 88, 116);">false</span>
+    <span style="color: rgb(127, 219, 202);">}</span>
+    receiver<span style="color: rgb(127, 219, 202);">.</span>configRepository <span style="color: rgb(127, 219, 202);">=</span> mockConfigRepo
 
-    // Act: Emitir el broadcast de inicio de clase
-    val intent = Intent(ClassTimerActionReceiver.ACTION_START_CLASS)
-    receiver.onReceive(context, intent)
+    <span style="color: rgb(99, 119, 119); font-style: italic;">// Act: Emitir el broadcast de inicio de clase</span>
+    <span style="color: rgb(199, 146, 234);">val</span> intent <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(255, 203, 139);">Intent</span><span style="color: rgb(127, 219, 202);">(</span><span style="color: rgb(255, 203, 139);">ClassTimerActionReceiver</span><span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(255, 203, 139);">ACTION_START_CLASS</span><span style="color: rgb(127, 219, 202);">)</span>
+    receiver<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">onReceive</span><span style="color: rgb(127, 219, 202);">(</span>context<span style="color: rgb(127, 219, 202);">,</span> intent<span style="color: rgb(127, 219, 202);">)</span>
 
-    // Assert: Comprobar que jamás se invocó el caso de uso de inicio de sesión
-    coVerify(exactly = 0) { startActiveSessionUseCase.invoke(any()) }
-}</code></pre>
+    <span style="color: rgb(99, 119, 119); font-style: italic;">// Assert: Comprobar que jamás se invocó el caso de uso de inicio de sesión</span>
+    <span style="color: rgb(130, 170, 255);">coVerify</span><span style="color: rgb(127, 219, 202);">(</span>exactly <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(247, 140, 108);">0</span><span style="color: rgb(127, 219, 202);">)</span> <span style="color: rgb(127, 219, 202);">{</span> startActiveSessionUseCase<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">invoke</span><span style="color: rgb(127, 219, 202);">(</span><span style="color: rgb(130, 170, 255);">any</span><span style="color: rgb(127, 219, 202);">())</span> <span style="color: rgb(127, 219, 202);">}</span>
+<span style="color: rgb(127, 219, 202);">}</span></code></pre>
            </div>
           </div>
          </div>

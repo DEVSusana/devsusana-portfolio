@@ -283,37 +283,6 @@ gtag('config', 'G-RWDK35L1YX');</script>
           <span class="silk-span-text" style="color: rgb(82, 82, 91); font-size: 0.92rem; line-height: 1.55rem;">Warns when a file grows past 300 lines, a function past 60, or a when-block gets too big to read.</span>
          </div>
         </div>
-        <div class="kobweb-col kobweb-arrange-top kobweb-align-start" style="width: 100%; background-color: rgb(1, 22, 39); border-radius: 8px; border: 1px solid rgb(29, 59, 83); overflow: hidden;">
-         <div class="kobweb-row kobweb-arrange-start kobweb-align-top" style="width: 100%; background-color: rgb(1, 17, 29); padding: 0.7rem 1.25rem; border-bottom: 1px solid rgb(29, 59, 83); justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
-          <span class="silk-span-text" style="color: rgb(127, 219, 202); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.8rem;">agents_dev/orchestrator.py</span>
-          <div class="kobweb-box kobweb-align-top-start" style="background-color: rgba(130, 170, 255, 0.12); border-radius: 4px; padding: 0.2rem 0.55rem; border: 1px solid rgb(29, 59, 83);">
-           <span class="silk-span-text" style="color: rgb(130, 170, 255); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.76rem; font-weight: 500;">HTTP 429 Backoff</span>
-          </div>
-         </div>
-         <div class="kobweb-box kobweb-align-top-start" style="width: 100%; padding: 1.25rem; overflow-x: auto;">
-          <pre style="margin: 0px; font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.82rem; line-height: 1.55; color: rgb(214, 222, 235);"><code># agents_dev/orchestrator.py: Deterministic diff routing + HTTP 429 backoff
-def run_audit_pipeline(git_diff: str, rules_path: str = "AGENTS.md") -&gt; AuditReport:
-    layers = classify_ast_layers(git_diff)  # domain/ (pure Kotlin), data/, presentation/
-    results = []
-
-    for agent in [
-        ArchitectureAuditor(rules_path),
-        SecurityScanner(owasp_mobile=True),
-        TestScaffolder(framework="junit5"),
-        KDocSpecialist(),
-        RefactorAssistant(),
-    ]:
-        response = call_with_exponential_backoff(
-            agent=agent,
-            payload={"diff": git_diff, "layers": layers},
-            retry_on=(429, 503),
-            max_retries=4,
-        )
-        results.append(response)
-
-    return AuditReport.gate_on_compiler_and_tests(results)</code></pre>
-         </div>
-        </div>
         <div class="kobweb-box kobweb-align-top-start" style="width: 100%; background-color: rgb(255, 255, 255); border-radius: 6px; border-width: 1px 1px 1px 3px; border-style: solid; border-color: rgb(228, 228, 231) rgb(228, 228, 231) rgb(228, 228, 231) rgb(29, 78, 216); border-image: initial; padding: clamp(1rem, 2.5vw, 1.5rem);">
          <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="--kobweb-arrange-spaced-by: 0.75rem;">
           <h3 style="margin: 0px;"><span class="silk-span-text" style="color: rgb(24, 24, 27); font-size: 1.05rem; font-weight: 600;">The compiler and tests always win</span></h3>

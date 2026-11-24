@@ -155,46 +155,46 @@ gtag('config', 'G-RWDK35L1YX');</script>
             </div>
            </div>
            <div class="kobweb-box kobweb-align-top-start" style="width: 100%; padding: 1.25rem; overflow-x: auto;">
-            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235);"><code>// 1. Domain Layer: Pure Kotlin Entity (domain/entities/SueDeviceCompatibility.kt)
-data class SueDeviceCompatibility(
-    val isSupported: Boolean,
-    val reason: SueUnsupportedReason? = null,
-    val totalRamBytes: Long = 0L,
-    val sdkVersion: Int = 0
-)
+            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235); white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;"><code><span style="color: rgb(99, 119, 119); font-style: italic;">// 1. Domain Layer: Pure Kotlin Entity (domain/entities/SueDeviceCompatibility.kt)</span>
+<span style="color: rgb(199, 146, 234);">data</span> <span style="color: rgb(199, 146, 234);">class</span> <span style="color: rgb(255, 203, 139);">SueDeviceCompatibility</span><span style="color: rgb(127, 219, 202);">(</span>
+    <span style="color: rgb(199, 146, 234);">val</span> isSupported<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">Boolean</span><span style="color: rgb(127, 219, 202);">,</span>
+    <span style="color: rgb(199, 146, 234);">val</span> reason<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">SueUnsupportedReason</span><span style="color: rgb(127, 219, 202);">?</span> <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(255, 88, 116);">null</span><span style="color: rgb(127, 219, 202);">,</span>
+    <span style="color: rgb(199, 146, 234);">val</span> totalRamBytes<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">Long</span> <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(247, 140, 108);">0L</span><span style="color: rgb(127, 219, 202);">,</span>
+    <span style="color: rgb(199, 146, 234);">val</span> sdkVersion<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">Int</span> <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(247, 140, 108);">0</span>
+<span style="color: rgb(127, 219, 202);">)</span>
 
-// 2. Data Layer: Hardware verification in SueModelRepositoryImpl
-override fun checkDeviceCompatibility(): SueDeviceCompatibility {
-    val sdkVersion = Build.VERSION.SDK_INT
-    if (sdkVersion &lt; Build.VERSION_CODES.P) {
-        return SueDeviceCompatibility(
-            isSupported = false,
-            reason = SueUnsupportedReason.UNSUPPORTED_ANDROID_VERSION,
-            sdkVersion = sdkVersion
-        )
-    }
+<span style="color: rgb(99, 119, 119); font-style: italic;">// 2. Data Layer: Hardware verification in SueModelRepositoryImpl</span>
+<span style="color: rgb(199, 146, 234);">override</span> <span style="color: rgb(199, 146, 234);">fun</span> <span style="color: rgb(130, 170, 255);">checkDeviceCompatibility</span><span style="color: rgb(127, 219, 202);">():</span> <span style="color: rgb(255, 203, 139);">SueDeviceCompatibility</span> <span style="color: rgb(127, 219, 202);">{</span>
+    <span style="color: rgb(199, 146, 234);">val</span> sdkVersion <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(255, 203, 139);">Build</span><span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(255, 203, 139);">VERSION</span><span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(255, 203, 139);">SDK_INT</span>
+    <span style="color: rgb(199, 146, 234);">if</span> <span style="color: rgb(127, 219, 202);">(</span>sdkVersion <span style="color: rgb(127, 219, 202);">&lt;</span> <span style="color: rgb(255, 203, 139);">Build</span><span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(255, 203, 139);">VERSION_CODES</span><span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(255, 203, 139);">P</span><span style="color: rgb(127, 219, 202);">)</span> <span style="color: rgb(127, 219, 202);">{</span>
+        <span style="color: rgb(199, 146, 234);">return</span> <span style="color: rgb(255, 203, 139);">SueDeviceCompatibility</span><span style="color: rgb(127, 219, 202);">(</span>
+            isSupported <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(255, 88, 116);">false</span><span style="color: rgb(127, 219, 202);">,</span>
+            reason <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(255, 203, 139);">SueUnsupportedReason</span><span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(255, 203, 139);">UNSUPPORTED_ANDROID_VERSION</span><span style="color: rgb(127, 219, 202);">,</span>
+            sdkVersion <span style="color: rgb(127, 219, 202);">=</span> sdkVersion
+        <span style="color: rgb(127, 219, 202);">)</span>
+    <span style="color: rgb(127, 219, 202);">}</span>
 
-    val activityManager = context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
-    val memoryInfo = ActivityManager.MemoryInfo()
-    activityManager?.getMemoryInfo(memoryInfo)
-    val totalRam = memoryInfo.totalMem
-    val isLowRam = activityManager?.isLowRamDevice ?: false
-    val minRequiredRam = 2_500_000_000L // 2.5 GB threshold
+    <span style="color: rgb(199, 146, 234);">val</span> activityManager <span style="color: rgb(127, 219, 202);">=</span> context<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">getSystemService</span><span style="color: rgb(127, 219, 202);">(</span><span style="color: rgb(255, 203, 139);">Context</span><span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(255, 203, 139);">ACTIVITY_SERVICE</span><span style="color: rgb(127, 219, 202);">)</span> <span style="color: rgb(199, 146, 234);">as</span><span style="color: rgb(127, 219, 202);">?</span> <span style="color: rgb(255, 203, 139);">ActivityManager</span>
+    <span style="color: rgb(199, 146, 234);">val</span> memoryInfo <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(255, 203, 139);">ActivityManager</span><span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(255, 203, 139);">MemoryInfo</span><span style="color: rgb(127, 219, 202);">()</span>
+    activityManager<span style="color: rgb(127, 219, 202);">?.</span><span style="color: rgb(130, 170, 255);">getMemoryInfo</span><span style="color: rgb(127, 219, 202);">(</span>memoryInfo<span style="color: rgb(127, 219, 202);">)</span>
+    <span style="color: rgb(199, 146, 234);">val</span> totalRam <span style="color: rgb(127, 219, 202);">=</span> memoryInfo<span style="color: rgb(127, 219, 202);">.</span>totalMem
+    <span style="color: rgb(199, 146, 234);">val</span> isLowRam <span style="color: rgb(127, 219, 202);">=</span> activityManager<span style="color: rgb(127, 219, 202);">?.</span>isLowRamDevice <span style="color: rgb(127, 219, 202);">?:</span> <span style="color: rgb(255, 88, 116);">false</span>
+    <span style="color: rgb(199, 146, 234);">val</span> minRequiredRam <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(247, 140, 108);">2_500_000_000L</span> <span style="color: rgb(99, 119, 119); font-style: italic;">// 2.5 GB threshold</span>
 
-    if (isLowRam || (totalRam in 1 until minRequiredRam)) {
-        return SueDeviceCompatibility(
-            isSupported = false,
-            reason = SueUnsupportedReason.INSUFFICIENT_RAM,
-            totalRamBytes = totalRam,
-            sdkVersion = sdkVersion
-        )
-    }
-    return SueDeviceCompatibility(
-        isSupported = true,
-        totalRamBytes = totalRam,
-        sdkVersion = sdkVersion
-    )
-}</code></pre>
+    <span style="color: rgb(199, 146, 234);">if</span> <span style="color: rgb(127, 219, 202);">(</span>isLowRam <span style="color: rgb(127, 219, 202);">||</span> <span style="color: rgb(127, 219, 202);">(</span>totalRam <span style="color: rgb(199, 146, 234);">in</span> <span style="color: rgb(247, 140, 108);">1</span> until minRequiredRam<span style="color: rgb(127, 219, 202);">))</span> <span style="color: rgb(127, 219, 202);">{</span>
+        <span style="color: rgb(199, 146, 234);">return</span> <span style="color: rgb(255, 203, 139);">SueDeviceCompatibility</span><span style="color: rgb(127, 219, 202);">(</span>
+            isSupported <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(255, 88, 116);">false</span><span style="color: rgb(127, 219, 202);">,</span>
+            reason <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(255, 203, 139);">SueUnsupportedReason</span><span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(255, 203, 139);">INSUFFICIENT_RAM</span><span style="color: rgb(127, 219, 202);">,</span>
+            totalRamBytes <span style="color: rgb(127, 219, 202);">=</span> totalRam<span style="color: rgb(127, 219, 202);">,</span>
+            sdkVersion <span style="color: rgb(127, 219, 202);">=</span> sdkVersion
+        <span style="color: rgb(127, 219, 202);">)</span>
+    <span style="color: rgb(127, 219, 202);">}</span>
+    <span style="color: rgb(199, 146, 234);">return</span> <span style="color: rgb(255, 203, 139);">SueDeviceCompatibility</span><span style="color: rgb(127, 219, 202);">(</span>
+        isSupported <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(255, 88, 116);">true</span><span style="color: rgb(127, 219, 202);">,</span>
+        totalRamBytes <span style="color: rgb(127, 219, 202);">=</span> totalRam<span style="color: rgb(127, 219, 202);">,</span>
+        sdkVersion <span style="color: rgb(127, 219, 202);">=</span> sdkVersion
+    <span style="color: rgb(127, 219, 202);">)</span>
+<span style="color: rgb(127, 219, 202);">}</span></code></pre>
            </div>
           </div>
          </div>
@@ -247,14 +247,14 @@ override fun checkDeviceCompatibility(): SueDeviceCompatibility {
             </div>
            </div>
            <div class="kobweb-box kobweb-align-top-start" style="width: 100%; padding: 1.25rem; overflow-x: auto;">
-            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235);"><code>// Coroutine timer managing smart model lifecycle in SueViewModel
-private fun startIdleReleaseTimer(timeoutMs: Long = IDLE_RELEASE_TIMEOUT_MS) {
-    idleReleaseJob?.cancel()
-    idleReleaseJob = viewModelScope.launch {
-        delay(timeoutMs)
-        inferenceRepository.release()
-    }
-}</code></pre>
+            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235); white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;"><code><span style="color: rgb(99, 119, 119); font-style: italic;">// Coroutine timer managing smart model lifecycle in SueViewModel</span>
+<span style="color: rgb(199, 146, 234);">private</span> <span style="color: rgb(199, 146, 234);">fun</span> <span style="color: rgb(130, 170, 255);">startIdleReleaseTimer</span><span style="color: rgb(127, 219, 202);">(</span>timeoutMs<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">Long</span> <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(255, 203, 139);">IDLE_RELEASE_TIMEOUT_MS</span><span style="color: rgb(127, 219, 202);">)</span> <span style="color: rgb(127, 219, 202);">{</span>
+    idleReleaseJob<span style="color: rgb(127, 219, 202);">?.</span><span style="color: rgb(130, 170, 255);">cancel</span><span style="color: rgb(127, 219, 202);">()</span>
+    idleReleaseJob <span style="color: rgb(127, 219, 202);">=</span> viewModelScope<span style="color: rgb(127, 219, 202);">.</span>launch <span style="color: rgb(127, 219, 202);">{</span>
+        <span style="color: rgb(130, 170, 255);">delay</span><span style="color: rgb(127, 219, 202);">(</span>timeoutMs<span style="color: rgb(127, 219, 202);">)</span>
+        inferenceRepository<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">release</span><span style="color: rgb(127, 219, 202);">()</span>
+    <span style="color: rgb(127, 219, 202);">}</span>
+<span style="color: rgb(127, 219, 202);">}</span></code></pre>
            </div>
           </div>
          </div>
@@ -285,16 +285,16 @@ private fun startIdleReleaseTimer(timeoutMs: Long = IDLE_RELEASE_TIMEOUT_MS) {
             </div>
            </div>
            <div class="kobweb-box kobweb-align-top-start" style="width: 100%; padding: 1.25rem; overflow-x: auto;">
-            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235);"><code>override fun onTrimMemory(level: Int) {
-    super.onTrimMemory(level)
-    when (level) {
-        ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN,
-        ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL -&gt; {
-            // Immediate native memory reclamation
-            inferenceRepository.release()
-        }
-    }
-}</code></pre>
+            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235); white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;"><code><span style="color: rgb(199, 146, 234);">override</span> <span style="color: rgb(199, 146, 234);">fun</span> <span style="color: rgb(130, 170, 255);">onTrimMemory</span><span style="color: rgb(127, 219, 202);">(</span>level<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">Int</span><span style="color: rgb(127, 219, 202);">)</span> <span style="color: rgb(127, 219, 202);">{</span>
+    super<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">onTrimMemory</span><span style="color: rgb(127, 219, 202);">(</span>level<span style="color: rgb(127, 219, 202);">)</span>
+    <span style="color: rgb(199, 146, 234);">when</span> <span style="color: rgb(127, 219, 202);">(</span>level<span style="color: rgb(127, 219, 202);">)</span> <span style="color: rgb(127, 219, 202);">{</span>
+        <span style="color: rgb(255, 203, 139);">ComponentCallbacks2</span><span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(255, 203, 139);">TRIM_MEMORY_UI_HIDDEN</span><span style="color: rgb(127, 219, 202);">,</span>
+        <span style="color: rgb(255, 203, 139);">ComponentCallbacks2</span><span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(255, 203, 139);">TRIM_MEMORY_RUNNING_CRITICAL</span> <span style="color: rgb(127, 219, 202);">-&gt;</span> <span style="color: rgb(127, 219, 202);">{</span>
+            <span style="color: rgb(99, 119, 119); font-style: italic;">// Immediate native memory reclamation</span>
+            inferenceRepository<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">release</span><span style="color: rgb(127, 219, 202);">()</span>
+        <span style="color: rgb(127, 219, 202);">}</span>
+    <span style="color: rgb(127, 219, 202);">}</span>
+<span style="color: rgb(127, 219, 202);">}</span></code></pre>
            </div>
           </div>
          </div>

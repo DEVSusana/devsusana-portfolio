@@ -197,38 +197,38 @@ gtag('config', 'G-RWDK35L1YX');</script>
             </div>
            </div>
            <div class="kobweb-box kobweb-align-top-start" style="width: 100%; padding: 1.25rem; overflow-x: auto;">
-            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235);"><code>// 1. Regla recurrente pura (Plantilla perpetua)
-data class Schedule(
-    val id: String = "",
-    val studentId: String = "",
-    val professorId: String = "",
-    val dayOfWeek: DayOfWeek = DayOfWeek.MONDAY,
-    val startTime: String = "09:00", // Formato: HH:mm
-    val endTime: String = "10:00",
-    val isCompleted: Boolean = false,
-    val completedDate: Long? = null
-)
+            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235); white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;"><code><span style="color: rgb(99, 119, 119); font-style: italic;">// 1. Regla recurrente pura (Plantilla perpetua)</span>
+<span style="color: rgb(199, 146, 234);">data</span> <span style="color: rgb(199, 146, 234);">class</span> <span style="color: rgb(255, 203, 139);">Schedule</span><span style="color: rgb(127, 219, 202);">(</span>
+    <span style="color: rgb(199, 146, 234);">val</span> id<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">String</span> <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(236, 196, 141);">""</span><span style="color: rgb(127, 219, 202);">,</span>
+    <span style="color: rgb(199, 146, 234);">val</span> studentId<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">String</span> <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(236, 196, 141);">""</span><span style="color: rgb(127, 219, 202);">,</span>
+    <span style="color: rgb(199, 146, 234);">val</span> professorId<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">String</span> <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(236, 196, 141);">""</span><span style="color: rgb(127, 219, 202);">,</span>
+    <span style="color: rgb(199, 146, 234);">val</span> dayOfWeek<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">DayOfWeek</span> <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(255, 203, 139);">DayOfWeek</span><span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(255, 203, 139);">MONDAY</span><span style="color: rgb(127, 219, 202);">,</span>
+    <span style="color: rgb(199, 146, 234);">val</span> startTime<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">String</span> <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(236, 196, 141);">"09:00"</span><span style="color: rgb(127, 219, 202);">,</span> <span style="color: rgb(99, 119, 119); font-style: italic;">// Formato: HH:mm</span>
+    <span style="color: rgb(199, 146, 234);">val</span> endTime<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">String</span> <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(236, 196, 141);">"10:00"</span><span style="color: rgb(127, 219, 202);">,</span>
+    <span style="color: rgb(199, 146, 234);">val</span> isCompleted<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">Boolean</span> <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(255, 88, 116);">false</span><span style="color: rgb(127, 219, 202);">,</span>
+    <span style="color: rgb(199, 146, 234);">val</span> completedDate<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">Long</span><span style="color: rgb(127, 219, 202);">?</span> <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(255, 88, 116);">null</span>
+<span style="color: rgb(127, 219, 202);">)</span>
 
-// 2. Tipos de Excepción: Desviaciones puntuales sobre la plantilla
-enum class ExceptionType {
-    CANCELLED,    // Clase cancelada para esta fecha (libera el hueco)
-    RESCHEDULED,  // Clase movida a otra hora o día en esta ocurrencia
-    EXTRA         // Clase adicional puntual para esta fecha específica
-}
+<span style="color: rgb(99, 119, 119); font-style: italic;">// 2. Tipos de Excepción: Desviaciones puntuales sobre la plantilla</span>
+<span style="color: rgb(199, 146, 234);">enum</span> <span style="color: rgb(199, 146, 234);">class</span> <span style="color: rgb(255, 203, 139);">ExceptionType</span> <span style="color: rgb(127, 219, 202);">{</span>
+    <span style="color: rgb(255, 203, 139);">CANCELLED</span><span style="color: rgb(127, 219, 202);">,</span>    <span style="color: rgb(99, 119, 119); font-style: italic;">// Clase cancelada para esta fecha (libera el hueco)</span>
+    <span style="color: rgb(255, 203, 139);">RESCHEDULED</span><span style="color: rgb(127, 219, 202);">,</span>  <span style="color: rgb(99, 119, 119); font-style: italic;">// Clase movida a otra hora o día en esta ocurrencia</span>
+    <span style="color: rgb(255, 203, 139);">EXTRA</span>         <span style="color: rgb(99, 119, 119); font-style: italic;">// Clase adicional puntual para esta fecha específica</span>
+<span style="color: rgb(127, 219, 202);">}</span>
 
-// 3. Registro delta aislado
-data class ScheduleException(
-    val id: String = "",
-    val studentId: String = "",
-    val professorId: String = "",
-    val date: Long = 0L,                 // Timestamp epoch de la fecha puntual
-    val type: ExceptionType = ExceptionType.CANCELLED,
-    val originalScheduleId: String = "", // Puntero foráneo a la regla recurrente
-    val newStartTime: String = "",       // Horario reubicado
-    val newEndTime: String = "",
-    val newDayOfWeek: DayOfWeek? = null, // Permite mover la clase a otro día de la semana
-    val reason: String = ""
-)</code></pre>
+<span style="color: rgb(99, 119, 119); font-style: italic;">// 3. Registro delta aislado</span>
+<span style="color: rgb(199, 146, 234);">data</span> <span style="color: rgb(199, 146, 234);">class</span> <span style="color: rgb(255, 203, 139);">ScheduleException</span><span style="color: rgb(127, 219, 202);">(</span>
+    <span style="color: rgb(199, 146, 234);">val</span> id<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">String</span> <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(236, 196, 141);">""</span><span style="color: rgb(127, 219, 202);">,</span>
+    <span style="color: rgb(199, 146, 234);">val</span> studentId<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">String</span> <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(236, 196, 141);">""</span><span style="color: rgb(127, 219, 202);">,</span>
+    <span style="color: rgb(199, 146, 234);">val</span> professorId<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">String</span> <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(236, 196, 141);">""</span><span style="color: rgb(127, 219, 202);">,</span>
+    <span style="color: rgb(199, 146, 234);">val</span> date<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">Long</span> <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(247, 140, 108);">0L</span><span style="color: rgb(127, 219, 202);">,</span>                 <span style="color: rgb(99, 119, 119); font-style: italic;">// Timestamp epoch de la fecha puntual</span>
+    <span style="color: rgb(199, 146, 234);">val</span> type<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">ExceptionType</span> <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(255, 203, 139);">ExceptionType</span><span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(255, 203, 139);">CANCELLED</span><span style="color: rgb(127, 219, 202);">,</span>
+    <span style="color: rgb(199, 146, 234);">val</span> originalScheduleId<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">String</span> <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(236, 196, 141);">""</span><span style="color: rgb(127, 219, 202);">,</span> <span style="color: rgb(99, 119, 119); font-style: italic;">// Puntero foráneo a la regla recurrente</span>
+    <span style="color: rgb(199, 146, 234);">val</span> newStartTime<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">String</span> <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(236, 196, 141);">""</span><span style="color: rgb(127, 219, 202);">,</span>       <span style="color: rgb(99, 119, 119); font-style: italic;">// Horario reubicado</span>
+    <span style="color: rgb(199, 146, 234);">val</span> newEndTime<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">String</span> <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(236, 196, 141);">""</span><span style="color: rgb(127, 219, 202);">,</span>
+    <span style="color: rgb(199, 146, 234);">val</span> newDayOfWeek<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">DayOfWeek</span><span style="color: rgb(127, 219, 202);">?</span> <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(255, 88, 116);">null</span><span style="color: rgb(127, 219, 202);">,</span> <span style="color: rgb(99, 119, 119); font-style: italic;">// Permite mover la clase a otro día de la semana</span>
+    <span style="color: rgb(199, 146, 234);">val</span> reason<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">String</span> <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(236, 196, 141);">""</span>
+<span style="color: rgb(127, 219, 202);">)</span></code></pre>
            </div>
           </div>
          </div>
@@ -247,86 +247,86 @@ data class ScheduleException(
             </div>
            </div>
            <div class="kobweb-box kobweb-align-top-start" style="width: 100%; padding: 1.25rem; overflow-x: auto;">
-            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235);"><code>class GenerateCalendarOccurrencesUseCase @Inject constructor() : IGenerateCalendarOccurrencesUseCase {
+            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235); white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;"><code><span style="color: rgb(199, 146, 234);">class</span> <span style="color: rgb(255, 203, 139);">GenerateCalendarOccurrencesUseCase</span> <span style="color: rgb(255, 203, 139);">@Inject</span> <span style="color: rgb(199, 146, 234);">constructor</span><span style="color: rgb(127, 219, 202);">()</span> <span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">IGenerateCalendarOccurrencesUseCase</span> <span style="color: rgb(127, 219, 202);">{</span>
 
-    override suspend fun invoke(
-        students: List&lt;StudentSummary&gt;,
-        schedules: List&lt;Schedule&gt;,
-        exceptions: List&lt;ScheduleException&gt;,
-        startDate: LocalDate,
-        endDate: LocalDate
-    ): List&lt;CalendarOccurrence&gt; = withContext(Dispatchers.Default) {
-        val allOccurrences = mutableListOf&lt;CalendarOccurrence&gt;()
+    <span style="color: rgb(199, 146, 234);">override</span> <span style="color: rgb(199, 146, 234);">suspend</span> <span style="color: rgb(199, 146, 234);">fun</span> <span style="color: rgb(130, 170, 255);">invoke</span><span style="color: rgb(127, 219, 202);">(</span>
+        students<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">List</span><span style="color: rgb(127, 219, 202);">&lt;</span><span style="color: rgb(255, 203, 139);">StudentSummary</span><span style="color: rgb(127, 219, 202);">&gt;,</span>
+        schedules<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">List</span><span style="color: rgb(127, 219, 202);">&lt;</span><span style="color: rgb(255, 203, 139);">Schedule</span><span style="color: rgb(127, 219, 202);">&gt;,</span>
+        exceptions<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">List</span><span style="color: rgb(127, 219, 202);">&lt;</span><span style="color: rgb(255, 203, 139);">ScheduleException</span><span style="color: rgb(127, 219, 202);">&gt;,</span>
+        startDate<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">LocalDate</span><span style="color: rgb(127, 219, 202);">,</span>
+        endDate<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">LocalDate</span>
+    <span style="color: rgb(127, 219, 202);">):</span> <span style="color: rgb(255, 203, 139);">List</span><span style="color: rgb(127, 219, 202);">&lt;</span><span style="color: rgb(255, 203, 139);">CalendarOccurrence</span><span style="color: rgb(127, 219, 202);">&gt;</span> <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(130, 170, 255);">withContext</span><span style="color: rgb(127, 219, 202);">(</span><span style="color: rgb(255, 203, 139);">Dispatchers</span><span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(255, 203, 139);">Default</span><span style="color: rgb(127, 219, 202);">)</span> <span style="color: rgb(127, 219, 202);">{</span>
+        <span style="color: rgb(199, 146, 234);">val</span> allOccurrences <span style="color: rgb(127, 219, 202);">=</span> mutableListOf<span style="color: rgb(127, 219, 202);">&lt;</span><span style="color: rgb(255, 203, 139);">CalendarOccurrence</span><span style="color: rgb(127, 219, 202);">&gt;()</span>
 
-        // 1. Indexar excepciones en mapa O(1) con clave compuesta
-        val exceptionsMap = exceptions.groupBy { 
-            "${it.studentId}_${it.originalScheduleId}_${it.date}"
-        }
-        val consumedExceptionIds = mutableSetOf&lt;String&gt;()
-        val studentsMap = students.associateBy { it.id }
+        <span style="color: rgb(99, 119, 119); font-style: italic;">// 1. Indexar excepciones en mapa O(1) con clave compuesta</span>
+        <span style="color: rgb(199, 146, 234);">val</span> exceptionsMap <span style="color: rgb(127, 219, 202);">=</span> exceptions<span style="color: rgb(127, 219, 202);">.</span>groupBy <span style="color: rgb(127, 219, 202);">{</span> 
+            <span style="color: rgb(236, 196, 141);">"${it.studentId}_${it.originalScheduleId}_${it.date}"</span>
+        <span style="color: rgb(127, 219, 202);">}</span>
+        <span style="color: rgb(199, 146, 234);">val</span> consumedExceptionIds <span style="color: rgb(127, 219, 202);">=</span> mutableSetOf<span style="color: rgb(127, 219, 202);">&lt;</span><span style="color: rgb(255, 203, 139);">String</span><span style="color: rgb(127, 219, 202);">&gt;()</span>
+        <span style="color: rgb(199, 146, 234);">val</span> studentsMap <span style="color: rgb(127, 219, 202);">=</span> students<span style="color: rgb(127, 219, 202);">.</span>associateBy <span style="color: rgb(127, 219, 202);">{</span> it<span style="color: rgb(127, 219, 202);">.</span>id <span style="color: rgb(127, 219, 202);">}</span>
 
-        // 2. Proyectar reglas recurrentes en la ventana temporal [startDate, endDate]
-        schedules.forEach { schedule -&gt;
-            val student = studentsMap[schedule.studentId]
-            if (student != null &amp;&amp; student.isActive) {
-                var currentDate = startDate
-                while (!currentDate.isAfter(endDate)) {
-                    if (currentDate.dayOfWeek == schedule.dayOfWeek) {
-                        val dateTimestamp = currentDate.atStartOfDay(ZoneId.systemDefault())
-                            .toInstant().toEpochMilli()
-                        val key = "${student.id}_${schedule.id}_$dateTimestamp"
-                        val exception = exceptionsMap[key]?.firstOrNull()
+        <span style="color: rgb(99, 119, 119); font-style: italic;">// 2. Proyectar reglas recurrentes en la ventana temporal [startDate, endDate]</span>
+        schedules<span style="color: rgb(127, 219, 202);">.</span>forEach <span style="color: rgb(127, 219, 202);">{</span> schedule <span style="color: rgb(127, 219, 202);">-&gt;</span>
+            <span style="color: rgb(199, 146, 234);">val</span> student <span style="color: rgb(127, 219, 202);">=</span> studentsMap<span style="color: rgb(127, 219, 202);">[</span>schedule<span style="color: rgb(127, 219, 202);">.</span>studentId<span style="color: rgb(127, 219, 202);">]</span>
+            <span style="color: rgb(199, 146, 234);">if</span> <span style="color: rgb(127, 219, 202);">(</span>student <span style="color: rgb(127, 219, 202);">!=</span> <span style="color: rgb(255, 88, 116);">null</span> <span style="color: rgb(127, 219, 202);">&amp;&amp;</span> student<span style="color: rgb(127, 219, 202);">.</span>isActive<span style="color: rgb(127, 219, 202);">)</span> <span style="color: rgb(127, 219, 202);">{</span>
+                <span style="color: rgb(199, 146, 234);">var</span> currentDate <span style="color: rgb(127, 219, 202);">=</span> startDate
+                <span style="color: rgb(199, 146, 234);">while</span> <span style="color: rgb(127, 219, 202);">(!</span>currentDate<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">isAfter</span><span style="color: rgb(127, 219, 202);">(</span>endDate<span style="color: rgb(127, 219, 202);">))</span> <span style="color: rgb(127, 219, 202);">{</span>
+                    <span style="color: rgb(199, 146, 234);">if</span> <span style="color: rgb(127, 219, 202);">(</span>currentDate<span style="color: rgb(127, 219, 202);">.</span>dayOfWeek <span style="color: rgb(127, 219, 202);">==</span> schedule<span style="color: rgb(127, 219, 202);">.</span>dayOfWeek<span style="color: rgb(127, 219, 202);">)</span> <span style="color: rgb(127, 219, 202);">{</span>
+                        <span style="color: rgb(199, 146, 234);">val</span> dateTimestamp <span style="color: rgb(127, 219, 202);">=</span> currentDate<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">atStartOfDay</span><span style="color: rgb(127, 219, 202);">(</span><span style="color: rgb(255, 203, 139);">ZoneId</span><span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">systemDefault</span><span style="color: rgb(127, 219, 202);">())</span>
+                            <span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">toInstant</span><span style="color: rgb(127, 219, 202);">().</span><span style="color: rgb(130, 170, 255);">toEpochMilli</span><span style="color: rgb(127, 219, 202);">()</span>
+                        <span style="color: rgb(199, 146, 234);">val</span> key <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(236, 196, 141);">"${student.id}_${schedule.id}_$dateTimestamp"</span>
+                        <span style="color: rgb(199, 146, 234);">val</span> exception <span style="color: rgb(127, 219, 202);">=</span> exceptionsMap<span style="color: rgb(127, 219, 202);">[</span>key<span style="color: rgb(127, 219, 202);">]?.</span><span style="color: rgb(130, 170, 255);">firstOrNull</span><span style="color: rgb(127, 219, 202);">()</span>
 
-                        if (exception != null &amp;&amp; exception.id.isNotEmpty()) {
-                            consumedExceptionIds.add(exception.id)
-                        }
+                        <span style="color: rgb(199, 146, 234);">if</span> <span style="color: rgb(127, 219, 202);">(</span>exception <span style="color: rgb(127, 219, 202);">!=</span> <span style="color: rgb(255, 88, 116);">null</span> <span style="color: rgb(127, 219, 202);">&amp;&amp;</span> exception<span style="color: rgb(127, 219, 202);">.</span>id<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">isNotEmpty</span><span style="color: rgb(127, 219, 202);">())</span> <span style="color: rgb(127, 219, 202);">{</span>
+                            consumedExceptionIds<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">add</span><span style="color: rgb(127, 219, 202);">(</span>exception<span style="color: rgb(127, 219, 202);">.</span>id<span style="color: rgb(127, 219, 202);">)</span>
+                        <span style="color: rgb(127, 219, 202);">}</span>
 
-                        // Proyectar ocurrencia combinando la regla base con su excepción (si existe)
-                        allOccurrences.add(
-                            CalendarOccurrence(schedule, student, exception, currentDate)
-                        )
-                    }
-                    currentDate = currentDate.plusDays(1)
-                }
-            }
-        }
+                        <span style="color: rgb(99, 119, 119); font-style: italic;">// Proyectar ocurrencia combinando la regla base con su excepción (si existe)</span>
+                        allOccurrences<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">add</span><span style="color: rgb(127, 219, 202);">(</span>
+                            <span style="color: rgb(255, 203, 139);">CalendarOccurrence</span><span style="color: rgb(127, 219, 202);">(</span>schedule<span style="color: rgb(127, 219, 202);">,</span> student<span style="color: rgb(127, 219, 202);">,</span> exception<span style="color: rgb(127, 219, 202);">,</span> currentDate<span style="color: rgb(127, 219, 202);">)</span>
+                        <span style="color: rgb(127, 219, 202);">)</span>
+                    <span style="color: rgb(127, 219, 202);">}</span>
+                    currentDate <span style="color: rgb(127, 219, 202);">=</span> currentDate<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">plusDays</span><span style="color: rgb(127, 219, 202);">(</span><span style="color: rgb(247, 140, 108);">1</span><span style="color: rgb(127, 219, 202);">)</span>
+                <span style="color: rgb(127, 219, 202);">}</span>
+            <span style="color: rgb(127, 219, 202);">}</span>
+        <span style="color: rgb(127, 219, 202);">}</span>
 
-        // 3. Incorporar excepciones independientes (clases EXTRA o RESCHEDULED a otro día)
-        exceptions.filter { 
-            it.type == ExceptionType.EXTRA || 
-            (it.type == ExceptionType.RESCHEDULED &amp;&amp; 
-             it.newStartTime.isNotBlank() &amp;&amp; 
-             (!consumedExceptionIds.contains(it.id) || 
-              (it.newDayOfWeek != null &amp;&amp; it.newDayOfWeek != schedules.find { s -&gt; s.id == it.originalScheduleId }?.dayOfWeek)))
-        }.forEach { exception -&gt;
-            val student = studentsMap[exception.studentId]
-            if (student != null &amp;&amp; student.isActive) {
-                val origDate = Instant.ofEpochMilli(exception.date)
-                    .atZone(ZoneId.systemDefault()).toLocalDate()
-                val targetDate = if (exception.newDayOfWeek != null &amp;&amp; exception.newDayOfWeek != origDate.dayOfWeek) {
-                    val diff = (exception.newDayOfWeek.value - origDate.dayOfWeek.value).toLong()
-                    origDate.plusDays(diff)
-                } else origDate
+        <span style="color: rgb(99, 119, 119); font-style: italic;">// 3. Incorporar excepciones independientes (clases EXTRA o RESCHEDULED a otro día)</span>
+        exceptions<span style="color: rgb(127, 219, 202);">.</span>filter <span style="color: rgb(127, 219, 202);">{</span> 
+            it<span style="color: rgb(127, 219, 202);">.</span>type <span style="color: rgb(127, 219, 202);">==</span> <span style="color: rgb(255, 203, 139);">ExceptionType</span><span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(255, 203, 139);">EXTRA</span> <span style="color: rgb(127, 219, 202);">||</span> 
+            <span style="color: rgb(127, 219, 202);">(</span>it<span style="color: rgb(127, 219, 202);">.</span>type <span style="color: rgb(127, 219, 202);">==</span> <span style="color: rgb(255, 203, 139);">ExceptionType</span><span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(255, 203, 139);">RESCHEDULED</span> <span style="color: rgb(127, 219, 202);">&amp;&amp;</span> 
+             it<span style="color: rgb(127, 219, 202);">.</span>newStartTime<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">isNotBlank</span><span style="color: rgb(127, 219, 202);">()</span> <span style="color: rgb(127, 219, 202);">&amp;&amp;</span> 
+             <span style="color: rgb(127, 219, 202);">(!</span>consumedExceptionIds<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">contains</span><span style="color: rgb(127, 219, 202);">(</span>it<span style="color: rgb(127, 219, 202);">.</span>id<span style="color: rgb(127, 219, 202);">)</span> <span style="color: rgb(127, 219, 202);">||</span> 
+              <span style="color: rgb(127, 219, 202);">(</span>it<span style="color: rgb(127, 219, 202);">.</span>newDayOfWeek <span style="color: rgb(127, 219, 202);">!=</span> <span style="color: rgb(255, 88, 116);">null</span> <span style="color: rgb(127, 219, 202);">&amp;&amp;</span> it<span style="color: rgb(127, 219, 202);">.</span>newDayOfWeek <span style="color: rgb(127, 219, 202);">!=</span> schedules<span style="color: rgb(127, 219, 202);">.</span>find <span style="color: rgb(127, 219, 202);">{</span> s <span style="color: rgb(127, 219, 202);">-&gt;</span> s<span style="color: rgb(127, 219, 202);">.</span>id <span style="color: rgb(127, 219, 202);">==</span> it<span style="color: rgb(127, 219, 202);">.</span>originalScheduleId <span style="color: rgb(127, 219, 202);">}?.</span>dayOfWeek<span style="color: rgb(127, 219, 202);">)))</span>
+        <span style="color: rgb(127, 219, 202);">}.</span>forEach <span style="color: rgb(127, 219, 202);">{</span> exception <span style="color: rgb(127, 219, 202);">-&gt;</span>
+            <span style="color: rgb(199, 146, 234);">val</span> student <span style="color: rgb(127, 219, 202);">=</span> studentsMap<span style="color: rgb(127, 219, 202);">[</span>exception<span style="color: rgb(127, 219, 202);">.</span>studentId<span style="color: rgb(127, 219, 202);">]</span>
+            <span style="color: rgb(199, 146, 234);">if</span> <span style="color: rgb(127, 219, 202);">(</span>student <span style="color: rgb(127, 219, 202);">!=</span> <span style="color: rgb(255, 88, 116);">null</span> <span style="color: rgb(127, 219, 202);">&amp;&amp;</span> student<span style="color: rgb(127, 219, 202);">.</span>isActive<span style="color: rgb(127, 219, 202);">)</span> <span style="color: rgb(127, 219, 202);">{</span>
+                <span style="color: rgb(199, 146, 234);">val</span> origDate <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(255, 203, 139);">Instant</span><span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">ofEpochMilli</span><span style="color: rgb(127, 219, 202);">(</span>exception<span style="color: rgb(127, 219, 202);">.</span>date<span style="color: rgb(127, 219, 202);">)</span>
+                    <span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">atZone</span><span style="color: rgb(127, 219, 202);">(</span><span style="color: rgb(255, 203, 139);">ZoneId</span><span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">systemDefault</span><span style="color: rgb(127, 219, 202);">()).</span><span style="color: rgb(130, 170, 255);">toLocalDate</span><span style="color: rgb(127, 219, 202);">()</span>
+                <span style="color: rgb(199, 146, 234);">val</span> targetDate <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(199, 146, 234);">if</span> <span style="color: rgb(127, 219, 202);">(</span>exception<span style="color: rgb(127, 219, 202);">.</span>newDayOfWeek <span style="color: rgb(127, 219, 202);">!=</span> <span style="color: rgb(255, 88, 116);">null</span> <span style="color: rgb(127, 219, 202);">&amp;&amp;</span> exception<span style="color: rgb(127, 219, 202);">.</span>newDayOfWeek <span style="color: rgb(127, 219, 202);">!=</span> origDate<span style="color: rgb(127, 219, 202);">.</span>dayOfWeek<span style="color: rgb(127, 219, 202);">)</span> <span style="color: rgb(127, 219, 202);">{</span>
+                    <span style="color: rgb(199, 146, 234);">val</span> diff <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(127, 219, 202);">(</span>exception<span style="color: rgb(127, 219, 202);">.</span>newDayOfWeek<span style="color: rgb(127, 219, 202);">.</span>value <span style="color: rgb(127, 219, 202);">-</span> origDate<span style="color: rgb(127, 219, 202);">.</span>dayOfWeek<span style="color: rgb(127, 219, 202);">.</span>value<span style="color: rgb(127, 219, 202);">).</span><span style="color: rgb(130, 170, 255);">toLong</span><span style="color: rgb(127, 219, 202);">()</span>
+                    origDate<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">plusDays</span><span style="color: rgb(127, 219, 202);">(</span>diff<span style="color: rgb(127, 219, 202);">)</span>
+                <span style="color: rgb(127, 219, 202);">}</span> <span style="color: rgb(199, 146, 234);">else</span> origDate
 
-                if (!targetDate.isBefore(startDate) &amp;&amp; !targetDate.isAfter(endDate)) {
-                    val virtualSchedule = Schedule(
-                        id = if (exception.type == ExceptionType.EXTRA) "EXTRA_${exception.id}" else "RESCHEDULED_${exception.id}",
-                        studentId = student.id,
-                        dayOfWeek = exception.newDayOfWeek ?: targetDate.dayOfWeek,
-                        startTime = exception.newStartTime,
-                        endTime = exception.newEndTime
-                    )
-                    allOccurrences.add(CalendarOccurrence(virtualSchedule, student, exception, targetDate))
-                }
-            }
-        }
+                <span style="color: rgb(199, 146, 234);">if</span> <span style="color: rgb(127, 219, 202);">(!</span>targetDate<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">isBefore</span><span style="color: rgb(127, 219, 202);">(</span>startDate<span style="color: rgb(127, 219, 202);">)</span> <span style="color: rgb(127, 219, 202);">&amp;&amp;</span> <span style="color: rgb(127, 219, 202);">!</span>targetDate<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">isAfter</span><span style="color: rgb(127, 219, 202);">(</span>endDate<span style="color: rgb(127, 219, 202);">))</span> <span style="color: rgb(127, 219, 202);">{</span>
+                    <span style="color: rgb(199, 146, 234);">val</span> virtualSchedule <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(255, 203, 139);">Schedule</span><span style="color: rgb(127, 219, 202);">(</span>
+                        id <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(199, 146, 234);">if</span> <span style="color: rgb(127, 219, 202);">(</span>exception<span style="color: rgb(127, 219, 202);">.</span>type <span style="color: rgb(127, 219, 202);">==</span> <span style="color: rgb(255, 203, 139);">ExceptionType</span><span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(255, 203, 139);">EXTRA</span><span style="color: rgb(127, 219, 202);">)</span> <span style="color: rgb(236, 196, 141);">"EXTRA_${exception.id}"</span> <span style="color: rgb(199, 146, 234);">else</span> <span style="color: rgb(236, 196, 141);">"RESCHEDULED_${exception.id}"</span><span style="color: rgb(127, 219, 202);">,</span>
+                        studentId <span style="color: rgb(127, 219, 202);">=</span> student<span style="color: rgb(127, 219, 202);">.</span>id<span style="color: rgb(127, 219, 202);">,</span>
+                        dayOfWeek <span style="color: rgb(127, 219, 202);">=</span> exception<span style="color: rgb(127, 219, 202);">.</span>newDayOfWeek <span style="color: rgb(127, 219, 202);">?:</span> targetDate<span style="color: rgb(127, 219, 202);">.</span>dayOfWeek<span style="color: rgb(127, 219, 202);">,</span>
+                        startTime <span style="color: rgb(127, 219, 202);">=</span> exception<span style="color: rgb(127, 219, 202);">.</span>newStartTime<span style="color: rgb(127, 219, 202);">,</span>
+                        endTime <span style="color: rgb(127, 219, 202);">=</span> exception<span style="color: rgb(127, 219, 202);">.</span>newEndTime
+                    <span style="color: rgb(127, 219, 202);">)</span>
+                    allOccurrences<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">add</span><span style="color: rgb(127, 219, 202);">(</span><span style="color: rgb(255, 203, 139);">CalendarOccurrence</span><span style="color: rgb(127, 219, 202);">(</span>virtualSchedule<span style="color: rgb(127, 219, 202);">,</span> student<span style="color: rgb(127, 219, 202);">,</span> exception<span style="color: rgb(127, 219, 202);">,</span> targetDate<span style="color: rgb(127, 219, 202);">))</span>
+                <span style="color: rgb(127, 219, 202);">}</span>
+            <span style="color: rgb(127, 219, 202);">}</span>
+        <span style="color: rgb(127, 219, 202);">}</span>
 
-        // 4. Devolver lista ordenada por fecha y hora de inicio
-        allOccurrences.sortedWith(
-            compareBy&lt;CalendarOccurrence&gt; { it.date }.thenBy { it.startTime }
-        )
-    }
-}</code></pre>
+        <span style="color: rgb(99, 119, 119); font-style: italic;">// 4. Devolver lista ordenada por fecha y hora de inicio</span>
+        allOccurrences<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">sortedWith</span><span style="color: rgb(127, 219, 202);">(</span>
+            compareBy<span style="color: rgb(127, 219, 202);">&lt;</span><span style="color: rgb(255, 203, 139);">CalendarOccurrence</span><span style="color: rgb(127, 219, 202);">&gt;</span> <span style="color: rgb(127, 219, 202);">{</span> it<span style="color: rgb(127, 219, 202);">.</span>date <span style="color: rgb(127, 219, 202);">}.</span>thenBy <span style="color: rgb(127, 219, 202);">{</span> it<span style="color: rgb(127, 219, 202);">.</span>startTime <span style="color: rgb(127, 219, 202);">}</span>
+        <span style="color: rgb(127, 219, 202);">)</span>
+    <span style="color: rgb(127, 219, 202);">}</span>
+<span style="color: rgb(127, 219, 202);">}</span></code></pre>
            </div>
           </div>
          </div>
@@ -364,39 +364,39 @@ data class ScheduleException(
             </div>
            </div>
            <div class="kobweb-box kobweb-align-top-start" style="width: 100%; padding: 1.25rem; overflow-x: auto;">
-            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235);"><code>class CheckScheduleConflictUseCase @Inject constructor() : ICheckScheduleConflictUseCase {
+            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235); white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;"><code><span style="color: rgb(199, 146, 234);">class</span> <span style="color: rgb(255, 203, 139);">CheckScheduleConflictUseCase</span> <span style="color: rgb(255, 203, 139);">@Inject</span> <span style="color: rgb(199, 146, 234);">constructor</span><span style="color: rgb(127, 219, 202);">()</span> <span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">ICheckScheduleConflictUseCase</span> <span style="color: rgb(127, 219, 202);">{</span>
 
-    override operator fun invoke(newSchedule: Schedule, existingSchedules: List&lt;Schedule&gt;): Boolean {
-        return existingSchedules.any { existing -&gt;
-            if (existing.id == newSchedule.id &amp;&amp; existing.id.isNotEmpty()) return@any false
+    <span style="color: rgb(199, 146, 234);">override</span> <span style="color: rgb(199, 146, 234);">operator</span> <span style="color: rgb(199, 146, 234);">fun</span> <span style="color: rgb(130, 170, 255);">invoke</span><span style="color: rgb(127, 219, 202);">(</span>newSchedule<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">Schedule</span><span style="color: rgb(127, 219, 202);">,</span> existingSchedules<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">List</span><span style="color: rgb(127, 219, 202);">&lt;</span><span style="color: rgb(255, 203, 139);">Schedule</span><span style="color: rgb(127, 219, 202);">&gt;):</span> <span style="color: rgb(255, 203, 139);">Boolean</span> <span style="color: rgb(127, 219, 202);">{</span>
+        <span style="color: rgb(199, 146, 234);">return</span> existingSchedules<span style="color: rgb(127, 219, 202);">.</span>any <span style="color: rgb(127, 219, 202);">{</span> existing <span style="color: rgb(127, 219, 202);">-&gt;</span>
+            <span style="color: rgb(199, 146, 234);">if</span> <span style="color: rgb(127, 219, 202);">(</span>existing<span style="color: rgb(127, 219, 202);">.</span>id <span style="color: rgb(127, 219, 202);">==</span> newSchedule<span style="color: rgb(127, 219, 202);">.</span>id <span style="color: rgb(127, 219, 202);">&amp;&amp;</span> existing<span style="color: rgb(127, 219, 202);">.</span>id<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">isNotEmpty</span><span style="color: rgb(127, 219, 202);">())</span> <span style="color: rgb(199, 146, 234);">return</span><span style="color: rgb(255, 203, 139);">@any</span> <span style="color: rgb(255, 88, 116);">false</span>
             
-            existing.dayOfWeek == newSchedule.dayOfWeek &amp;&amp;
-            areTimesOverlapping(existing.startTime, existing.endTime, newSchedule.startTime, newSchedule.endTime)
-        }
-    }
+            existing<span style="color: rgb(127, 219, 202);">.</span>dayOfWeek <span style="color: rgb(127, 219, 202);">==</span> newSchedule<span style="color: rgb(127, 219, 202);">.</span>dayOfWeek <span style="color: rgb(127, 219, 202);">&amp;&amp;</span>
+            <span style="color: rgb(130, 170, 255);">areTimesOverlapping</span><span style="color: rgb(127, 219, 202);">(</span>existing<span style="color: rgb(127, 219, 202);">.</span>startTime<span style="color: rgb(127, 219, 202);">,</span> existing<span style="color: rgb(127, 219, 202);">.</span>endTime<span style="color: rgb(127, 219, 202);">,</span> newSchedule<span style="color: rgb(127, 219, 202);">.</span>startTime<span style="color: rgb(127, 219, 202);">,</span> newSchedule<span style="color: rgb(127, 219, 202);">.</span>endTime<span style="color: rgb(127, 219, 202);">)</span>
+        <span style="color: rgb(127, 219, 202);">}</span>
+    <span style="color: rgb(127, 219, 202);">}</span>
 
-    /**
+    <span style="color: rgb(99, 119, 119); font-style: italic;">/**
      * Comprueba si dos intervalos semiabiertos [start1, end1) y [start2, end2) se solapan.
      * Fórmula: max(start1, start2) &lt; min(end1, end2)
-     */
-    private fun areTimesOverlapping(start1: String, end1: String, start2: String, end2: String): Boolean {
-        return try {
-            val s1 = timeToMinutes(start1)
-            val e1 = timeToMinutes(end1)
-            val s2 = timeToMinutes(start2)
-            val e2 = timeToMinutes(end2)
+     */</span>
+    <span style="color: rgb(199, 146, 234);">private</span> <span style="color: rgb(199, 146, 234);">fun</span> <span style="color: rgb(130, 170, 255);">areTimesOverlapping</span><span style="color: rgb(127, 219, 202);">(</span>start1<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">String</span><span style="color: rgb(127, 219, 202);">,</span> end1<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">String</span><span style="color: rgb(127, 219, 202);">,</span> start2<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">String</span><span style="color: rgb(127, 219, 202);">,</span> end2<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">String</span><span style="color: rgb(127, 219, 202);">):</span> <span style="color: rgb(255, 203, 139);">Boolean</span> <span style="color: rgb(127, 219, 202);">{</span>
+        <span style="color: rgb(199, 146, 234);">return</span> <span style="color: rgb(199, 146, 234);">try</span> <span style="color: rgb(127, 219, 202);">{</span>
+            <span style="color: rgb(199, 146, 234);">val</span> s1 <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(130, 170, 255);">timeToMinutes</span><span style="color: rgb(127, 219, 202);">(</span>start1<span style="color: rgb(127, 219, 202);">)</span>
+            <span style="color: rgb(199, 146, 234);">val</span> e1 <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(130, 170, 255);">timeToMinutes</span><span style="color: rgb(127, 219, 202);">(</span>end1<span style="color: rgb(127, 219, 202);">)</span>
+            <span style="color: rgb(199, 146, 234);">val</span> s2 <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(130, 170, 255);">timeToMinutes</span><span style="color: rgb(127, 219, 202);">(</span>start2<span style="color: rgb(127, 219, 202);">)</span>
+            <span style="color: rgb(199, 146, 234);">val</span> e2 <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(130, 170, 255);">timeToMinutes</span><span style="color: rgb(127, 219, 202);">(</span>end2<span style="color: rgb(127, 219, 202);">)</span>
             
-            kotlin.math.max(s1, s2) &lt; kotlin.math.min(e1, e2)
-        } catch (_: Exception) {
-            false
-        }
-    }
+            kotlin<span style="color: rgb(127, 219, 202);">.</span>math<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">max</span><span style="color: rgb(127, 219, 202);">(</span>s1<span style="color: rgb(127, 219, 202);">,</span> s2<span style="color: rgb(127, 219, 202);">)</span> <span style="color: rgb(127, 219, 202);">&lt;</span> kotlin<span style="color: rgb(127, 219, 202);">.</span>math<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">min</span><span style="color: rgb(127, 219, 202);">(</span>e1<span style="color: rgb(127, 219, 202);">,</span> e2<span style="color: rgb(127, 219, 202);">)</span>
+        <span style="color: rgb(127, 219, 202);">}</span> <span style="color: rgb(199, 146, 234);">catch</span> <span style="color: rgb(127, 219, 202);">(</span>_<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">Exception</span><span style="color: rgb(127, 219, 202);">)</span> <span style="color: rgb(127, 219, 202);">{</span>
+            <span style="color: rgb(255, 88, 116);">false</span>
+        <span style="color: rgb(127, 219, 202);">}</span>
+    <span style="color: rgb(127, 219, 202);">}</span>
 
-    private fun timeToMinutes(time: String): Int {
-        val parts = time.split(":")
-        return parts[0].toInt() * 60 + parts[1].toInt()
-    }
-}</code></pre>
+    <span style="color: rgb(199, 146, 234);">private</span> <span style="color: rgb(199, 146, 234);">fun</span> <span style="color: rgb(130, 170, 255);">timeToMinutes</span><span style="color: rgb(127, 219, 202);">(</span>time<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">String</span><span style="color: rgb(127, 219, 202);">):</span> <span style="color: rgb(255, 203, 139);">Int</span> <span style="color: rgb(127, 219, 202);">{</span>
+        <span style="color: rgb(199, 146, 234);">val</span> parts <span style="color: rgb(127, 219, 202);">=</span> time<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">split</span><span style="color: rgb(127, 219, 202);">(</span><span style="color: rgb(236, 196, 141);">":"</span><span style="color: rgb(127, 219, 202);">)</span>
+        <span style="color: rgb(199, 146, 234);">return</span> parts<span style="color: rgb(127, 219, 202);">[</span><span style="color: rgb(247, 140, 108);">0</span><span style="color: rgb(127, 219, 202);">].</span><span style="color: rgb(130, 170, 255);">toInt</span><span style="color: rgb(127, 219, 202);">()</span> <span style="color: rgb(127, 219, 202);">*</span> <span style="color: rgb(247, 140, 108);">60</span> <span style="color: rgb(127, 219, 202);">+</span> parts<span style="color: rgb(127, 219, 202);">[</span><span style="color: rgb(247, 140, 108);">1</span><span style="color: rgb(127, 219, 202);">].</span><span style="color: rgb(130, 170, 255);">toInt</span><span style="color: rgb(127, 219, 202);">()</span>
+    <span style="color: rgb(127, 219, 202);">}</span>
+<span style="color: rgb(127, 219, 202);">}</span></code></pre>
            </div>
           </div>
          </div>
@@ -417,50 +417,50 @@ data class ScheduleException(
             </div>
            </div>
            <div class="kobweb-box kobweb-align-top-start" style="width: 100%; padding: 1.25rem; overflow-x: auto;">
-            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235);"><code>@Entity(
-    tableName = "schedules",
-    foreignKeys = [
-        ForeignKey(
-            entity = StudentEntity::class,
-            parentColumns = ["id"],
-            childColumns = ["studentId"],
-            onDelete = ForeignKey.CASCADE
-        )
-    ],
-    indices = [
-        Index("studentId"),
-        Index("dayOfWeek") // Esencial para la proyección semanal rápida
-    ]
-)
-data class ScheduleEntity(
-    @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    val studentId: Long,
-    val dayOfWeek: Int, // 1 = Lunes .. 7 = Domingo
-    val startTime: String,
-    val endTime: String,
-    val isCompleted: Boolean = false,
-    val completedDate: Long? = null
-)
+            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235); white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;"><code><span style="color: rgb(255, 203, 139);">@Entity</span><span style="color: rgb(127, 219, 202);">(</span>
+    tableName <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(236, 196, 141);">"schedules"</span><span style="color: rgb(127, 219, 202);">,</span>
+    foreignKeys <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(127, 219, 202);">[</span>
+        <span style="color: rgb(255, 203, 139);">ForeignKey</span><span style="color: rgb(127, 219, 202);">(</span>
+            entity <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(255, 203, 139);">StudentEntity</span><span style="color: rgb(127, 219, 202);">::</span><span style="color: rgb(199, 146, 234);">class</span><span style="color: rgb(127, 219, 202);">,</span>
+            parentColumns <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(127, 219, 202);">[</span><span style="color: rgb(236, 196, 141);">"id"</span><span style="color: rgb(127, 219, 202);">],</span>
+            childColumns <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(127, 219, 202);">[</span><span style="color: rgb(236, 196, 141);">"studentId"</span><span style="color: rgb(127, 219, 202);">],</span>
+            onDelete <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(255, 203, 139);">ForeignKey</span><span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(255, 203, 139);">CASCADE</span>
+        <span style="color: rgb(127, 219, 202);">)</span>
+    <span style="color: rgb(127, 219, 202);">],</span>
+    indices <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(127, 219, 202);">[</span>
+        <span style="color: rgb(255, 203, 139);">Index</span><span style="color: rgb(127, 219, 202);">(</span><span style="color: rgb(236, 196, 141);">"studentId"</span><span style="color: rgb(127, 219, 202);">),</span>
+        <span style="color: rgb(255, 203, 139);">Index</span><span style="color: rgb(127, 219, 202);">(</span><span style="color: rgb(236, 196, 141);">"dayOfWeek"</span><span style="color: rgb(127, 219, 202);">)</span> <span style="color: rgb(99, 119, 119); font-style: italic;">// Esencial para la proyección semanal rápida</span>
+    <span style="color: rgb(127, 219, 202);">]</span>
+<span style="color: rgb(127, 219, 202);">)</span>
+<span style="color: rgb(199, 146, 234);">data</span> <span style="color: rgb(199, 146, 234);">class</span> <span style="color: rgb(255, 203, 139);">ScheduleEntity</span><span style="color: rgb(127, 219, 202);">(</span>
+    <span style="color: rgb(255, 203, 139);">@PrimaryKey</span><span style="color: rgb(127, 219, 202);">(</span>autoGenerate <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(255, 88, 116);">true</span><span style="color: rgb(127, 219, 202);">)</span> <span style="color: rgb(199, 146, 234);">val</span> id<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">Long</span> <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(247, 140, 108);">0</span><span style="color: rgb(127, 219, 202);">,</span>
+    <span style="color: rgb(199, 146, 234);">val</span> studentId<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">Long</span><span style="color: rgb(127, 219, 202);">,</span>
+    <span style="color: rgb(199, 146, 234);">val</span> dayOfWeek<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">Int</span><span style="color: rgb(127, 219, 202);">,</span> <span style="color: rgb(99, 119, 119); font-style: italic;">// 1 = Lunes .. 7 = Domingo</span>
+    <span style="color: rgb(199, 146, 234);">val</span> startTime<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">String</span><span style="color: rgb(127, 219, 202);">,</span>
+    <span style="color: rgb(199, 146, 234);">val</span> endTime<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">String</span><span style="color: rgb(127, 219, 202);">,</span>
+    <span style="color: rgb(199, 146, 234);">val</span> isCompleted<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">Boolean</span> <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(255, 88, 116);">false</span><span style="color: rgb(127, 219, 202);">,</span>
+    <span style="color: rgb(199, 146, 234);">val</span> completedDate<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">Long</span><span style="color: rgb(127, 219, 202);">?</span> <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(255, 88, 116);">null</span>
+<span style="color: rgb(127, 219, 202);">)</span>
 
-@Entity(
-    tableName = "schedule_exceptions",
-    indices = [
-        Index("studentId"),
-        Index("date"), // Filtrado rápido para el mes o semana actual
-        Index(value = ["studentId", "originalScheduleId", "date"], unique = true)
-    ]
-)
-data class ScheduleExceptionEntity(
-    @PrimaryKey val id: String,
-    val studentId: Long,
-    val date: Long,
-    val type: String, // "CANCELLED", "RESCHEDULED", "EXTRA"
-    val originalScheduleId: Long?,
-    val newStartTime: String?,
-    val newEndTime: String?,
-    val newDayOfWeek: Int?,
-    val reason: String
-)</code></pre>
+<span style="color: rgb(255, 203, 139);">@Entity</span><span style="color: rgb(127, 219, 202);">(</span>
+    tableName <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(236, 196, 141);">"schedule_exceptions"</span><span style="color: rgb(127, 219, 202);">,</span>
+    indices <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(127, 219, 202);">[</span>
+        <span style="color: rgb(255, 203, 139);">Index</span><span style="color: rgb(127, 219, 202);">(</span><span style="color: rgb(236, 196, 141);">"studentId"</span><span style="color: rgb(127, 219, 202);">),</span>
+        <span style="color: rgb(255, 203, 139);">Index</span><span style="color: rgb(127, 219, 202);">(</span><span style="color: rgb(236, 196, 141);">"date"</span><span style="color: rgb(127, 219, 202);">),</span> <span style="color: rgb(99, 119, 119); font-style: italic;">// Filtrado rápido para el mes o semana actual</span>
+        <span style="color: rgb(255, 203, 139);">Index</span><span style="color: rgb(127, 219, 202);">(</span>value <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(127, 219, 202);">[</span><span style="color: rgb(236, 196, 141);">"studentId"</span><span style="color: rgb(127, 219, 202);">,</span> <span style="color: rgb(236, 196, 141);">"originalScheduleId"</span><span style="color: rgb(127, 219, 202);">,</span> <span style="color: rgb(236, 196, 141);">"date"</span><span style="color: rgb(127, 219, 202);">],</span> unique <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(255, 88, 116);">true</span><span style="color: rgb(127, 219, 202);">)</span>
+    <span style="color: rgb(127, 219, 202);">]</span>
+<span style="color: rgb(127, 219, 202);">)</span>
+<span style="color: rgb(199, 146, 234);">data</span> <span style="color: rgb(199, 146, 234);">class</span> <span style="color: rgb(255, 203, 139);">ScheduleExceptionEntity</span><span style="color: rgb(127, 219, 202);">(</span>
+    <span style="color: rgb(255, 203, 139);">@PrimaryKey</span> <span style="color: rgb(199, 146, 234);">val</span> id<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">String</span><span style="color: rgb(127, 219, 202);">,</span>
+    <span style="color: rgb(199, 146, 234);">val</span> studentId<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">Long</span><span style="color: rgb(127, 219, 202);">,</span>
+    <span style="color: rgb(199, 146, 234);">val</span> date<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">Long</span><span style="color: rgb(127, 219, 202);">,</span>
+    <span style="color: rgb(199, 146, 234);">val</span> type<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">String</span><span style="color: rgb(127, 219, 202);">,</span> <span style="color: rgb(99, 119, 119); font-style: italic;">// "CANCELLED", "RESCHEDULED", "EXTRA"</span>
+    <span style="color: rgb(199, 146, 234);">val</span> originalScheduleId<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">Long</span><span style="color: rgb(127, 219, 202);">?,</span>
+    <span style="color: rgb(199, 146, 234);">val</span> newStartTime<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">String</span><span style="color: rgb(127, 219, 202);">?,</span>
+    <span style="color: rgb(199, 146, 234);">val</span> newEndTime<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">String</span><span style="color: rgb(127, 219, 202);">?,</span>
+    <span style="color: rgb(199, 146, 234);">val</span> newDayOfWeek<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">Int</span><span style="color: rgb(127, 219, 202);">?,</span>
+    <span style="color: rgb(199, 146, 234);">val</span> reason<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">String</span>
+<span style="color: rgb(127, 219, 202);">)</span></code></pre>
            </div>
           </div>
          </div>

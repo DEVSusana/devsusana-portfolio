@@ -191,21 +191,21 @@ gtag('config', 'G-RWDK35L1YX');</script>
             </div>
            </div>
            <div class="kobweb-box kobweb-align-top-start" style="width: 100%; padding: 1.25rem; overflow-x: auto;">
-            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235);"><code>agents_dev/
-├── cli.py                      # Parser de argumentos CLI (--provider, --model, --spec)
-├── __main__.py                 # Punto de entrada: python -m agents_dev [plan|run]
-├── core/
-│   ├── engine.py               # Orquestador del bucle ReAct y límites de iteración
-│   ├── system_tools.py         # Manos y Ojos: read_file, patch_file, run_command
-│   └── interactive.py          # Voz y Control: ask_human y aprobación de git diff coloreado
-├── planner/
-│   └── spec_interviewer.py     # Entrevistador interactivo y generador de especificaciones
-├── skills/
-│   ├── PROJECT_STANDARDS.md    # Constitución técnica (Clean Arch, OWASP Mobile)
-│   ├── context_engine.py       # Clasificador de capas (DAO vs Caso de Uso vs ViewModel)
-│   ├── unified_reviewer.py     # Auditor unificado en 1 sola llamada (Arquitectura + Seguridad + KDoc)
-│   └── hilt_checker.py         # Validación estática de contratos Hilt (@Binds / @Provides)
-└── tests/                      # Suite de tests del motor (15 tests unitarios, 100% deterministas)</code></pre>
+            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235); white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;"><code>agents_dev<span style="color: rgb(127, 219, 202);">/</span>
+├── cli<span style="color: rgb(127, 219, 202);">.</span>py                      <span style="color: rgb(99, 119, 119); font-style: italic;"># Parser de argumentos CLI (--provider, --model, --spec)</span>
+├── __main__<span style="color: rgb(127, 219, 202);">.</span>py                 <span style="color: rgb(99, 119, 119); font-style: italic;"># Punto de entrada: python -m agents_dev [plan|run]</span>
+├── core<span style="color: rgb(127, 219, 202);">/</span>
+│   ├── engine<span style="color: rgb(127, 219, 202);">.</span>py               <span style="color: rgb(99, 119, 119); font-style: italic;"># Orquestador del bucle ReAct y límites de iteración</span>
+│   ├── system_tools<span style="color: rgb(127, 219, 202);">.</span>py         <span style="color: rgb(99, 119, 119); font-style: italic;"># Manos y Ojos: read_file, patch_file, run_command</span>
+│   └── interactive<span style="color: rgb(127, 219, 202);">.</span>py          <span style="color: rgb(99, 119, 119); font-style: italic;"># Voz y Control: ask_human y aprobación de git diff coloreado</span>
+├── planner<span style="color: rgb(127, 219, 202);">/</span>
+│   └── spec_interviewer<span style="color: rgb(127, 219, 202);">.</span>py     <span style="color: rgb(99, 119, 119); font-style: italic;"># Entrevistador interactivo y generador de especificaciones</span>
+├── skills<span style="color: rgb(127, 219, 202);">/</span>
+│   ├── <span style="color: rgb(255, 203, 139);">PROJECT_STANDARDS</span><span style="color: rgb(127, 219, 202);">.</span>md    <span style="color: rgb(99, 119, 119); font-style: italic;"># Constitución técnica (Clean Arch, OWASP Mobile)</span>
+│   ├── context_engine<span style="color: rgb(127, 219, 202);">.</span>py       <span style="color: rgb(99, 119, 119); font-style: italic;"># Clasificador de capas (DAO vs Caso de Uso vs ViewModel)</span>
+│   ├── unified_reviewer<span style="color: rgb(127, 219, 202);">.</span>py     <span style="color: rgb(99, 119, 119); font-style: italic;"># Auditor unificado en 1 sola llamada (Arquitectura + Seguridad + KDoc)</span>
+│   └── hilt_checker<span style="color: rgb(127, 219, 202);">.</span>py         <span style="color: rgb(99, 119, 119); font-style: italic;"># Validación estática de contratos Hilt (@Binds / @Provides)</span>
+└── tests<span style="color: rgb(127, 219, 202);">/</span>                      <span style="color: rgb(99, 119, 119); font-style: italic;"># Suite de tests del motor (15 tests unitarios, 100% deterministas)</span></code></pre>
            </div>
           </div>
          </div>
@@ -223,41 +223,41 @@ gtag('config', 'G-RWDK35L1YX');</script>
             </div>
            </div>
            <div class="kobweb-box kobweb-align-top-start" style="width: 100%; padding: 1.25rem; overflow-x: auto;">
-            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235);"><code>class AgenticEngine:
-    def __init__(self, provider: BaseLLMProvider, max_iterations: int = 30):
-        self.provider = provider
-        self.max_iterations = max_iterations
-        self.tools = SYSTEM_TOOLS + SKILL_TOOLS + INTERACTIVE_TOOLS
+            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235); white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;"><code><span style="color: rgb(199, 146, 234);">class</span> <span style="color: rgb(255, 203, 139);">AgenticEngine</span><span style="color: rgb(127, 219, 202);">:</span>
+    <span style="color: rgb(199, 146, 234);">def</span> __init__<span style="color: rgb(127, 219, 202);">(</span>self<span style="color: rgb(127, 219, 202);">,</span> provider<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">BaseLLMProvider</span><span style="color: rgb(127, 219, 202);">,</span> max_iterations<span style="color: rgb(127, 219, 202);">:</span> int <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(247, 140, 108);">30</span><span style="color: rgb(127, 219, 202);">):</span>
+        self<span style="color: rgb(127, 219, 202);">.</span>provider <span style="color: rgb(127, 219, 202);">=</span> provider
+        self<span style="color: rgb(127, 219, 202);">.</span>max_iterations <span style="color: rgb(127, 219, 202);">=</span> max_iterations
+        self<span style="color: rgb(127, 219, 202);">.</span>tools <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(255, 203, 139);">SYSTEM_TOOLS</span> <span style="color: rgb(127, 219, 202);">+</span> <span style="color: rgb(255, 203, 139);">SKILL_TOOLS</span> <span style="color: rgb(127, 219, 202);">+</span> <span style="color: rgb(255, 203, 139);">INTERACTIVE_TOOLS</span>
 
-    def run(self, task_description: str, spec_content: Optional[str] = None) -&gt; bool:
-        system_prompt = self._build_system_prompt(spec_content)
-        messages = [{"role": "user", "content": task_description}]
-        iteration = 0
-        current_limit = self.max_iterations
+    <span style="color: rgb(199, 146, 234);">def</span> <span style="color: rgb(130, 170, 255);">run</span><span style="color: rgb(127, 219, 202);">(</span>self<span style="color: rgb(127, 219, 202);">,</span> task_description<span style="color: rgb(127, 219, 202);">:</span> str<span style="color: rgb(127, 219, 202);">,</span> spec_content<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">Optional</span><span style="color: rgb(127, 219, 202);">[</span>str<span style="color: rgb(127, 219, 202);">]</span> <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(255, 88, 116);">None</span><span style="color: rgb(127, 219, 202);">)</span> <span style="color: rgb(127, 219, 202);">-&gt;</span> bool<span style="color: rgb(127, 219, 202);">:</span>
+        system_prompt <span style="color: rgb(127, 219, 202);">=</span> self<span style="color: rgb(127, 219, 202);">.</span>_build_system_prompt<span style="color: rgb(127, 219, 202);">(</span>spec_content<span style="color: rgb(127, 219, 202);">)</span>
+        messages <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(127, 219, 202);">[{</span><span style="color: rgb(236, 196, 141);">"role"</span><span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(236, 196, 141);">"user"</span><span style="color: rgb(127, 219, 202);">,</span> <span style="color: rgb(236, 196, 141);">"content"</span><span style="color: rgb(127, 219, 202);">:</span> task_description<span style="color: rgb(127, 219, 202);">}]</span>
+        iteration <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(247, 140, 108);">0</span>
+        current_limit <span style="color: rgb(127, 219, 202);">=</span> self<span style="color: rgb(127, 219, 202);">.</span>max_iterations
 
-        while iteration &lt; current_limit:
-            # 1. PENSAMIENTO: El LLM analiza el historial y decide qué herramienta invocar
-            response = self.provider.chat(messages, tools=self.tools, system_prompt=system_prompt)
+        <span style="color: rgb(199, 146, 234);">while</span> iteration <span style="color: rgb(127, 219, 202);">&lt;</span> current_limit<span style="color: rgb(127, 219, 202);">:</span>
+            <span style="color: rgb(99, 119, 119); font-style: italic;"># 1. PENSAMIENTO: El LLM analiza el historial y decide qué herramienta invocar</span>
+            response <span style="color: rgb(127, 219, 202);">=</span> self<span style="color: rgb(127, 219, 202);">.</span>provider<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">chat</span><span style="color: rgb(127, 219, 202);">(</span>messages<span style="color: rgb(127, 219, 202);">,</span> tools<span style="color: rgb(127, 219, 202);">=</span>self<span style="color: rgb(127, 219, 202);">.</span>tools<span style="color: rgb(127, 219, 202);">,</span> system_prompt<span style="color: rgb(127, 219, 202);">=</span>system_prompt<span style="color: rgb(127, 219, 202);">)</span>
 
-            # Si el modelo no solicita más herramientas, ha terminado la tarea
-            if not response.has_tool_calls:
-                return show_diff_and_confirm()
+            <span style="color: rgb(99, 119, 119); font-style: italic;"># Si el modelo no solicita más herramientas, ha terminado la tarea</span>
+            <span style="color: rgb(199, 146, 234);">if</span> <span style="color: rgb(199, 146, 234);">not</span> response<span style="color: rgb(127, 219, 202);">.</span>has_tool_calls<span style="color: rgb(127, 219, 202);">:</span>
+                <span style="color: rgb(199, 146, 234);">return</span> <span style="color: rgb(130, 170, 255);">show_diff_and_confirm</span><span style="color: rgb(127, 219, 202);">()</span>
 
-            # 2. ACCIÓN: Ejecuta la herramienta física (leer, parchear, compilar)
-            tool_responses = []
-            for tool_call in response.tool_calls:
-                tool_output = self._dispatch_tool(tool_call.name, tool_call.args)
-                tool_responses.append({
-                    "tool_call_id": tool_call.id,
-                    "tool_name": tool_call.name,
-                    "content": tool_output
-                })
+            <span style="color: rgb(99, 119, 119); font-style: italic;"># 2. ACCIÓN: Ejecuta la herramienta física (leer, parchear, compilar)</span>
+            tool_responses <span style="color: rgb(127, 219, 202);">=</span> <span style="color: rgb(127, 219, 202);">[]</span>
+            <span style="color: rgb(199, 146, 234);">for</span> tool_call <span style="color: rgb(199, 146, 234);">in</span> response<span style="color: rgb(127, 219, 202);">.</span>tool_calls<span style="color: rgb(127, 219, 202);">:</span>
+                tool_output <span style="color: rgb(127, 219, 202);">=</span> self<span style="color: rgb(127, 219, 202);">.</span>_dispatch_tool<span style="color: rgb(127, 219, 202);">(</span>tool_call<span style="color: rgb(127, 219, 202);">.</span>name<span style="color: rgb(127, 219, 202);">,</span> tool_call<span style="color: rgb(127, 219, 202);">.</span>args<span style="color: rgb(127, 219, 202);">)</span>
+                tool_responses<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">append</span><span style="color: rgb(127, 219, 202);">({</span>
+                    <span style="color: rgb(236, 196, 141);">"tool_call_id"</span><span style="color: rgb(127, 219, 202);">:</span> tool_call<span style="color: rgb(127, 219, 202);">.</span>id<span style="color: rgb(127, 219, 202);">,</span>
+                    <span style="color: rgb(236, 196, 141);">"tool_name"</span><span style="color: rgb(127, 219, 202);">:</span> tool_call<span style="color: rgb(127, 219, 202);">.</span>name<span style="color: rgb(127, 219, 202);">,</span>
+                    <span style="color: rgb(236, 196, 141);">"content"</span><span style="color: rgb(127, 219, 202);">:</span> tool_output
+                <span style="color: rgb(127, 219, 202);">})</span>
 
-            # 3. OBSERVACIÓN: Devuelve los resultados de ejecución (o errores de Gradle) al LLM
-            messages.append({"role": "tool_results", "tools": tool_responses})
-            iteration += 1
+            <span style="color: rgb(99, 119, 119); font-style: italic;"># 3. OBSERVACIÓN: Devuelve los resultados de ejecución (o errores de Gradle) al LLM</span>
+            messages<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">append</span><span style="color: rgb(127, 219, 202);">({</span><span style="color: rgb(236, 196, 141);">"role"</span><span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(236, 196, 141);">"tool_results"</span><span style="color: rgb(127, 219, 202);">,</span> <span style="color: rgb(236, 196, 141);">"tools"</span><span style="color: rgb(127, 219, 202);">:</span> tool_responses<span style="color: rgb(127, 219, 202);">})</span>
+            iteration <span style="color: rgb(127, 219, 202);">+=</span> <span style="color: rgb(247, 140, 108);">1</span>
 
-        return show_diff_and_confirm()</code></pre>
+        <span style="color: rgb(199, 146, 234);">return</span> <span style="color: rgb(130, 170, 255);">show_diff_and_confirm</span><span style="color: rgb(127, 219, 202);">()</span></code></pre>
            </div>
           </div>
          </div>
@@ -276,22 +276,22 @@ gtag('config', 'G-RWDK35L1YX');</script>
             </div>
            </div>
            <div class="kobweb-box kobweb-align-top-start" style="width: 100%; padding: 1.25rem; overflow-x: auto;">
-            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235);"><code>def patch_file(path: str, search: str, replace: str) -&gt; str:
-    \"\"\"Aplica búsqueda y reemplazo quirúrgico. Garantiza que 'search' aparece exactamente 1 vez.\"\"\"
-    full_path = _resolve_path(path)
-    with open(full_path, "r", encoding="utf-8") as f:
-        content = f.read()
+            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235); white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;"><code><span style="color: rgb(199, 146, 234);">def</span> <span style="color: rgb(130, 170, 255);">patch_file</span><span style="color: rgb(127, 219, 202);">(</span>path<span style="color: rgb(127, 219, 202);">:</span> str<span style="color: rgb(127, 219, 202);">,</span> search<span style="color: rgb(127, 219, 202);">:</span> str<span style="color: rgb(127, 219, 202);">,</span> replace<span style="color: rgb(127, 219, 202);">:</span> str<span style="color: rgb(127, 219, 202);">)</span> <span style="color: rgb(127, 219, 202);">-&gt;</span> str<span style="color: rgb(127, 219, 202);">:</span>
+    \<span style="color: rgb(236, 196, 141);">"\"\"Aplica búsqueda y reemplazo quirúrgico. Garantiza que 'search' aparece exactamente 1 vez.\"\"\"</span>
+    full_path <span style="color: rgb(127, 219, 202);">=</span> _resolve_path<span style="color: rgb(127, 219, 202);">(</span>path<span style="color: rgb(127, 219, 202);">)</span>
+    <span style="color: rgb(199, 146, 234);">with</span> <span style="color: rgb(199, 146, 234);">open</span><span style="color: rgb(127, 219, 202);">(</span>full_path<span style="color: rgb(127, 219, 202);">,</span> <span style="color: rgb(236, 196, 141);">"r"</span><span style="color: rgb(127, 219, 202);">,</span> encoding<span style="color: rgb(127, 219, 202);">=</span><span style="color: rgb(236, 196, 141);">"utf-8"</span><span style="color: rgb(127, 219, 202);">)</span> <span style="color: rgb(199, 146, 234);">as</span> f<span style="color: rgb(127, 219, 202);">:</span>
+        content <span style="color: rgb(127, 219, 202);">=</span> f<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">read</span><span style="color: rgb(127, 219, 202);">()</span>
 
-    count = content.count(search)
-    if count == 0:
-        return f"ERROR: Bloque destino no encontrado en '{path}'. Lee el archivo de nuevo para verificar espacios exactos."
-    if count &gt; 1:
-        return f"ERROR: Coincidencia ambigua: '{search}' aparece {count} veces. Incluye más contexto circundante."
+    count <span style="color: rgb(127, 219, 202);">=</span> content<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">count</span><span style="color: rgb(127, 219, 202);">(</span>search<span style="color: rgb(127, 219, 202);">)</span>
+    <span style="color: rgb(199, 146, 234);">if</span> count <span style="color: rgb(127, 219, 202);">==</span> <span style="color: rgb(247, 140, 108);">0</span><span style="color: rgb(127, 219, 202);">:</span>
+        <span style="color: rgb(199, 146, 234);">return</span> f<span style="color: rgb(236, 196, 141);">"ERROR: Bloque destino no encontrado en '{path}'. Lee el archivo de nuevo para verificar espacios exactos."</span>
+    <span style="color: rgb(199, 146, 234);">if</span> count <span style="color: rgb(127, 219, 202);">&gt;</span> <span style="color: rgb(247, 140, 108);">1</span><span style="color: rgb(127, 219, 202);">:</span>
+        <span style="color: rgb(199, 146, 234);">return</span> f<span style="color: rgb(236, 196, 141);">"ERROR: Coincidencia ambigua: '{search}' aparece {count} veces. Incluye más contexto circundante."</span>
 
-    new_content = content.replace(search, replace, 1)
-    with open(full_path, "w", encoding="utf-8") as f:
-        f.write(new_content)
-    return f"SUCCESS: Archivo '{path}' parcheado con éxito." </code></pre>
+    new_content <span style="color: rgb(127, 219, 202);">=</span> content<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">replace</span><span style="color: rgb(127, 219, 202);">(</span>search<span style="color: rgb(127, 219, 202);">,</span> replace<span style="color: rgb(127, 219, 202);">,</span> <span style="color: rgb(247, 140, 108);">1</span><span style="color: rgb(127, 219, 202);">)</span>
+    <span style="color: rgb(199, 146, 234);">with</span> <span style="color: rgb(199, 146, 234);">open</span><span style="color: rgb(127, 219, 202);">(</span>full_path<span style="color: rgb(127, 219, 202);">,</span> <span style="color: rgb(236, 196, 141);">"w"</span><span style="color: rgb(127, 219, 202);">,</span> encoding<span style="color: rgb(127, 219, 202);">=</span><span style="color: rgb(236, 196, 141);">"utf-8"</span><span style="color: rgb(127, 219, 202);">)</span> <span style="color: rgb(199, 146, 234);">as</span> f<span style="color: rgb(127, 219, 202);">:</span>
+        f<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">write</span><span style="color: rgb(127, 219, 202);">(</span>new_content<span style="color: rgb(127, 219, 202);">)</span>
+    <span style="color: rgb(199, 146, 234);">return</span> f<span style="color: rgb(236, 196, 141);">"SUCCESS: Archivo '{path}' parcheado con éxito."</span> </code></pre>
            </div>
           </div>
          </div>

@@ -198,22 +198,22 @@ gtag('config', 'G-RWDK35L1YX');</script>
             </div>
            </div>
            <div class="kobweb-box kobweb-align-top-start" style="width: 100%; padding: 1.25rem; overflow-x: auto;">
-            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235);"><code>┌────────────────────────────────────────────────────────┐
-│               PRESENTATION LAYER (UI)                  │
-│   Jetpack Compose • ViewModels • TTS Engine • StateFlow│
+            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235); white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;"><code>┌────────────────────────────────────────────────────────┐
+│               <span style="color: rgb(255, 203, 139);">PRESENTATION</span> <span style="color: rgb(255, 203, 139);">LAYER</span> <span style="color: rgb(127, 219, 202);">(</span><span style="color: rgb(255, 203, 139);">UI</span><span style="color: rgb(127, 219, 202);">)</span>                  │
+│   <span style="color: rgb(255, 203, 139);">Jetpack</span> <span style="color: rgb(255, 203, 139);">Compose</span> • <span style="color: rgb(255, 203, 139);">ViewModels</span> • <span style="color: rgb(255, 203, 139);">TTS</span> <span style="color: rgb(255, 203, 139);">Engine</span> • <span style="color: rgb(255, 203, 139);">StateFlow</span>│
 └───────────────────────────┬────────────────────────────┘
-                            │ Observes StateFlow / Dispatches Events
+                            │ <span style="color: rgb(255, 203, 139);">Observes</span> <span style="color: rgb(255, 203, 139);">StateFlow</span> <span style="color: rgb(127, 219, 202);">/</span> <span style="color: rgb(255, 203, 139);">Dispatches</span> <span style="color: rgb(255, 203, 139);">Events</span>
                             ▼
 ┌────────────────────────────────────────────────────────┐
-│                 DOMAIN LAYER (Core)                    │
-│   Entities • UseCases • SueAgent                       │
-│   (100% Pure Kotlin — Zero Android SDK Dependencies)   │
+│                 <span style="color: rgb(255, 203, 139);">DOMAIN</span> <span style="color: rgb(255, 203, 139);">LAYER</span> <span style="color: rgb(127, 219, 202);">(</span><span style="color: rgb(255, 203, 139);">Core</span><span style="color: rgb(127, 219, 202);">)</span>                    │
+│   <span style="color: rgb(255, 203, 139);">Entities</span> • <span style="color: rgb(255, 203, 139);">UseCases</span> • <span style="color: rgb(255, 203, 139);">SueAgent</span>                       │
+│   <span style="color: rgb(127, 219, 202);">(</span><span style="color: rgb(247, 140, 108);">100</span>% <span style="color: rgb(255, 203, 139);">Pure</span> <span style="color: rgb(255, 203, 139);">Kotlin</span> — <span style="color: rgb(255, 203, 139);">Zero</span> <span style="color: rgb(255, 203, 139);">Android</span> <span style="color: rgb(255, 203, 139);">SDK</span> <span style="color: rgb(255, 203, 139);">Dependencies</span><span style="color: rgb(127, 219, 202);">)</span>   │
 └───────────────────────────┬────────────────────────────┘
-                            │ Implements Repository Interfaces
+                            │ <span style="color: rgb(255, 203, 139);">Implements</span> <span style="color: rgb(255, 203, 139);">Repository</span> <span style="color: rgb(255, 203, 139);">Interfaces</span>
                             ▼
 ┌────────────────────────────────────────────────────────┐
-│                  DATA LAYER (Infra)                    │
-│   Room DB • MediaPipe GenAI C++ • Native Audio Services│
+│                  <span style="color: rgb(255, 203, 139);">DATA</span> <span style="color: rgb(255, 203, 139);">LAYER</span> <span style="color: rgb(127, 219, 202);">(</span><span style="color: rgb(255, 203, 139);">Infra</span><span style="color: rgb(127, 219, 202);">)</span>                    │
+│   <span style="color: rgb(255, 203, 139);">Room</span> <span style="color: rgb(255, 203, 139);">DB</span> • <span style="color: rgb(255, 203, 139);">MediaPipe</span> <span style="color: rgb(255, 203, 139);">GenAI</span> <span style="color: rgb(255, 203, 139);">C</span><span style="color: rgb(127, 219, 202);">++</span> • <span style="color: rgb(255, 203, 139);">Native</span> <span style="color: rgb(255, 203, 139);">Audio</span> <span style="color: rgb(255, 203, 139);">Services</span>│
 └────────────────────────────────────────────────────────┘</code></pre>
            </div>
           </div>
@@ -246,18 +246,18 @@ gtag('config', 'G-RWDK35L1YX');</script>
             </div>
            </div>
            <div class="kobweb-box kobweb-align-top-start" style="width: 100%; padding: 1.25rem; overflow-x: auto;">
-            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235);"><code>User Speech -&gt; Android SpeechRecognizer -&gt; Text Query
+            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235); white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;"><code><span style="color: rgb(255, 203, 139);">User</span> <span style="color: rgb(255, 203, 139);">Speech</span> <span style="color: rgb(127, 219, 202);">-&gt;</span> <span style="color: rgb(255, 203, 139);">Android</span> <span style="color: rgb(255, 203, 139);">SpeechRecognizer</span> <span style="color: rgb(127, 219, 202);">-&gt;</span> <span style="color: rgb(255, 203, 139);">Text</span> <span style="color: rgb(255, 203, 139);">Query</span>
        │
        ▼
-SueViewModel -&gt; sueAgent.detectActionIntent(query)
-       ├── [Fast-Path: SQL query in 0 ms]
-       └── [Generative Path: Local RAG + MediaPipe]
-              ├── sueAgent.gatherRelevantContext(query)
-              │   (Selective Room DB extraction)
-              ├── Token Budgeting &amp; Relational Grouping
-              │   (Kotlin pre-compression)
-              ├── Gemma Chat Template (2048 token window)
-              └── On-Device Inference -&gt; Audio Playback</code></pre>
+<span style="color: rgb(255, 203, 139);">SueViewModel</span> <span style="color: rgb(127, 219, 202);">-&gt;</span> sueAgent<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">detectActionIntent</span><span style="color: rgb(127, 219, 202);">(</span>query<span style="color: rgb(127, 219, 202);">)</span>
+       ├── <span style="color: rgb(127, 219, 202);">[</span><span style="color: rgb(255, 203, 139);">Fast</span><span style="color: rgb(127, 219, 202);">-</span><span style="color: rgb(255, 203, 139);">Path</span><span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">SQL</span> query <span style="color: rgb(199, 146, 234);">in</span> <span style="color: rgb(247, 140, 108);">0</span> ms<span style="color: rgb(127, 219, 202);">]</span>
+       └── <span style="color: rgb(127, 219, 202);">[</span><span style="color: rgb(255, 203, 139);">Generative</span> <span style="color: rgb(255, 203, 139);">Path</span><span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">Local</span> <span style="color: rgb(255, 203, 139);">RAG</span> <span style="color: rgb(127, 219, 202);">+</span> <span style="color: rgb(255, 203, 139);">MediaPipe</span><span style="color: rgb(127, 219, 202);">]</span>
+              ├── sueAgent<span style="color: rgb(127, 219, 202);">.</span><span style="color: rgb(130, 170, 255);">gatherRelevantContext</span><span style="color: rgb(127, 219, 202);">(</span>query<span style="color: rgb(127, 219, 202);">)</span>
+              │   <span style="color: rgb(127, 219, 202);">(</span><span style="color: rgb(255, 203, 139);">Selective</span> <span style="color: rgb(255, 203, 139);">Room</span> <span style="color: rgb(255, 203, 139);">DB</span> extraction<span style="color: rgb(127, 219, 202);">)</span>
+              ├── <span style="color: rgb(255, 203, 139);">Token</span> <span style="color: rgb(255, 203, 139);">Budgeting</span> <span style="color: rgb(127, 219, 202);">&amp;</span> <span style="color: rgb(255, 203, 139);">Relational</span> <span style="color: rgb(255, 203, 139);">Grouping</span>
+              │   <span style="color: rgb(127, 219, 202);">(</span><span style="color: rgb(255, 203, 139);">Kotlin</span> pre<span style="color: rgb(127, 219, 202);">-</span>compression<span style="color: rgb(127, 219, 202);">)</span>
+              ├── <span style="color: rgb(255, 203, 139);">Gemma</span> <span style="color: rgb(255, 203, 139);">Chat</span> <span style="color: rgb(255, 203, 139);">Template</span> <span style="color: rgb(127, 219, 202);">(</span><span style="color: rgb(247, 140, 108);">2048</span> token window<span style="color: rgb(127, 219, 202);">)</span>
+              └── <span style="color: rgb(255, 203, 139);">On</span><span style="color: rgb(127, 219, 202);">-</span><span style="color: rgb(255, 203, 139);">Device</span> <span style="color: rgb(255, 203, 139);">Inference</span> <span style="color: rgb(127, 219, 202);">-&gt;</span> <span style="color: rgb(255, 203, 139);">Audio</span> <span style="color: rgb(255, 203, 139);">Playback</span></code></pre>
            </div>
           </div>
          </div>
@@ -285,31 +285,31 @@ SueViewModel -&gt; sueAgent.detectActionIntent(query)
             </div>
            </div>
            <div class="kobweb-box kobweb-align-top-start" style="width: 100%; padding: 1.25rem; overflow-x: auto;">
-            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235);"><code>&lt;start_of_turn&gt;user
-You are Sue, the intelligent on-device assistant for HomeTutorPro.
-Your role is to answer the tutor's questions concisely and accurately.
-NEVER invent facts. Use ONLY the data provided under --- AVAILABLE DATA ---.
+            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235); white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;"><code><span style="color: rgb(127, 219, 202);">&lt;</span>start_of_turn<span style="color: rgb(127, 219, 202);">&gt;</span>user
+<span style="color: rgb(255, 203, 139);">You</span> are <span style="color: rgb(255, 203, 139);">Sue</span><span style="color: rgb(127, 219, 202);">,</span> the intelligent on<span style="color: rgb(127, 219, 202);">-</span>device assistant <span style="color: rgb(199, 146, 234);">for</span> <span style="color: rgb(255, 203, 139);">HomeTutorPro</span><span style="color: rgb(127, 219, 202);">.</span>
+<span style="color: rgb(255, 203, 139);">Your</span> role <span style="color: rgb(199, 146, 234);">is</span> to answer the tutor<span style="color: rgb(236, 196, 141);">'s questions concisely and accurately.</span>
+<span style="color: rgb(255, 203, 139);">NEVER</span> invent facts<span style="color: rgb(127, 219, 202);">.</span> <span style="color: rgb(255, 203, 139);">Use</span> <span style="color: rgb(255, 203, 139);">ONLY</span> the <span style="color: rgb(199, 146, 234);">data</span> provided under <span style="color: rgb(127, 219, 202);">---</span> <span style="color: rgb(255, 203, 139);">AVAILABLE</span> <span style="color: rgb(255, 203, 139);">DATA</span> <span style="color: rgb(127, 219, 202);">---.</span>
 
---- TEMPORAL CONTEXT ---
-Current date/time: Tuesday, 05 Oct 2026, 09:30
---- END OF TEMPORAL CONTEXT ---
+<span style="color: rgb(127, 219, 202);">---</span> <span style="color: rgb(255, 203, 139);">TEMPORAL</span> <span style="color: rgb(255, 203, 139);">CONTEXT</span> <span style="color: rgb(127, 219, 202);">---</span>
+<span style="color: rgb(255, 203, 139);">Current</span> date<span style="color: rgb(127, 219, 202);">/</span>time<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">Tuesday</span><span style="color: rgb(127, 219, 202);">,</span> <span style="color: rgb(247, 140, 108);">05</span> <span style="color: rgb(255, 203, 139);">Oct</span> <span style="color: rgb(247, 140, 108);">2026</span><span style="color: rgb(127, 219, 202);">,</span> <span style="color: rgb(247, 140, 108);">09</span><span style="color: rgb(127, 219, 202);">:</span><span style="color: rgb(247, 140, 108);">30</span>
+<span style="color: rgb(127, 219, 202);">---</span> <span style="color: rgb(255, 203, 139);">END</span> <span style="color: rgb(255, 203, 139);">OF</span> <span style="color: rgb(255, 203, 139);">TEMPORAL</span> <span style="color: rgb(255, 203, 139);">CONTEXT</span> <span style="color: rgb(127, 219, 202);">---</span>
 
---- WORKING HOURS (AGENDA BOUNDARIES) ---
-Working hours: 08:00 to 22:00
---- END OF WORKING HOURS ---
+<span style="color: rgb(127, 219, 202);">---</span> <span style="color: rgb(255, 203, 139);">WORKING</span> <span style="color: rgb(255, 203, 139);">HOURS</span> <span style="color: rgb(127, 219, 202);">(</span><span style="color: rgb(255, 203, 139);">AGENDA</span> <span style="color: rgb(255, 203, 139);">BOUNDARIES</span><span style="color: rgb(127, 219, 202);">)</span> <span style="color: rgb(127, 219, 202);">---</span>
+<span style="color: rgb(255, 203, 139);">Working</span> hours<span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(247, 140, 108);">08</span><span style="color: rgb(127, 219, 202);">:</span><span style="color: rgb(247, 140, 108);">00</span> to <span style="color: rgb(247, 140, 108);">22</span><span style="color: rgb(127, 219, 202);">:</span><span style="color: rgb(247, 140, 108);">00</span>
+<span style="color: rgb(127, 219, 202);">---</span> <span style="color: rgb(255, 203, 139);">END</span> <span style="color: rgb(255, 203, 139);">OF</span> <span style="color: rgb(255, 203, 139);">WORKING</span> <span style="color: rgb(255, 203, 139);">HOURS</span> <span style="color: rgb(127, 219, 202);">---</span>
 
---- AVAILABLE DATA ---
-Schedule for Tuesday:
-  16:30–18:00: Lucia Moreno (Algebra)
-  18:30–19:30: Carlos (Physics)
-Free slots within working hours:
-  08:00–16:30, 19:30–22:00
---- END OF DATA ---
+<span style="color: rgb(127, 219, 202);">---</span> <span style="color: rgb(255, 203, 139);">AVAILABLE</span> <span style="color: rgb(255, 203, 139);">DATA</span> <span style="color: rgb(127, 219, 202);">---</span>
+<span style="color: rgb(255, 203, 139);">Schedule</span> <span style="color: rgb(199, 146, 234);">for</span> <span style="color: rgb(255, 203, 139);">Tuesday</span><span style="color: rgb(127, 219, 202);">:</span>
+  <span style="color: rgb(247, 140, 108);">16</span><span style="color: rgb(127, 219, 202);">:</span><span style="color: rgb(247, 140, 108);">30</span>–<span style="color: rgb(247, 140, 108);">18</span><span style="color: rgb(127, 219, 202);">:</span><span style="color: rgb(247, 140, 108);">00</span><span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">Lucia</span> <span style="color: rgb(255, 203, 139);">Moreno</span> <span style="color: rgb(127, 219, 202);">(</span><span style="color: rgb(255, 203, 139);">Algebra</span><span style="color: rgb(127, 219, 202);">)</span>
+  <span style="color: rgb(247, 140, 108);">18</span><span style="color: rgb(127, 219, 202);">:</span><span style="color: rgb(247, 140, 108);">30</span>–<span style="color: rgb(247, 140, 108);">19</span><span style="color: rgb(127, 219, 202);">:</span><span style="color: rgb(247, 140, 108);">30</span><span style="color: rgb(127, 219, 202);">:</span> <span style="color: rgb(255, 203, 139);">Carlos</span> <span style="color: rgb(127, 219, 202);">(</span><span style="color: rgb(255, 203, 139);">Physics</span><span style="color: rgb(127, 219, 202);">)</span>
+<span style="color: rgb(255, 203, 139);">Free</span> slots within working hours<span style="color: rgb(127, 219, 202);">:</span>
+  <span style="color: rgb(247, 140, 108);">08</span><span style="color: rgb(127, 219, 202);">:</span><span style="color: rgb(247, 140, 108);">00</span>–<span style="color: rgb(247, 140, 108);">16</span><span style="color: rgb(127, 219, 202);">:</span><span style="color: rgb(247, 140, 108);">30</span><span style="color: rgb(127, 219, 202);">,</span> <span style="color: rgb(247, 140, 108);">19</span><span style="color: rgb(127, 219, 202);">:</span><span style="color: rgb(247, 140, 108);">30</span>–<span style="color: rgb(247, 140, 108);">22</span><span style="color: rgb(127, 219, 202);">:</span><span style="color: rgb(247, 140, 108);">00</span>
+<span style="color: rgb(127, 219, 202);">---</span> <span style="color: rgb(255, 203, 139);">END</span> <span style="color: rgb(255, 203, 139);">OF</span> <span style="color: rgb(255, 203, 139);">DATA</span> <span style="color: rgb(127, 219, 202);">---</span>
 
-User query:
-What lessons do I have this afternoon and when do I have free time?
-&lt;end_of_turn&gt;
-&lt;start_of_turn&gt;model</code></pre>
+<span style="color: rgb(255, 203, 139);">User</span> query<span style="color: rgb(127, 219, 202);">:</span>
+<span style="color: rgb(255, 203, 139);">What</span> lessons <span style="color: rgb(199, 146, 234);">do</span> <span style="color: rgb(255, 203, 139);">I</span> have <span style="color: rgb(199, 146, 234);">this</span> afternoon <span style="color: rgb(199, 146, 234);">and</span> <span style="color: rgb(199, 146, 234);">when</span> <span style="color: rgb(199, 146, 234);">do</span> <span style="color: rgb(255, 203, 139);">I</span> have free time<span style="color: rgb(127, 219, 202);">?</span>
+<span style="color: rgb(127, 219, 202);">&lt;</span>end_of_turn<span style="color: rgb(127, 219, 202);">&gt;</span>
+<span style="color: rgb(127, 219, 202);">&lt;</span>start_of_turn<span style="color: rgb(127, 219, 202);">&gt;</span>model</code></pre>
            </div>
           </div>
          </div>
