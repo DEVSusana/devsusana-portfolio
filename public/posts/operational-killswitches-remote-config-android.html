@@ -170,16 +170,16 @@ gtag('config', 'G-RWDK35L1YX');</script>
          </div>
          <p><span class="silk-span-text" style="color: rgb(82, 82, 91); font-size: 1.05rem; line-height: 1.8rem;">A pervasive anti-pattern in Android development is directly injecting FirebaseRemoteConfig into presentation ViewModels, Services, or BroadcastReceivers. This ties your core business logic to a third-party proprietary SDK, breaks offline testability, and prevents swapping remote providers in the future.</span></p>
          <p><span class="silk-span-text" style="color: rgb(82, 82, 91); font-size: 1.05rem; line-height: 1.8rem;">In HomeTutorPro, we strictly segregate configuration into pure domain entities and interfaces, completely insulating the domain layer from Google Play Services and Firebase dependencies:</span></p>
-         <div class="kobweb-box kobweb-align-top-start" style="width: 100%; border-radius: 12px; background-color: rgb(9, 13, 22); border: 1px solid rgb(51, 65, 85); margin: 1.25rem 0px;">
+         <div class="kobweb-box kobweb-align-top-start" style="width: 100%; border-radius: 8px; background-color: rgb(1, 22, 39); border: 1px solid rgb(29, 59, 83); margin: 1.25rem 0px; overflow: hidden;">
           <div class="kobweb-col kobweb-arrange-top kobweb-align-start" style="width: 100%;">
-           <div class="kobweb-row kobweb-arrange-space-between kobweb-align-center-vert" style="width: 100%; background-color: rgba(255, 255, 255, 0.04); padding: 0.5rem 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
-            <span class="silk-span-text" style="color: rgb(22, 163, 74); font-size: 0.75rem; font-weight: bold; font-family: ui-monospace, &quot;JetBrains Mono&quot;, monospace;">KOTLIN (DOMAIN LAYER)</span>
-            <div class="kobweb-box kobweb-align-top-start" style="cursor: pointer; border-radius: 6px; padding: 4px 8px; background-color: rgba(255, 255, 255, 0.06);">
-             <span class="silk-span-text" style="color: rgb(148, 163, 184); font-size: 0.75rem; font-weight: 500;">Copy</span>
+           <div class="kobweb-row kobweb-arrange-space-between kobweb-align-center-vert" style="width: 100%; background-color: rgb(1, 17, 29); padding: 0.5rem 1rem; border-bottom: 1px solid rgb(29, 59, 83);">
+            <span class="silk-span-text" style="color: rgb(127, 219, 202); font-size: 0.75rem; font-weight: 600; font-family: ui-monospace, &quot;JetBrains Mono&quot;, monospace;">KOTLIN (DOMAIN LAYER)</span>
+            <div class="kobweb-box kobweb-align-top-start" style="cursor: pointer; border-radius: 4px; padding: 4px 8px; background-color: rgba(130, 170, 255, 0.1);">
+             <span class="silk-span-text" style="color: rgb(130, 170, 255); font-size: 0.75rem; font-weight: 500;">Copy</span>
             </div>
            </div>
            <div class="kobweb-box kobweb-align-top-start" style="width: 100%; padding: 1.25rem; overflow-x: auto;">
-            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(226, 232, 240);"><code>// 1. Domain Layer: Pure Kotlin immutable entity (Zero Android / Firebase imports)
+            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235);"><code>// 1. Domain Layer: Pure Kotlin immutable entity (Zero Android / Firebase imports)
 package com.devsusana.hometutorpro.domain.entities
 
 data class AppFeatureFlags(
@@ -223,16 +223,16 @@ interface IConfigRepository {
           <span class="silk-span-text" style="color: rgb(22, 163, 74); font-weight: bold; font-size: 1.1rem;">•</span>
           <p style="margin: 0px;"><span class="silk-span-text" style="color: rgb(24, 24, 27); font-weight: bold; font-size: 1.02rem; white-space: pre-wrap;">Real-Time Config Updates: </span><span class="silk-span-text" style="color: rgb(82, 82, 91); font-size: 1.02rem; line-height: 1.65rem;">Registering a ConfigUpdateListener pushes server-side flag updates to the device within seconds, instantly emitting a new AppFeatureFlags state across all subscribers.</span></p>
          </div>
-         <div class="kobweb-box kobweb-align-top-start" style="width: 100%; border-radius: 12px; background-color: rgb(9, 13, 22); border: 1px solid rgb(51, 65, 85); margin: 1.25rem 0px;">
+         <div class="kobweb-box kobweb-align-top-start" style="width: 100%; border-radius: 8px; background-color: rgb(1, 22, 39); border: 1px solid rgb(29, 59, 83); margin: 1.25rem 0px; overflow: hidden;">
           <div class="kobweb-col kobweb-arrange-top kobweb-align-start" style="width: 100%;">
-           <div class="kobweb-row kobweb-arrange-space-between kobweb-align-center-vert" style="width: 100%; background-color: rgba(255, 255, 255, 0.04); padding: 0.5rem 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
-            <span class="silk-span-text" style="color: rgb(22, 163, 74); font-size: 0.75rem; font-weight: bold; font-family: ui-monospace, &quot;JetBrains Mono&quot;, monospace;">KOTLIN (DATA LAYER)</span>
-            <div class="kobweb-box kobweb-align-top-start" style="cursor: pointer; border-radius: 6px; padding: 4px 8px; background-color: rgba(255, 255, 255, 0.06);">
-             <span class="silk-span-text" style="color: rgb(148, 163, 184); font-size: 0.75rem; font-weight: 500;">Copy</span>
+           <div class="kobweb-row kobweb-arrange-space-between kobweb-align-center-vert" style="width: 100%; background-color: rgb(1, 17, 29); padding: 0.5rem 1rem; border-bottom: 1px solid rgb(29, 59, 83);">
+            <span class="silk-span-text" style="color: rgb(127, 219, 202); font-size: 0.75rem; font-weight: 600; font-family: ui-monospace, &quot;JetBrains Mono&quot;, monospace;">KOTLIN (DATA LAYER)</span>
+            <div class="kobweb-box kobweb-align-top-start" style="cursor: pointer; border-radius: 4px; padding: 4px 8px; background-color: rgba(130, 170, 255, 0.1);">
+             <span class="silk-span-text" style="color: rgb(130, 170, 255); font-size: 0.75rem; font-weight: 500;">Copy</span>
             </div>
            </div>
            <div class="kobweb-box kobweb-align-top-start" style="width: 100%; padding: 1.25rem; overflow-x: auto;">
-            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(226, 232, 240);"><code>@Singleton
+            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235);"><code>@Singleton
 class FirebaseConfigRepositoryImpl @Inject constructor(
     @ApplicationContext private val context: Context,
     private val remoteConfig: FirebaseRemoteConfig
@@ -295,16 +295,16 @@ class FirebaseConfigRepositoryImpl @Inject constructor(
           <span class="silk-span-text" style="color: rgb(22, 163, 74); font-weight: bold; font-size: 1.1rem;">•</span>
           <p style="margin: 0px;"><span class="silk-span-text" style="color: rgb(24, 24, 27); font-weight: bold; font-size: 1.02rem; white-space: pre-wrap;">Receiver Defense-in-Depth: </span><span class="silk-span-text" style="color: rgb(82, 82, 91); font-size: 1.02rem; line-height: 1.65rem;">Even if a user taps a stale widget intent before the UI re-renders, ClassTimerActionReceiver validates the kill-switch at the entry point of onReceive() and safely drops the execution with a warning log.</span></p>
          </div>
-         <div class="kobweb-box kobweb-align-top-start" style="width: 100%; border-radius: 12px; background-color: rgb(9, 13, 22); border: 1px solid rgb(51, 65, 85); margin: 1.25rem 0px;">
+         <div class="kobweb-box kobweb-align-top-start" style="width: 100%; border-radius: 8px; background-color: rgb(1, 22, 39); border: 1px solid rgb(29, 59, 83); margin: 1.25rem 0px; overflow: hidden;">
           <div class="kobweb-col kobweb-arrange-top kobweb-align-start" style="width: 100%;">
-           <div class="kobweb-row kobweb-arrange-space-between kobweb-align-center-vert" style="width: 100%; background-color: rgba(255, 255, 255, 0.04); padding: 0.5rem 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
-            <span class="silk-span-text" style="color: rgb(22, 163, 74); font-size: 0.75rem; font-weight: bold; font-family: ui-monospace, &quot;JetBrains Mono&quot;, monospace;">KOTLIN (WIDGET PRESENTATION)</span>
-            <div class="kobweb-box kobweb-align-top-start" style="cursor: pointer; border-radius: 6px; padding: 4px 8px; background-color: rgba(255, 255, 255, 0.06);">
-             <span class="silk-span-text" style="color: rgb(148, 163, 184); font-size: 0.75rem; font-weight: 500;">Copy</span>
+           <div class="kobweb-row kobweb-arrange-space-between kobweb-align-center-vert" style="width: 100%; background-color: rgb(1, 17, 29); padding: 0.5rem 1rem; border-bottom: 1px solid rgb(29, 59, 83);">
+            <span class="silk-span-text" style="color: rgb(127, 219, 202); font-size: 0.75rem; font-weight: 600; font-family: ui-monospace, &quot;JetBrains Mono&quot;, monospace;">KOTLIN (WIDGET PRESENTATION)</span>
+            <div class="kobweb-box kobweb-align-top-start" style="cursor: pointer; border-radius: 4px; padding: 4px 8px; background-color: rgba(130, 170, 255, 0.1);">
+             <span class="silk-span-text" style="color: rgb(130, 170, 255); font-size: 0.75rem; font-weight: 500;">Copy</span>
             </div>
            </div>
            <div class="kobweb-box kobweb-align-top-start" style="width: 100%; padding: 1.25rem; overflow-x: auto;">
-            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(226, 232, 240);"><code>@AndroidEntryPoint
+            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235);"><code>@AndroidEntryPoint
 class ClassTimerActionReceiver : BroadcastReceiver() {
 
     @Inject lateinit var configRepository: IConfigRepository
@@ -345,16 +345,16 @@ class ClassTimerActionReceiver : BroadcastReceiver() {
          </div>
          <p><span class="silk-span-text" style="color: rgb(82, 82, 91); font-size: 1.05rem; line-height: 1.8rem;">Running Google Gemma on device silicon with MediaPipe Tasks GenAI is transformative for privacy and zero latency, but it demands ~1.5 GB to 2.0 GB of RAM. Under heavy multitasking, low-end devices or users running memory-intensive apps risk triggering Android's Low Memory Killer (LMK).</span></p>
          <p><span class="silk-span-text" style="color: rgb(82, 82, 91); font-size: 1.05rem; line-height: 1.8rem;">To make on-device AI production-resilient, our MediaPipeModelRepository actively subscribes to the configRepository.featureFlags stream:</span></p>
-         <div class="kobweb-box kobweb-align-top-start" style="width: 100%; border-radius: 12px; background-color: rgb(9, 13, 22); border: 1px solid rgb(51, 65, 85); margin: 1.25rem 0px;">
+         <div class="kobweb-box kobweb-align-top-start" style="width: 100%; border-radius: 8px; background-color: rgb(1, 22, 39); border: 1px solid rgb(29, 59, 83); margin: 1.25rem 0px; overflow: hidden;">
           <div class="kobweb-col kobweb-arrange-top kobweb-align-start" style="width: 100%;">
-           <div class="kobweb-row kobweb-arrange-space-between kobweb-align-center-vert" style="width: 100%; background-color: rgba(255, 255, 255, 0.04); padding: 0.5rem 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
-            <span class="silk-span-text" style="color: rgb(22, 163, 74); font-size: 0.75rem; font-weight: bold; font-family: ui-monospace, &quot;JetBrains Mono&quot;, monospace;">KOTLIN (EDGE AI REPOSITORY)</span>
-            <div class="kobweb-box kobweb-align-top-start" style="cursor: pointer; border-radius: 6px; padding: 4px 8px; background-color: rgba(255, 255, 255, 0.06);">
-             <span class="silk-span-text" style="color: rgb(148, 163, 184); font-size: 0.75rem; font-weight: 500;">Copy</span>
+           <div class="kobweb-row kobweb-arrange-space-between kobweb-align-center-vert" style="width: 100%; background-color: rgb(1, 17, 29); padding: 0.5rem 1rem; border-bottom: 1px solid rgb(29, 59, 83);">
+            <span class="silk-span-text" style="color: rgb(127, 219, 202); font-size: 0.75rem; font-weight: 600; font-family: ui-monospace, &quot;JetBrains Mono&quot;, monospace;">KOTLIN (EDGE AI REPOSITORY)</span>
+            <div class="kobweb-box kobweb-align-top-start" style="cursor: pointer; border-radius: 4px; padding: 4px 8px; background-color: rgba(130, 170, 255, 0.1);">
+             <span class="silk-span-text" style="color: rgb(130, 170, 255); font-size: 0.75rem; font-weight: 500;">Copy</span>
             </div>
            </div>
            <div class="kobweb-box kobweb-align-top-start" style="width: 100%; padding: 1.25rem; overflow-x: auto;">
-            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(226, 232, 240);"><code>init {
+            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235);"><code>init {
     // Automatically evict model from RAM when on-device AI kill-switch is activated
     repositoryScope.launch {
         configRepository.featureFlags.collect { flags -&gt;
@@ -385,16 +385,16 @@ override suspend fun generateResponse(prompt: String): String = withContext(Disp
           <div class="kobweb-box kobweb-align-top-start" style="width: 100%; height: 1px; background-color: rgb(228, 228, 231);"></div>
          </div>
          <p><span class="silk-span-text" style="color: rgb(82, 82, 91); font-size: 1.05rem; line-height: 1.8rem;">A common pitfall with Firebase integrations is that developers fail to unit test them because FirebaseRemoteConfig is final and difficult to mock. By adhering to Clean Architecture and exposing IConfigRepository, unit testing our kill-switches becomes effortless:</span></p>
-         <div class="kobweb-box kobweb-align-top-start" style="width: 100%; border-radius: 12px; background-color: rgb(9, 13, 22); border: 1px solid rgb(51, 65, 85); margin: 1.25rem 0px;">
+         <div class="kobweb-box kobweb-align-top-start" style="width: 100%; border-radius: 8px; background-color: rgb(1, 22, 39); border: 1px solid rgb(29, 59, 83); margin: 1.25rem 0px; overflow: hidden;">
           <div class="kobweb-col kobweb-arrange-top kobweb-align-start" style="width: 100%;">
-           <div class="kobweb-row kobweb-arrange-space-between kobweb-align-center-vert" style="width: 100%; background-color: rgba(255, 255, 255, 0.04); padding: 0.5rem 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
-            <span class="silk-span-text" style="color: rgb(22, 163, 74); font-size: 0.75rem; font-weight: bold; font-family: ui-monospace, &quot;JetBrains Mono&quot;, monospace;">KOTLIN (ROBOLECTRIC / MOCKK UNIT TEST)</span>
-            <div class="kobweb-box kobweb-align-top-start" style="cursor: pointer; border-radius: 6px; padding: 4px 8px; background-color: rgba(255, 255, 255, 0.06);">
-             <span class="silk-span-text" style="color: rgb(148, 163, 184); font-size: 0.75rem; font-weight: 500;">Copy</span>
+           <div class="kobweb-row kobweb-arrange-space-between kobweb-align-center-vert" style="width: 100%; background-color: rgb(1, 17, 29); padding: 0.5rem 1rem; border-bottom: 1px solid rgb(29, 59, 83);">
+            <span class="silk-span-text" style="color: rgb(127, 219, 202); font-size: 0.75rem; font-weight: 600; font-family: ui-monospace, &quot;JetBrains Mono&quot;, monospace;">KOTLIN (ROBOLECTRIC / MOCKK UNIT TEST)</span>
+            <div class="kobweb-box kobweb-align-top-start" style="cursor: pointer; border-radius: 4px; padding: 4px 8px; background-color: rgba(130, 170, 255, 0.1);">
+             <span class="silk-span-text" style="color: rgb(130, 170, 255); font-size: 0.75rem; font-weight: 500;">Copy</span>
             </div>
            </div>
            <div class="kobweb-box kobweb-align-top-start" style="width: 100%; padding: 1.25rem; overflow-x: auto;">
-            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(226, 232, 240);"><code>@Test
+            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235);"><code>@Test
 fun `when kill-switch is disabled then start class action is safely rejected`() {
     // Arrange: Mock config repository returning false for widget actions
     val mockConfigRepo = mockk&lt;IConfigRepository&gt; {

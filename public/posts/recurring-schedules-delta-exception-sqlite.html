@@ -188,16 +188,16 @@ gtag('config', 'G-RWDK35L1YX');</script>
          </div>
          <p><span class="silk-span-text" style="color: rgb(82, 82, 91); font-size: 1.05rem; line-height: 1.8rem;">In HomeTutorPro, we solved this recurrence challenge by enforcing a strict mathematical separation of concerns: The Recurring Base Schedule represents the perpetual template rule, while Schedule Exceptions represent punctual deviations on specific timestamps.</span></p>
          <p><span class="silk-span-text" style="color: rgb(82, 82, 91); font-size: 1.05rem; line-height: 1.8rem;">Under this paradigm, the database only stores the rules and the deltas. The calendar grid visible to the user is a dynamic, in-memory projection evaluated strictly over the viewport date range (e.g., current week or month):</span></p>
-         <div class="kobweb-box kobweb-align-top-start" style="width: 100%; border-radius: 12px; background-color: rgb(9, 13, 22); border: 1px solid rgb(51, 65, 85); margin: 1.25rem 0px;">
+         <div class="kobweb-box kobweb-align-top-start" style="width: 100%; border-radius: 8px; background-color: rgb(1, 22, 39); border: 1px solid rgb(29, 59, 83); margin: 1.25rem 0px; overflow: hidden;">
           <div class="kobweb-col kobweb-arrange-top kobweb-align-start" style="width: 100%;">
-           <div class="kobweb-row kobweb-arrange-space-between kobweb-align-center-vert" style="width: 100%; background-color: rgba(255, 255, 255, 0.04); padding: 0.5rem 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
-            <span class="silk-span-text" style="color: rgb(22, 163, 74); font-size: 0.75rem; font-weight: bold; font-family: ui-monospace, &quot;JetBrains Mono&quot;, monospace;">KOTLIN</span>
-            <div class="kobweb-box kobweb-align-top-start" style="cursor: pointer; border-radius: 6px; padding: 4px 8px; background-color: rgba(255, 255, 255, 0.06);">
-             <span class="silk-span-text" style="color: rgb(148, 163, 184); font-size: 0.75rem; font-weight: 500;">Copy</span>
+           <div class="kobweb-row kobweb-arrange-space-between kobweb-align-center-vert" style="width: 100%; background-color: rgb(1, 17, 29); padding: 0.5rem 1rem; border-bottom: 1px solid rgb(29, 59, 83);">
+            <span class="silk-span-text" style="color: rgb(127, 219, 202); font-size: 0.75rem; font-weight: 600; font-family: ui-monospace, &quot;JetBrains Mono&quot;, monospace;">KOTLIN</span>
+            <div class="kobweb-box kobweb-align-top-start" style="cursor: pointer; border-radius: 4px; padding: 4px 8px; background-color: rgba(130, 170, 255, 0.1);">
+             <span class="silk-span-text" style="color: rgb(130, 170, 255); font-size: 0.75rem; font-weight: 500;">Copy</span>
             </div>
            </div>
            <div class="kobweb-box kobweb-align-top-start" style="width: 100%; padding: 1.25rem; overflow-x: auto;">
-            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(226, 232, 240);"><code>// 1. Pure recurring rule (Perpetual template)
+            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235);"><code>// 1. Pure recurring rule (Perpetual template)
 data class Schedule(
     val id: String = "",
     val studentId: String = "",
@@ -238,16 +238,16 @@ data class ScheduleException(
           <div class="kobweb-box kobweb-align-top-start" style="width: 100%; height: 1px; background-color: rgb(228, 228, 231);"></div>
          </div>
          <p><span class="silk-span-text" style="color: rgb(82, 82, 91); font-size: 1.05rem; line-height: 1.8rem;">How do we transform a handful of recurring templates and delta exceptions into a seamless calendar feed? This is where domain use cases shine. Rather than asking SQLite to compute complex date arithmetic, we delegate projection to a pure CPU use case executing on Dispatchers.Default:</span></p>
-         <div class="kobweb-box kobweb-align-top-start" style="width: 100%; border-radius: 12px; background-color: rgb(9, 13, 22); border: 1px solid rgb(51, 65, 85); margin: 1.25rem 0px;">
+         <div class="kobweb-box kobweb-align-top-start" style="width: 100%; border-radius: 8px; background-color: rgb(1, 22, 39); border: 1px solid rgb(29, 59, 83); margin: 1.25rem 0px; overflow: hidden;">
           <div class="kobweb-col kobweb-arrange-top kobweb-align-start" style="width: 100%;">
-           <div class="kobweb-row kobweb-arrange-space-between kobweb-align-center-vert" style="width: 100%; background-color: rgba(255, 255, 255, 0.04); padding: 0.5rem 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
-            <span class="silk-span-text" style="color: rgb(22, 163, 74); font-size: 0.75rem; font-weight: bold; font-family: ui-monospace, &quot;JetBrains Mono&quot;, monospace;">KOTLIN</span>
-            <div class="kobweb-box kobweb-align-top-start" style="cursor: pointer; border-radius: 6px; padding: 4px 8px; background-color: rgba(255, 255, 255, 0.06);">
-             <span class="silk-span-text" style="color: rgb(148, 163, 184); font-size: 0.75rem; font-weight: 500;">Copy</span>
+           <div class="kobweb-row kobweb-arrange-space-between kobweb-align-center-vert" style="width: 100%; background-color: rgb(1, 17, 29); padding: 0.5rem 1rem; border-bottom: 1px solid rgb(29, 59, 83);">
+            <span class="silk-span-text" style="color: rgb(127, 219, 202); font-size: 0.75rem; font-weight: 600; font-family: ui-monospace, &quot;JetBrains Mono&quot;, monospace;">KOTLIN</span>
+            <div class="kobweb-box kobweb-align-top-start" style="cursor: pointer; border-radius: 4px; padding: 4px 8px; background-color: rgba(130, 170, 255, 0.1);">
+             <span class="silk-span-text" style="color: rgb(130, 170, 255); font-size: 0.75rem; font-weight: 500;">Copy</span>
             </div>
            </div>
            <div class="kobweb-box kobweb-align-top-start" style="width: 100%; padding: 1.25rem; overflow-x: auto;">
-            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(226, 232, 240);"><code>class GenerateCalendarOccurrencesUseCase @Inject constructor() : IGenerateCalendarOccurrencesUseCase {
+            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235);"><code>class GenerateCalendarOccurrencesUseCase @Inject constructor() : IGenerateCalendarOccurrencesUseCase {
 
     override suspend fun invoke(
         students: List&lt;StudentSummary&gt;,
@@ -355,16 +355,16 @@ data class ScheduleException(
          </div>
          <p><span class="silk-span-text" style="color: rgb(82, 82, 91); font-size: 1.05rem; line-height: 1.8rem;">Before saving a new recurring schedule or moving a session via RESCHEDULED, we must guarantee that the proposed time block does not collide with existing commitments. Calculating this via raw SQL with string manipulations (e.g. '17:30' vs '18:15') is notoriously prone to syntax bugs and time-zone discrepancies.</span></p>
          <p><span class="silk-span-text" style="color: rgb(82, 82, 91); font-size: 1.05rem; line-height: 1.8rem;">In HomeTutorPro, conflict detection is modeled as an isolated, testable domain use case (CheckScheduleConflictUseCase):</span></p>
-         <div class="kobweb-box kobweb-align-top-start" style="width: 100%; border-radius: 12px; background-color: rgb(9, 13, 22); border: 1px solid rgb(51, 65, 85); margin: 1.25rem 0px;">
+         <div class="kobweb-box kobweb-align-top-start" style="width: 100%; border-radius: 8px; background-color: rgb(1, 22, 39); border: 1px solid rgb(29, 59, 83); margin: 1.25rem 0px; overflow: hidden;">
           <div class="kobweb-col kobweb-arrange-top kobweb-align-start" style="width: 100%;">
-           <div class="kobweb-row kobweb-arrange-space-between kobweb-align-center-vert" style="width: 100%; background-color: rgba(255, 255, 255, 0.04); padding: 0.5rem 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
-            <span class="silk-span-text" style="color: rgb(22, 163, 74); font-size: 0.75rem; font-weight: bold; font-family: ui-monospace, &quot;JetBrains Mono&quot;, monospace;">KOTLIN</span>
-            <div class="kobweb-box kobweb-align-top-start" style="cursor: pointer; border-radius: 6px; padding: 4px 8px; background-color: rgba(255, 255, 255, 0.06);">
-             <span class="silk-span-text" style="color: rgb(148, 163, 184); font-size: 0.75rem; font-weight: 500;">Copy</span>
+           <div class="kobweb-row kobweb-arrange-space-between kobweb-align-center-vert" style="width: 100%; background-color: rgb(1, 17, 29); padding: 0.5rem 1rem; border-bottom: 1px solid rgb(29, 59, 83);">
+            <span class="silk-span-text" style="color: rgb(127, 219, 202); font-size: 0.75rem; font-weight: 600; font-family: ui-monospace, &quot;JetBrains Mono&quot;, monospace;">KOTLIN</span>
+            <div class="kobweb-box kobweb-align-top-start" style="cursor: pointer; border-radius: 4px; padding: 4px 8px; background-color: rgba(130, 170, 255, 0.1);">
+             <span class="silk-span-text" style="color: rgb(130, 170, 255); font-size: 0.75rem; font-weight: 500;">Copy</span>
             </div>
            </div>
            <div class="kobweb-box kobweb-align-top-start" style="width: 100%; padding: 1.25rem; overflow-x: auto;">
-            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(226, 232, 240);"><code>class CheckScheduleConflictUseCase @Inject constructor() : ICheckScheduleConflictUseCase {
+            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235);"><code>class CheckScheduleConflictUseCase @Inject constructor() : ICheckScheduleConflictUseCase {
 
     override operator fun invoke(newSchedule: Schedule, existingSchedules: List&lt;Schedule&gt;): Boolean {
         return existingSchedules.any { existing -&gt;
@@ -408,16 +408,16 @@ data class ScheduleException(
           <div class="kobweb-box kobweb-align-top-start" style="width: 100%; height: 1px; background-color: rgb(228, 228, 231);"></div>
          </div>
          <p><span class="silk-span-text" style="color: rgb(82, 82, 91); font-size: 1.05rem; line-height: 1.8rem;">To back this architecture in SQLite, we define two clean, lightweight Room entities. Notice the strategic composite indices designed to make viewport queries instantaneous:</span></p>
-         <div class="kobweb-box kobweb-align-top-start" style="width: 100%; border-radius: 12px; background-color: rgb(9, 13, 22); border: 1px solid rgb(51, 65, 85); margin: 1.25rem 0px;">
+         <div class="kobweb-box kobweb-align-top-start" style="width: 100%; border-radius: 8px; background-color: rgb(1, 22, 39); border: 1px solid rgb(29, 59, 83); margin: 1.25rem 0px; overflow: hidden;">
           <div class="kobweb-col kobweb-arrange-top kobweb-align-start" style="width: 100%;">
-           <div class="kobweb-row kobweb-arrange-space-between kobweb-align-center-vert" style="width: 100%; background-color: rgba(255, 255, 255, 0.04); padding: 0.5rem 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
-            <span class="silk-span-text" style="color: rgb(22, 163, 74); font-size: 0.75rem; font-weight: bold; font-family: ui-monospace, &quot;JetBrains Mono&quot;, monospace;">KOTLIN</span>
-            <div class="kobweb-box kobweb-align-top-start" style="cursor: pointer; border-radius: 6px; padding: 4px 8px; background-color: rgba(255, 255, 255, 0.06);">
-             <span class="silk-span-text" style="color: rgb(148, 163, 184); font-size: 0.75rem; font-weight: 500;">Copy</span>
+           <div class="kobweb-row kobweb-arrange-space-between kobweb-align-center-vert" style="width: 100%; background-color: rgb(1, 17, 29); padding: 0.5rem 1rem; border-bottom: 1px solid rgb(29, 59, 83);">
+            <span class="silk-span-text" style="color: rgb(127, 219, 202); font-size: 0.75rem; font-weight: 600; font-family: ui-monospace, &quot;JetBrains Mono&quot;, monospace;">KOTLIN</span>
+            <div class="kobweb-box kobweb-align-top-start" style="cursor: pointer; border-radius: 4px; padding: 4px 8px; background-color: rgba(130, 170, 255, 0.1);">
+             <span class="silk-span-text" style="color: rgb(130, 170, 255); font-size: 0.75rem; font-weight: 500;">Copy</span>
             </div>
            </div>
            <div class="kobweb-box kobweb-align-top-start" style="width: 100%; padding: 1.25rem; overflow-x: auto;">
-            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(226, 232, 240);"><code>@Entity(
+            <pre style="margin: 0px; padding: 0px; box-sizing: border-box; width: 100%; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-family: ui-monospace, &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace; font-size: 0.9rem; line-height: 1.65; color: rgb(214, 222, 235);"><code>@Entity(
     tableName = "schedules",
     foreignKeys = [
         ForeignKey(

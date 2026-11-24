@@ -245,28 +245,29 @@ fun CodeSnippet(code: String, language: String = "Kotlin") {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .borderRadius(12.px)
-            .backgroundColor(Color.rgb(0x09, 0x0D, 0x16))
-            .border(1.px, LineStyle.Solid, if (colorMode.isDark) Color.rgb(0x1E, 0x29, 0x3B) else Color.rgb(0x33, 0x41, 0x55))
+            .borderRadius(8.px)
+            .backgroundColor(Color.rgb(0x01, 0x16, 0x27))
+            .border(1.px, LineStyle.Solid, Color.rgb(0x1D, 0x3B, 0x53))
             .margin(topBottom = 1.25.cssRem)
+            .overflow(com.varabyte.kobweb.compose.css.Overflow.Hidden)
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
-            // Code header bar
+            // Night Owl Code header bar
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .backgroundColor(Color.rgba(255, 255, 255, 0.04f))
+                    .backgroundColor(Color.rgb(0x01, 0x11, 0x1D))
                     .padding(leftRight = 1.cssRem, topBottom = 0.5.cssRem)
-                    .borderBottom(1.px, LineStyle.Solid, Color.rgba(255, 255, 255, 0.08f)),
+                    .borderBottom(1.px, LineStyle.Solid, Color.rgb(0x1D, 0x3B, 0x53)),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 SpanText(
                     text = language.uppercase(),
                     modifier = Modifier
-                        .color(SitePalette.androidGreen)
+                        .color(Color.rgb(0x7F, 0xDB, 0xCA))
                         .fontSize(0.75.cssRem)
-                        .fontWeight(FontWeight.Bold)
+                        .fontWeight(FontWeight.SemiBold)
                         .fontFamily("ui-monospace", "JetBrains Mono", "monospace")
                 )
 
@@ -274,11 +275,11 @@ fun CodeSnippet(code: String, language: String = "Kotlin") {
                 Box(
                     modifier = Modifier
                         .cursor(Cursor.Pointer)
-                        .borderRadius(6.px)
+                        .borderRadius(4.px)
                         .padding(leftRight = 8.px, topBottom = 4.px)
                         .backgroundColor(
-                            if (copied) Color.rgba(61, 220, 132, 0.2f)
-                            else Color.rgba(255, 255, 255, 0.06f)
+                            if (copied) Color.rgba(127, 219, 202, 0.16f)
+                            else Color.rgba(130, 170, 255, 0.10f)
                         )
                         .onClick {
                             try {
@@ -290,7 +291,7 @@ fun CodeSnippet(code: String, language: String = "Kotlin") {
                     SpanText(
                         text = if (copied) "✓ Copied" else "Copy",
                         modifier = Modifier
-                            .color(if (copied) SitePalette.androidGreen else Color.rgb(0x94, 0xA3, 0xB8))
+                            .color(if (copied) Color.rgb(0x7F, 0xDB, 0xCA) else Color.rgb(0x82, 0xAA, 0xFF))
                             .fontSize(0.75.cssRem)
                             .fontWeight(FontWeight.Medium)
                     )
@@ -319,7 +320,7 @@ fun CodeSnippet(code: String, language: String = "Kotlin") {
                             property("font-family", "ui-monospace, 'JetBrains Mono', 'Fira Code', monospace")
                             property("font-size", "0.9rem")
                             property("line-height", "1.65")
-                            property("color", "#E2E8F0")
+                            property("color", "#D6DEEB")
                         }
                     }
                 ) {

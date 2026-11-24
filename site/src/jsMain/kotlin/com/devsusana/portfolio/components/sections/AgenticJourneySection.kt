@@ -152,21 +152,21 @@ fun AgenticJourneySection(modifier: Modifier = Modifier) {
             }
         }
 
-        // Real Orchestrator Snippet
+        // Real Orchestrator Snippet (Night Owl code block)
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .backgroundColor(SitePalette.surface(colorMode))
+                .backgroundColor(com.varabyte.kobweb.compose.ui.graphics.Color.rgb(0x01, 0x16, 0x27))
                 .borderRadius(8.px)
-                .border(1.px, LineStyle.Solid, SitePalette.surfaceBorder(colorMode))
+                .border(1.px, LineStyle.Solid, com.varabyte.kobweb.compose.ui.graphics.Color.rgb(0x1D, 0x3B, 0x53))
                 .overflow(com.varabyte.kobweb.compose.css.Overflow.Hidden)
         ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .backgroundColor(SitePalette.background(colorMode))
+                    .backgroundColor(com.varabyte.kobweb.compose.ui.graphics.Color.rgb(0x01, 0x11, 0x1D))
                     .padding(leftRight = 1.25.cssRem, topBottom = 0.7.cssRem)
-                    .borderBottom(1.px, LineStyle.Solid, SitePalette.surfaceBorder(colorMode))
+                    .borderBottom(1.px, LineStyle.Solid, com.varabyte.kobweb.compose.ui.graphics.Color.rgb(0x1D, 0x3B, 0x53))
                     .styleModifier {
                         property("justify-content", "space-between")
                         property("align-items", "center")
@@ -177,11 +177,26 @@ fun AgenticJourneySection(modifier: Modifier = Modifier) {
                 SpanText(
                     text = strings.agenticSnippetTitle,
                     modifier = Modifier
-                        .color(SitePalette.textSecondary(colorMode))
+                        .color(com.varabyte.kobweb.compose.ui.graphics.Color.rgb(0x7F, 0xDB, 0xCA))
                         .fontMono()
                         .fontSize(0.8.cssRem)
                 )
-                TechBadge("HTTP 429 Backoff")
+                Box(
+                    modifier = Modifier
+                        .backgroundColor(com.varabyte.kobweb.compose.ui.graphics.Color.rgba(130, 170, 255, 0.12f))
+                        .borderRadius(4.px)
+                        .padding(leftRight = 0.55.cssRem, topBottom = 0.2.cssRem)
+                        .border(1.px, LineStyle.Solid, com.varabyte.kobweb.compose.ui.graphics.Color.rgb(0x1D, 0x3B, 0x53))
+                ) {
+                    SpanText(
+                        text = "HTTP 429 Backoff",
+                        modifier = Modifier
+                            .color(com.varabyte.kobweb.compose.ui.graphics.Color.rgb(0x82, 0xAA, 0xFF))
+                            .fontMono()
+                            .fontSize(0.76.cssRem)
+                            .fontWeight(FontWeight.Medium)
+                    )
+                }
             }
 
             Box(
@@ -198,7 +213,7 @@ fun AgenticJourneySection(modifier: Modifier = Modifier) {
                         property("font-family", SitePalette.FONT_MONO)
                         property("font-size", "0.82rem")
                         property("line-height", "1.55")
-                        property("color", if (colorMode.isDark) "#F4F4F5" else "#18181B")
+                        property("color", "#D6DEEB")
                     }
                 }) {
                     Code {
