@@ -252,6 +252,14 @@ val EnglishStrings = AppStrings(
     blogReadArticle = "Read ->",
     blogPosts = listOf(
         BlogPostStrings(
+            title = "Scaling Our Android Agentic Loop: Read-Only Subagents, Parallel Worktrees, MCP & When a Blind Reviewer Isn't Worth It",
+            description = "How agents_dev/ evolved beyond a single ReAct loop: read-only subagents to keep context clean, parallel git worktrees with scope overlap checks, a local MCP server, deterministic evals, and why running Blind Reviewers on expensive models rarely pays off.",
+            date = "2026-12-01",
+            readingTime = "10 min read",
+            tags = listOf("Android", "Agentic Coding", "Python", "Git Worktrees", "MCP", "Evals"),
+            slug = "scaling-agentic-loop-subagents-swarm-evals"
+        ),
+        BlogPostStrings(
             title = "Infinite Recurring Schedules Without Database Bloat: The Delta-Exception Pattern in Android SQLite & Clean Architecture",
             description = "Why pre-generating calendar rows slows down SQLite, and how calculating recurrences in memory with delta exceptions keeps the database tiny.",
             date = "2026-11-18",
@@ -479,6 +487,14 @@ val SpanishStrings = AppStrings(
     blogSubtitle = "Cosas que he ido documentando sobre LLMs en local en Android, trucos de SQLite, límites de RAM y scripts de revisión.",
     blogReadArticle = "Leer ->",
     blogPosts = listOf(
+        BlogPostStrings(
+            title = "Escalando Nuestro Bucle Agéntico en Android: Subagentes Read-Only, Worktrees en Paralelo, MCP y Cuándo NO Compensa un Blind Reviewer",
+            description = "Cómo evolucionó agents_dev/ más allá de un único bucle ReAct: subagentes read-only para no ensuciar el contexto, git worktrees en paralelo sin solapamientos, servidor MCP local, evals deterministas y por qué un Blind Reviewer con modelos caros no compensa.",
+            date = "2026-12-01",
+            readingTime = "10 min de lectura",
+            tags = listOf("Android", "Agentic Coding", "Python", "Git Worktrees", "MCP", "Evals"),
+            slug = "es/scaling-agentic-loop-subagents-swarm-evals"
+        ),
         BlogPostStrings(
             title = "Calendarios Recurrentes Infinitos sin Saturar SQLite: El Patrón Delta-Exception en Android y Clean Architecture",
             description = "Por qué pregenerar filas frena SQLite y cómo calcular recurrencias en memoria con excepciones mantiene la base de datos ligera.",

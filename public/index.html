@@ -437,7 +437,42 @@ gtag('config', 'G-RWDK35L1YX');</script>
          <p style="margin: 0px;"><span class="silk-span-text" style="color: rgb(82, 82, 91); font-size: 1rem; line-height: 1.6rem;">Articles I've written about on-device LLMs, SQLite scheduling tricks, Android RAM limits, and automating code reviews.</span></p>
         </div>
         <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; --kobweb-arrange-spaced-by: 0.85rem;">
-         <a class="silk-link silk-link-undecorated silk-link-uncolored" style="width: 100%;" href="/posts/recurring-schedules-delta-exception-sqlite">
+         <a class="silk-link silk-link-undecorated silk-link-uncolored" style="width: 100%;" href="/posts/scaling-agentic-loop-subagents-swarm-evals">
+          <div class="kobweb-box kobweb-align-top-start" style="width: 100%; background-color: rgb(255, 255, 255); border-radius: 8px; border: 1px solid rgb(228, 228, 231); cursor: pointer; padding: clamp(1.1rem, 2.5vw, 1.4rem);">
+           <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; --kobweb-arrange-spaced-by: 0.75rem;">
+            <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="--kobweb-arrange-spaced-by: 0.45rem;">
+             <div class="kobweb-row kobweb-arrange-start kobweb-align-top" style="width: 100%; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.5rem;">
+              <h3 style="margin: 0px; flex: 1 1 240px;"><span class="silk-span-text" style="color: rgb(24, 24, 27); font-weight: 600; font-size: 1.1rem; line-height: 1.4rem;">Scaling Our Android Agentic Loop: Read-Only Subagents, Parallel Worktrees, MCP &amp; When a Blind Reviewer Isn't Worth It</span></h3>
+              <span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.78rem; flex-shrink: 0; white-space: nowrap;">2026-12-01 · 10 min read</span>
+             </div>
+             <span class="silk-span-text" style="color: rgb(82, 82, 91); font-size: 0.92rem; line-height: 1.55rem;">How agents_dev/ evolved beyond a single ReAct loop: read-only subagents to keep context clean, parallel git worktrees with scope overlap checks, a local MCP server, deterministic evals, and why running Blind Reviewers on expensive models rarely pays off.</span>
+            </div>
+            <div class="kobweb-row kobweb-arrange-start kobweb-align-top" style="width: 100%; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;">
+             <div class="kobweb-row kobweb-arrange-start kobweb-align-top" style="flex-wrap: wrap; gap: 0.45rem; flex: 1 1 auto;">
+              <div class="kobweb-box kobweb-align-top-start" style="background-color: rgb(255, 255, 255); border-radius: 4px; padding: 0.2rem 0.55rem; border: 1px solid rgb(228, 228, 231);">
+               <span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.76rem; font-weight: 500;">Android</span>
+              </div>
+              <div class="kobweb-box kobweb-align-top-start" style="background-color: rgb(255, 255, 255); border-radius: 4px; padding: 0.2rem 0.55rem; border: 1px solid rgb(228, 228, 231);">
+               <span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.76rem; font-weight: 500;">Agentic Coding</span>
+              </div>
+              <div class="kobweb-box kobweb-align-top-start" style="background-color: rgb(255, 255, 255); border-radius: 4px; padding: 0.2rem 0.55rem; border: 1px solid rgb(228, 228, 231);">
+               <span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.76rem; font-weight: 500;">Python</span>
+              </div>
+              <div class="kobweb-box kobweb-align-top-start" style="background-color: rgb(255, 255, 255); border-radius: 4px; padding: 0.2rem 0.55rem; border: 1px solid rgb(228, 228, 231);">
+               <span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.76rem; font-weight: 500;">Git Worktrees</span>
+              </div>
+              <div class="kobweb-box kobweb-align-top-start" style="background-color: rgb(255, 255, 255); border-radius: 4px; padding: 0.2rem 0.55rem; border: 1px solid rgb(228, 228, 231);">
+               <span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.76rem; font-weight: 500;">MCP</span>
+              </div>
+              <div class="kobweb-box kobweb-align-top-start" style="background-color: rgb(255, 255, 255); border-radius: 4px; padding: 0.2rem 0.55rem; border: 1px solid rgb(228, 228, 231);">
+               <span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.76rem; font-weight: 500;">Evals</span>
+              </div>
+             </div>
+             <span class="silk-span-text" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.82rem; font-weight: 500; flex-shrink: 0; white-space: nowrap;">Read -&gt;</span>
+            </div>
+           </div>
+          </div>
+         </a><a class="silk-link silk-link-undecorated silk-link-uncolored" style="width: 100%;" href="/posts/recurring-schedules-delta-exception-sqlite">
           <div class="kobweb-box kobweb-align-top-start" style="width: 100%; background-color: rgb(255, 255, 255); border-radius: 8px; border: 1px solid rgb(228, 228, 231); cursor: pointer; padding: clamp(1.1rem, 2.5vw, 1.4rem);">
            <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; --kobweb-arrange-spaced-by: 0.75rem;">
             <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="--kobweb-arrange-spaced-by: 0.45rem;">
