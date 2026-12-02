@@ -37,8 +37,7 @@ fun ExperienceSection(modifier: Modifier = Modifier) {
             .fillMaxWidth()
             .id("experience")
             .styleModifier { property("scroll-margin-top", "5rem") }
-            .padding(topBottom = 3.5.cssRem)
-            .borderBottom(1.px, LineStyle.Solid, SitePalette.surfaceBorder(colorMode)),
+            .padding(topBottom = 3.5.cssRem),
         horizontalAlignment = Alignment.Start,
         verticalArrangement = Arrangement.spacedBy(2.cssRem)
     ) {
@@ -49,7 +48,7 @@ fun ExperienceSection(modifier: Modifier = Modifier) {
                 horizontalArrangement = Arrangement.spacedBy(0.6.cssRem)
             ) {
                 SpanText(
-                    text = "03 /",
+                    text = "04 /",
                     modifier = Modifier
                         .color(SitePalette.primaryAction(colorMode))
                         .fontMono()

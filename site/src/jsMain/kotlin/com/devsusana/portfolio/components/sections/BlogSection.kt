@@ -40,7 +40,8 @@ fun BlogSection(modifier: Modifier = Modifier) {
             .fillMaxWidth()
             .id("blog")
             .styleModifier { property("scroll-margin-top", "5rem") }
-            .padding(topBottom = 3.5.cssRem),
+            .padding(topBottom = 3.5.cssRem)
+            .borderBottom(1.px, LineStyle.Solid, SitePalette.surfaceBorder(colorMode)),
         horizontalAlignment = Alignment.Start,
         verticalArrangement = Arrangement.spacedBy(1.5.cssRem)
     ) {
@@ -51,7 +52,7 @@ fun BlogSection(modifier: Modifier = Modifier) {
                 horizontalArrangement = Arrangement.spacedBy(0.6.cssRem)
             ) {
                 SpanText(
-                    text = "04 /",
+                    text = "03 /",
                     modifier = Modifier
                         .color(SitePalette.primaryAction(colorMode))
                         .fontMono()
@@ -88,120 +89,140 @@ fun BlogSection(modifier: Modifier = Modifier) {
             }
         }
 
-        // Article List
+        // Article List (all posts in clean full-width cards; subtle top accent on the latest)
         Column(
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(0.85.cssRem)
         ) {
-            strings.blogPosts.forEach { post ->
-                Link(
-                    path = "/posts/${post.slug}",
-                    variant = UndecoratedLinkVariant.then(UncoloredLinkVariant),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Box(
+            strings.blogPosts.forEachIndexed { index, post ->
+                BlogPostCard(
+                    post = post,
+                    isFeatured = index == 0,
+                    readLabel = strings.blogReadArticle,
+                    colorMode = colorMode
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun BlogPostCard(
+    post: com.devsusana.portfolio.i18n.BlogPostStrings,
+    isFeatured: Boolean,
+    readLabel: String,
+    colorMode: ColorMode
+) {
+    Link(
+        path = "/posts/${post.slug}",
+        variant = UndecoratedLinkVariant.then(UncoloredLinkVariant),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .backgroundColor(SitePalette.surface(colorMode))
+                .borderRadius(8.px)
+                .border(1.px, LineStyle.Solid, SitePalette.surfaceBorder(colorMode))
+                .let { base ->
+                    if (isFeatured) base.borderTop(2.px, LineStyle.Solid, SitePalette.primaryAction(colorMode))
+                    else base
+                }
+                .cursor(Cursor.Pointer)
+                .styleModifier {
+                    property("padding", "clamp(1.1rem, 2.5vw, 1.4rem)")
+                    if (isFeatured) property("height", "100%")
+                }
+        ) {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(0.75.cssRem)
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(0.45.cssRem)) {
+                    Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .backgroundColor(SitePalette.surface(colorMode))
-                            .borderRadius(8.px)
-                            .border(1.px, LineStyle.Solid, SitePalette.surfaceBorder(colorMode))
-                            .cursor(Cursor.Pointer)
                             .styleModifier {
-                                property("padding", "clamp(1.1rem, 2.5vw, 1.4rem)")
+                                property("flex-wrap", "wrap")
+                                property("justify-content", "space-between")
+                                property("align-items", "flex-start")
+                                property("gap", "0.5rem")
                             }
                     ) {
-                        Column(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalArrangement = Arrangement.spacedBy(0.75.cssRem)
+                        H3(
+                            attrs = {
+                                style {
+                                    property("margin", "0")
+                                    property("flex", "1 1 240px")
+                                }
+                            }
                         ) {
-                            Column(verticalArrangement = Arrangement.spacedBy(0.45.cssRem)) {
-                                Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .styleModifier {
-                                            property("flex-wrap", "wrap")
-                                            property("justify-content", "space-between")
-                                            property("align-items", "flex-start")
-                                            property("gap", "0.5rem")
-                                        }
-                                ) {
-                                    H3(
-                                        attrs = {
-                                            style {
-                                                property("margin", "0")
-                                                property("flex", "1 1 240px")
-                                            }
-                                        }
-                                    ) {
-                                        SpanText(
-                                            text = post.title,
-                                            modifier = Modifier
-                                                .color(SitePalette.textPrimary(colorMode))
-                                                .fontWeight(FontWeight.SemiBold)
-                                                .fontSize(1.1.cssRem)
-                                                .lineHeight(1.4.cssRem)
-                                        )
-                                    }
-                                    SpanText(
-                                        text = "${post.date} · ${post.readingTime}",
-                                        modifier = Modifier
-                                            .color(SitePalette.textSecondary(colorMode))
-                                            .fontMono()
-                                            .fontSize(0.78.cssRem)
-                                            .styleModifier {
-                                                property("flex-shrink", "0")
-                                                property("white-space", "nowrap")
-                                            }
-                                    )
-                                }
-
-                                SpanText(
-                                    text = post.description,
-                                    modifier = Modifier
-                                        .color(SitePalette.textSecondary(colorMode))
-                                        .fontSize(0.92.cssRem)
-                                        .lineHeight(1.55.cssRem)
-                                )
-                            }
-
-                            Row(
+                            SpanText(
+                                text = post.title,
                                 modifier = Modifier
-                                    .fillMaxWidth()
-                                    .styleModifier {
-                                        property("flex-wrap", "wrap")
-                                        property("justify-content", "space-between")
-                                        property("align-items", "center")
-                                        property("gap", "0.75rem")
-                                    }
-                            ) {
-                                Row(
-                                    modifier = Modifier
-                                        .styleModifier {
-                                            property("flex-wrap", "wrap")
-                                            property("gap", "0.45rem")
-                                            property("flex", "1 1 auto")
-                                        }
-                                ) {
-                                    post.tags.forEach { tag ->
-                                        TechBadge(tag)
-                                    }
+                                    .color(SitePalette.textPrimary(colorMode))
+                                    .fontWeight(FontWeight.SemiBold)
+                                    .fontSize(1.05.cssRem)
+                                    .lineHeight(1.4.cssRem)
+                            )
+                        }
+                        SpanText(
+                            text = "${post.date} · ${post.readingTime}",
+                            modifier = Modifier
+                                .color(SitePalette.textSecondary(colorMode))
+                                .fontMono()
+                                .fontSize(0.78.cssRem)
+                                .styleModifier {
+                                    property("flex-shrink", "0")
+                                    property("white-space", "nowrap")
                                 }
+                        )
+                    }
 
-                                SpanText(
-                                    text = strings.blogReadArticle,
-                                    modifier = Modifier
-                                        .color(SitePalette.primaryAction(colorMode))
-                                        .fontMono()
-                                        .fontSize(0.82.cssRem)
-                                        .fontWeight(FontWeight.Medium)
-                                        .styleModifier {
-                                            property("flex-shrink", "0")
-                                            property("white-space", "nowrap")
-                                        }
-                                )
+                    SpanText(
+                        text = post.description,
+                        modifier = Modifier
+                            .color(SitePalette.textSecondary(colorMode))
+                            .fontSize(0.92.cssRem)
+                            .lineHeight(1.55.cssRem)
+                    )
+                }
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .styleModifier {
+                            property("flex-wrap", "wrap")
+                            property("justify-content", "space-between")
+                            property("align-items", "center")
+                            property("gap", "0.75rem")
+                        }
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .styleModifier {
+                                property("flex-wrap", "wrap")
+                                property("gap", "0.45rem")
+                                property("flex", "1 1 auto")
                             }
+                    ) {
+                        post.tags.forEach { tag ->
+                            TechBadge(tag)
                         }
                     }
+
+                    SpanText(
+                        text = readLabel,
+                        modifier = Modifier
+                            .color(SitePalette.primaryAction(colorMode))
+                            .fontMono()
+                            .fontSize(0.82.cssRem)
+                            .fontWeight(FontWeight.Medium)
+                            .styleModifier {
+                                property("flex-shrink", "0")
+                                property("white-space", "nowrap")
+                            }
+                    )
                 }
             }
         }

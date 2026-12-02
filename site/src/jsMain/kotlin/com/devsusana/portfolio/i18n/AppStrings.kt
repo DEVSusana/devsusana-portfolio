@@ -93,25 +93,25 @@ data class AppStrings(
 )
 
 val EnglishStrings = AppStrings(
-    navRole = "Android Engineer & Tech Lead",
+    navRole = "Mobile & Agentic Systems Engineer",
     navHome = "Home",
     navHomeTutorPro = "HomeTutorPro",
-    navAgentic = "Scripts & CI",
+    navAgentic = "Agentic CI",
     navExperience = "Experience",
     navBlog = "Blog",
     languageToggleLabel = "ES",
     languageToggleTooltip = "Cambiar a Español",
 
     heroTitle = "Susana Córdoba",
-    heroTagline = "Senior Android Engineer & Tech Lead · Babel",
+    heroTagline = "Senior Mobile Engineer & Tech Lead · Babel · Agentic Workflows & Edge AI",
     heroLocation = "Sevilla / Jerez de la Frontera / Remote · Spain",
-    heroSubtitle = "I've spent 7+ years building Android apps (currently at Babel, previously at NTT Data and Qaroní). I work mostly with Kotlin and Jetpack Compose, cleaning up legacy codebases, keeping domain logic away from the Android SDK, and automating repetitive code checks.",
+    heroSubtitle = "7+ years building mobile apps in production (currently at Babel, previously at NTT Data, Devoteam, and Qaroní). I work across Kotlin, Jetpack Compose, and KMP—keeping domain logic clean, building offline-first systems, and writing my own agentic tooling to catch architectural slips before code review.",
     heroCtaHomeTutor = "See HomeTutorPro",
     heroCtaAgentic = "How I use AI in CI",
 
     htpEyebrow = "Project · Android",
     htpSubtitle = "Offline-First App for Private Tutors",
-    htpDescription = "An Android app written in Kotlin and Jetpack Compose to manage schedules, student rates, and pending payments without needing an internet connection.",
+    htpDescription = "An offline-first Android app in Kotlin and Jetpack Compose for managing schedules, student rates, pending payments, and a hybrid AI assistant (Sue IA) without relying on a constant connection.",
     htpWhyTitle = "Why I built it",
     htpWhyText = "A tutor going from house to house needs to log lessons in basements or rural areas with no signal, handle different hourly rates per student, and see who still owes money. I wanted an app that actually works offline first, with the whole domain layer written in pure Kotlin.",
     htpArchitecturePillarsTitle = "How it's structured",
@@ -119,11 +119,12 @@ val EnglishStrings = AppStrings(
         "Three layers: pure Kotlin domain/ (no Android imports), data/ with Room and WorkManager, and presentation/ in Compose + MVVM.",
         "Room is the Single Source of Truth; Firestore syncs in the background when there is connectivity.",
         "Type-safe navigation in Compose using sealed routes instead of raw string concatenation.",
-        "A set of 5 Python scripts using Gemini that check every diff against AGENTS.md before pushing."
+        "A local agentic loop (agents_dev/) using Gemini and Claude that checks diffs against AGENTS.md and validates fixes with Gradle."
     ),
     htpKeyFeaturesTitle = "What it does",
     htpKeyFeatures = listOf(
         "Student profiles with subjects, hourly rates, and lesson notes.",
+        "Sue IA assistant using a hybrid fast-path (<5ms deterministic rules) with LLM fallback for complex queries.",
         "Recurring schedules calculated in memory with delta exceptions so SQLite stays small.",
         "Direct Google Maps shortcuts to open the student's address.",
         "Attendance tracking, payment history, and unpaid balance totals.",
@@ -143,44 +144,44 @@ val EnglishStrings = AppStrings(
     ),
     htpCtaGithub = "Source on GitHub ->",
 
-    agenticEyebrow = "Automation · agents_dev/",
-    agenticTitle = "5 review scripts I run before pushing",
-    agenticSubtitle = "Instead of catching the same architectural slips in PRs, I wrote 5 small Python scripts that inspect each Git diff against AGENTS.md. Gradle and JUnit still have the final say.",
-    agenticPipelineTitle = "git diff -> AGENTS.md -> Gradle & JUnit",
+    agenticEyebrow = "Systems & Tooling · agents_dev/",
+    agenticTitle = "Agentic harness, parallel worktrees & verification loop",
+    agenticSubtitle = "What started as 5 review scripts evolved into a full local engineering harness: read-only subagents to keep context clean, parallel git worktrees, a local MCP server, and deterministic evals. The compiler and tests always have the final say.",
+    agenticPipelineTitle = "Subagents -> Worktrees -> MCP -> Gradle & Evals",
     agenticStages = listOf(
         AgentPipelineStage(
-            name = "Architecture Auditor",
-            input = "git diff + AGENTS.md",
-            validates = "Flags Android SDK imports leaking into domain/, mutable state exposed from ViewModels, or raw string navigation routes."
+            name = "Read-Only Subagents",
+            input = "AGENTS.md + isolated context",
+            validates = "Explores architecture, OWASP checks, and test gaps in separate contexts so the main agent never drowns in noisy diffs."
         ),
         AgentPipelineStage(
-            name = "Security Scanner",
-            input = "git diff + OWASP checks",
-            validates = "Looks for hardcoded keys, unvalidated intents, missing permission checks, or unsafe Room/Firestore queries.",
+            name = "Parallel Git Worktrees",
+            input = "scoped branches + overlap check",
+            validates = "Runs independent tasks side by side in separate worktrees while blocking file-scope collisions before merging."
+        ),
+        AgentPipelineStage(
+            name = "Local MCP Server",
+            input = "structured repo & build tools",
+            validates = "Exposes repository rules, diff checks, and project metadata directly to any compatible agent without ad-hoc prompt hacks.",
             isSecurity = true
         ),
         AgentPipelineStage(
-            name = "Test Scaffolder",
-            input = "domain/ & viewmodels/ diff",
-            validates = "Drafts JUnit 5 + MockK test skeletons whenever a new use case or ViewModel is added.",
+            name = "Deterministic Evals & Gradle",
+            input = "compiler + JUnit + cost checks",
+            validates = "Runs real compilation, unit tests, and ROI checks—skipping expensive blind reviewers when deterministic checks already catch the bug.",
             isVerification = true
         ),
         AgentPipelineStage(
-            name = "KDoc Specialist",
-            input = "public APIs & composables",
-            validates = "Lists public classes, use cases, or Screen/Content composables missing KDoc comments."
-        ),
-        AgentPipelineStage(
-            name = "Refactor Assistant",
-            input = "line counts + AST",
-            validates = "Warns when a file grows past 300 lines, a function past 60, or a when-block gets too big to read."
+            name = "5 Pre-Push PR Guardrails",
+            input = "git diff + AST + line limits",
+            validates = "Flags domain/ SDK leaks, hardcoded keys, missing KDocs, test skeletons, and files growing past 300 lines."
         )
     ),
     agenticSnippetTitle = "agents_dev/orchestrator.py",
     agenticPhilosophyTitle = "The compiler and tests always win",
     agenticPhilosophyText = "The rules live in AGENTS.md right next to the code. If the Gemini free tier returns HTTP 429, the script backs off with jitter or falls back locally so I'm never blocked waiting on an API.",
-    agenticBlogLink = "Read my notes on how this works ->",
-    agenticBlogSlug = "building-home-tutor-pro",
+    agenticBlogLink = "Read how I scaled this harness ->",
+    agenticBlogSlug = "scaling-agentic-loop-subagents-swarm-evals",
 
     expEyebrow = "Work history",
     expTitle = "Experience",
@@ -248,7 +249,7 @@ val EnglishStrings = AppStrings(
 
     blogEyebrow = "Writing",
     blogTitle = "Technical Notes",
-    blogSubtitle = "Articles I've written about on-device LLMs, SQLite scheduling tricks, Android RAM limits, and automating code reviews.",
+    blogSubtitle = "Engineering notes on agentic harnesses, subagents, evals, on-device LLMs, and keeping mobile architectures clean.",
     blogReadArticle = "Read ->",
     blogPosts = listOf(
         BlogPostStrings(
@@ -329,25 +330,25 @@ val EnglishStrings = AppStrings(
 )
 
 val SpanishStrings = AppStrings(
-    navRole = "Android Engineer & Tech Lead",
+    navRole = "Mobile & Agentic Systems Engineer",
     navHome = "Inicio",
     navHomeTutorPro = "HomeTutorPro",
-    navAgentic = "Scripts y CI",
+    navAgentic = "Harness y CI",
     navExperience = "Experiencia",
     navBlog = "Blog",
     languageToggleLabel = "EN",
     languageToggleTooltip = "Switch to English",
 
     heroTitle = "Susana Córdoba",
-    heroTagline = "Senior Android Engineer & Tech Lead · Babel",
+    heroTagline = "Senior Mobile Engineer & Tech Lead · Babel · Flujos Agénticos y Edge AI",
     heroLocation = "Sevilla / Jerez de la Frontera / Remoto · España",
-    heroSubtitle = "Llevo más de 7 años haciendo aplicaciones Android (ahora en Babel, antes en NTT Data y Qaroní). Trabajo sobre todo con Kotlin y Jetpack Compose, limpiando proyectos legacy, manteniendo el dominio separado del SDK de Android y automatizando revisiones de código.",
+    heroSubtitle = "Llevo más de 7 años haciendo apps móviles en producción (ahora en Babel, antes en NTT Data, Devoteam y Qaroní). Trabajo con Kotlin, Jetpack Compose y KMP, cuidando que el dominio no se mezcle con el SDK, montando sistemas offline-first y creando mis propias herramientas con IA para cazar fallos de arquitectura antes de llegar a PR.",
     heroCtaHomeTutor = "Ver HomeTutorPro",
     heroCtaAgentic = "Cómo uso IA en CI",
 
     htpEyebrow = "Proyecto · Android",
     htpSubtitle = "App Offline-First para Profesores Particulares",
-    htpDescription = "Una app Android en Kotlin y Jetpack Compose para llevar horarios, tarifas por alumno y cobros pendientes sin depender de tener conexión.",
+    htpDescription = "Una app Android offline-first en Kotlin y Jetpack Compose para llevar horarios, tarifas por alumno, cobros pendientes y un asistente híbrido (Sue IA) sin depender de tener cobertura.",
     htpWhyTitle = "Por qué la hice",
     htpWhyText = "Un profesor que va de casa en casa necesita apuntar clases en sitios sin cobertura, manejar tarifas distintas según el alumno y saber qué tiene pendiente de cobro. Quería una app que funcionara de verdad sin internet, con toda la lógica de negocio en Kotlin puro sin tocar el SDK de Android.",
     htpArchitecturePillarsTitle = "Cómo está montada",
@@ -355,11 +356,12 @@ val SpanishStrings = AppStrings(
         "Tres capas separadas: domain/ en Kotlin puro (sin imports de Android), data/ con Room y WorkManager, y presentation/ en Compose + MVVM.",
         "Room manda siempre como fuente única de datos; Firestore sincroniza en segundo plano cuando vuelve la red.",
         "Navegación tipada en Compose con rutas selladas para no ir concatenando strings.",
-        "5 scripts en Python con Gemini que revisan cada diff frente a AGENTS.md antes de hacer push."
+        "Un bucle agéntico en local (agents_dev/) con Gemini y Claude que revisa cada diff frente a AGENTS.md y valida los cambios con Gradle."
     ),
     htpKeyFeaturesTitle = "Qué hace la app",
     htpKeyFeatures = listOf(
         "Fichas de alumnos con asignaturas, precio por hora y notas de clase.",
+        "Asistente Sue IA con arquitectura híbrida: respuestas deterministas en <5 ms para acciones simples y LLM cuando hace falta.",
         "Horarios recurrentes calculados en memoria con excepciones para no llenar SQLite de filas.",
         "Acceso directo a Google Maps con la dirección de cada alumno.",
         "Control de asistencia, pagos realizados y saldo pendiente.",
@@ -379,44 +381,44 @@ val SpanishStrings = AppStrings(
     ),
     htpCtaGithub = "Código en GitHub ->",
 
-    agenticEyebrow = "Automatización · agents_dev/",
-    agenticTitle = "5 scripts de revisión antes de hacer push",
-    agenticSubtitle = "Para no revisar siempre los mismos despistes a mano en las PRs, monté 5 scripts en Python que leen el diff de Git y lo comparan con AGENTS.md. Al final siempre mandan Gradle y los tests.",
-    agenticPipelineTitle = "git diff -> AGENTS.md -> Gradle y JUnit",
+    agenticEyebrow = "Sistemas y Tooling · agents_dev/",
+    agenticTitle = "Harness agéntico, worktrees en paralelo y verificación",
+    agenticSubtitle = "Lo que empezó como 5 scripts de revisión acabó siendo un harness completo en local: subagentes read-only para no ensuciar el contexto, git worktrees en paralelo, servidor MCP propio y evals deterministas. Al final siempre mandan el compilador y los tests.",
+    agenticPipelineTitle = "Subagents -> Worktrees -> MCP -> Gradle y Evals",
     agenticStages = listOf(
         AgentPipelineStage(
-            name = "Architecture Auditor",
-            input = "git diff + AGENTS.md",
-            validates = "Avisa si se cuela algún import de Android en domain/, si un ViewModel expone estado mutable o si hay rutas escritas a mano."
+            name = "Subagentes Read-Only",
+            input = "AGENTS.md + contexto aislado",
+            validates = "Revisan arquitectura, OWASP y huecos de tests en contextos separados para no ahogar al agente principal con diffs ruidosos."
         ),
         AgentPipelineStage(
-            name = "Security Scanner",
-            input = "git diff + reglas OWASP",
-            validates = "Busca claves hardcodeadas, intents sin validar, permisos sin comprobar o consultas inseguras en Room/Firestore.",
+            name = "Git Worktrees en Paralelo",
+            input = "ramas aisladas + control de solapamiento",
+            validates = "Permiten ejecutar tareas en paralelo en worktrees distintos bloqueando conflictos de alcance antes de integrar."
+        ),
+        AgentPipelineStage(
+            name = "Servidor MCP Local",
+            input = "herramientas de repo y build",
+            validates = "Expone reglas del proyecto, diffs y comprobaciones directamente a cualquier agente compatible sin parches en el prompt.",
             isSecurity = true
         ),
         AgentPipelineStage(
-            name = "Test Scaffolder",
-            input = "diff de domain/ y viewmodels/",
-            validates = "Prepara esqueletos de tests en JUnit 5 y MockK cada vez que añado un caso de uso o un ViewModel nuevo.",
+            name = "Evals Deterministas y Gradle",
+            input = "compilador + JUnit + coste/ROI",
+            validates = "Ejecuta compilación real, tests y control de coste: si un check determinista ya caza el fallo, no pago un modelo caro.",
             isVerification = true
         ),
         AgentPipelineStage(
-            name = "KDoc Specialist",
-            input = "APIs públicas y composables",
-            validates = "Señala clases públicas, casos de uso o pantallas Screen/Content a las que les falte KDoc."
-        ),
-        AgentPipelineStage(
-            name = "Refactor Assistant",
-            input = "líneas por fichero + AST",
-            validates = "Marca ficheros que pasan de 300 líneas, funciones de más de 60 o bloques when que conviene partir."
+            name = "5 Guardrails Pre-Push",
+            input = "git diff + AST + límites de tamaño",
+            validates = "Avisa si se cuela algún import del SDK en domain/, claves hardcodeadas, KDocs pendientes o ficheros de más de 300 líneas."
         )
     ),
     agenticSnippetTitle = "agents_dev/orchestrator.py",
     agenticPhilosophyTitle = "Al final mandan el compilador y los tests",
     agenticPhilosophyText = "Las reglas están en AGENTS.md junto al código. Si la API gratuita de Gemini devuelve HTTP 429, el script espera con backoff exponencial o tira de fallback local para no dejarme bloqueada.",
-    agenticBlogLink = "Leer mis notas sobre cómo funciona ->",
-    agenticBlogSlug = "es/building-home-tutor-pro",
+    agenticBlogLink = "Leer cómo escalé este harness ->",
+    agenticBlogSlug = "es/scaling-agentic-loop-subagents-swarm-evals",
 
     expEyebrow = "Trayectoria",
     expTitle = "Experiencia",
@@ -484,7 +486,7 @@ val SpanishStrings = AppStrings(
 
     blogEyebrow = "Artículos",
     blogTitle = "Notas Técnicas",
-    blogSubtitle = "Cosas que he ido documentando sobre LLMs en local en Android, trucos de SQLite, límites de RAM y scripts de revisión.",
+    blogSubtitle = "Notas técnicas sobre harnesses agénticos, subagentes, evals, LLMs en dispositivo y arquitectura móvil limpia.",
     blogReadArticle = "Leer ->",
     blogPosts = listOf(
         BlogPostStrings(

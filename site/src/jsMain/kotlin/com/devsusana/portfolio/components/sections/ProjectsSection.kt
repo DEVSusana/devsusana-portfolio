@@ -116,9 +116,17 @@ fun ProjectsSection(modifier: Modifier = Modifier) {
                 .border(1.px, LineStyle.Solid, SitePalette.surfaceBorder(colorMode))
                 .styleModifier {
                     property("padding", "clamp(1.25rem, 3vw, 2rem)")
+                    property("min-width", "0")
+                    property("overflow", "hidden")
+                    property("box-sizing", "border-box")
                 }
         ) {
-            Column(verticalArrangement = Arrangement.spacedBy(2.cssRem)) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .styleModifier { property("min-width", "0") },
+                verticalArrangement = Arrangement.spacedBy(2.cssRem)
+            ) {
                 // Problem Statement
                 Column(verticalArrangement = Arrangement.spacedBy(0.5.cssRem)) {
                     H3(attrs = { style { property("margin", "0") } }) {
@@ -200,7 +208,7 @@ fun ProjectsSection(modifier: Modifier = Modifier) {
                     }
                 }
 
-                // Banner Image (subtle 1px frame)
+                // Banner Image (subtle 1px frame, capped height so it doesn't dominate)
                 Image(
                     src = project.bannerPath,
                     alt = "HomeTutorPro Feature Graphic",
@@ -208,10 +216,19 @@ fun ProjectsSection(modifier: Modifier = Modifier) {
                         .fillMaxWidth()
                         .borderRadius(6.px)
                         .border(1.px, LineStyle.Solid, SitePalette.surfaceBorder(colorMode))
+                        .styleModifier {
+                            property("max-height", "240px")
+                            property("object-fit", "cover")
+                        }
                 )
 
-                // Screenshots Gallery (clean 1px borders, no heavy shadows)
-                Column(verticalArrangement = Arrangement.spacedBy(1.cssRem)) {
+                // Screenshots Gallery (compact horizontal strip keeping all 8 screenshots)
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .styleModifier { property("min-width", "0") },
+                    verticalArrangement = Arrangement.spacedBy(0.75.cssRem)
+                ) {
                     H3(attrs = { style { property("margin", "0") } }) {
                         SpanText(
                             text = strings.htpScreenshotsTitle,
@@ -225,9 +242,13 @@ fun ProjectsSection(modifier: Modifier = Modifier) {
                         modifier = Modifier
                             .fillMaxWidth()
                             .styleModifier {
-                                property("flex-wrap", "wrap")
+                                property("max-width", "100%")
+                                property("min-width", "0")
+                                property("flex-wrap", "nowrap")
+                                property("overflow-x", "auto")
                                 property("justify-content", "flex-start")
-                                property("gap", "1rem")
+                                property("gap", "0.85rem")
+                                property("padding-bottom", "0.5rem")
                             },
                         horizontalArrangement = Arrangement.Start
                     ) {
@@ -235,17 +256,13 @@ fun ProjectsSection(modifier: Modifier = Modifier) {
                             val isLandscape = path.contains("landscape") || path.contains("panoramico")
                             Column(
                                 horizontalAlignment = Alignment.Start,
-                                verticalArrangement = Arrangement.spacedBy(0.4.cssRem),
+                                verticalArrangement = Arrangement.spacedBy(0.35.cssRem),
                                 modifier = Modifier
                                     .styleModifier {
                                         if (isLandscape) {
-                                            property("flex", "0 1 440px")
-                                            property("max-width", "480px")
-                                            property("min-width", "260px")
+                                            property("flex", "0 0 320px")
                                         } else {
-                                            property("flex", "0 1 170px")
-                                            property("max-width", "185px")
-                                            property("min-width", "130px")
+                                            property("flex", "0 0 135px")
                                         }
                                     }
                             ) {

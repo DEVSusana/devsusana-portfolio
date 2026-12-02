@@ -117,12 +117,12 @@ fun HeroSection(modifier: Modifier = Modifier) {
             horizontalArrangement = Arrangement.Start,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            TechBadge("Kotlin")
+            TechBadge("Kotlin & KMP")
             TechBadge("Jetpack Compose")
             TechBadge("Clean Architecture")
-            TechBadge("Offline-First (Room)")
-            TechBadge("Legacy Recovery")
-            TechBadge("Agentic CI Workflows")
+            TechBadge("Offline-First")
+            TechBadge("Edge AI & LLMs")
+            TechBadge("Agentic CI / Evals")
         }
 
         // Action Buttons

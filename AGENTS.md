@@ -164,6 +164,15 @@ fun HomePage() {
 * Support both Dark and Light modes using Kobweb's `ColorMode.current`.
 * Define color tokens in `Theme.kt` using `ColorMode.select(...)` so elements adapt seamlessly.
 
+### Card, List & Layout Guardrails (Mandatory)
+* **Never use Kobweb `Box` as a CSS Grid container:** Kobweb's `Box` forces its children onto `grid-column: 1; grid-row: 1`, which causes cards to overlap. Use `org.jetbrains.compose.web.dom.Div` for multi-column CSS Grids, and `Column` / `Row` for linear lists.
+* **Contain horizontal scroll strips inside Flex cards:** Any `Row` with `flex-wrap: nowrap; overflow-x: auto;` inside a `Column` or card `Box` MUST have `min-width: 0` on the parent `Column`/`Box`, `overflow: hidden` on the outer card `Box`, and `max-width: 100%; min-width: 0` on the scrolling `Row` (otherwise Flexbox `min-width: auto` pushes the card past its right border).
+* **Section & Card Structure:**
+  * **Home section order (`Index.kt`):** `HeroSection` -> `ProjectsSection` (`01 /`) -> `AgenticJourneySection` (`02 /`) -> `BlogSection` (`03 /`) -> `ExperienceSection` (`04 /`).
+  * **`ProjectsSection` (`01 /`):** Keep the banner height capped (`max-height: 240px; object-fit: cover`) and all screenshots in a compact horizontal scroll strip (`flex-wrap: nowrap; overflow-x: auto`) rather than multi-row wrapping.
+  * **`AgenticJourneySection` (`02 /`):** Render stages as a clean full-width vertical list with `borderBottom` dividers inside the pipeline container (not boxed grid cards).
+  * **`BlogSection` (`03 /`):** Render all articles as full-width horizontal cards in a vertical `Column` so titles, tags, dates, and `Read ->` / `Leer ->` links align consistently; highlight only the latest post with a subtle `borderTop(2.px, LineStyle.Solid, SitePalette.primaryAction(colorMode))` accent.
+
 ---
 
 ## 5. Blog & Content Strategy (Markdown)
@@ -206,21 +215,16 @@ fun HomePage() {
 
 ## 7. Firebase Hosting Deployment
 
-* **Configuration:** `firebase.json` points the public directory to the exported static directory:
-  ```json
-  {
-    "hosting": {
-      "public": ".kobweb/site",
-      "ignore": [
-        "firebase.json",
-        "**/.*",
-        "**/node_modules/**"
-      ],
-      "cleanUrls": true
-    }
-  }
+* **Configuration:** `firebase.json` serves static files from `"public": "public"` (with `cleanUrls: true` and `Cache-Control: no-cache, no-store, must-revalidate`).
+* **Mandatory Flatten Step Before Deploy:** `./gradlew kobwebExport` exports in fullstack layout (`site/.kobweb/site/{pages,resources,system}`). Before deploying, flatten the exported files into `public/` so `index.html`, `posts/`, `images/`, `site.js`, and `site.js.map` sit directly at the root of `public/`:
+  ```bash
+  rm -rf public/*
+  cp -R site/.kobweb/site/pages/* public/
+  cp -R site/.kobweb/site/resources/* public/
+  cp site/.kobweb/site/system/site.js site/.kobweb/site/system/site.js.map public/
   ```
-* **Deploy Command (Executed manually outside work hours):**
+  Always verify `public/index.html` exists before running the deploy command (otherwise Firebase Hosting will serve a 404).
+* **Deploy Command:**
   ```bash
   firebase deploy --only hosting
   ```

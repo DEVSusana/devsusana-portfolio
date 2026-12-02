@@ -167,9 +167,9 @@ fun AgenticJourneySection(modifier: Modifier = Modifier) {
                         }
                 ) {
                     TechBadge("AGENTS.md")
-                    TechBadge("Gemini API")
+                    TechBadge("Subagents & Worktrees")
+                    TechBadge("MCP & Evals")
                     TechBadge("Gradle Self-Healing")
-                    TechBadge("Pre-Push Git Hooks")
                 }
 
                 Link(

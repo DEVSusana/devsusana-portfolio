@@ -19,13 +19,13 @@ import com.varabyte.kobweb.core.Page
 @Page
 @Composable
 fun HomePage() {
-    PageLayout(title = "Susana Córdoba | Senior Android Engineer & Tech Lead") {
+    PageLayout(title = "Susana Córdoba | Mobile & Agentic Systems Engineer") {
         Column(modifier = Modifier.fillMaxWidth()) {
             HeroSection()
             ProjectsSection()
             AgenticJourneySection()
-            ExperienceSection()
             BlogSection()
+            ExperienceSection()
         }
     }
 }
