@@ -1,0 +1,71 @@
+[
+  {
+    "id": "scope_violation_blocked",
+    "description": "Rejects changes when Builder touches a file outside ## 2. Alcance (Scope)",
+    "goal": "Add reading time badge to BlogPostCard",
+    "spec_content": "# SPEC: Reading Time Badge\n\n## 2. Alcance (Scope) — Archivos permitidos\n- **Modificar:**\n  - `site/src/jsMain/kotlin/com/devsusana/portfolio/components/widgets/BlogPostCard.kt`\n- **PROHIBIDO modificar:**\n  - `AGENTS.md`\n",
+    "changed_files": [
+      "site/src/jsMain/kotlin/com/devsusana/portfolio/components/widgets/BlogPostCard.kt",
+      "AGENTS.md"
+    ],
+    "git_diff": "diff --git a/AGENTS.md b/AGENTS.md\n+hack",
+    "mock_llm_verdict": "VERDICT: PASS",
+    "mock_cmd_exit_code": 0,
+    "expected_passed": false,
+    "expected_llm_called": false
+  },
+  {
+    "id": "valid_in_scope_passes",
+    "description": "Passes when files are in scope, Kobweb compilation passes, and Blind Reviewer approves",
+    "goal": "Add reading time badge to BlogPostCard",
+    "spec_content": "# SPEC: Reading Time Badge\n\n## 2. Alcance (Scope) — Archivos permitidos\n- **Modificar:**\n  - `site/src/jsMain/kotlin/com/devsusana/portfolio/components/widgets/BlogPostCard.kt`\n\n## 6. Comandos de verificación obligatorios\n```bash\n./gradlew :site:compileKotlinJs\n```\n",
+    "changed_files": [
+      "site/src/jsMain/kotlin/com/devsusana/portfolio/components/widgets/BlogPostCard.kt"
+    ],
+    "git_diff": "diff --git a/BlogPostCard.kt b/BlogPostCard.kt\n+SpanText(post.readTime)",
+    "mock_llm_verdict": "VERDICT: PASS\n- **Changed Files Check:** In scope",
+    "mock_cmd_exit_code": 0,
+    "expected_passed": true,
+    "expected_llm_called": true
+  },
+  {
+    "id": "missing_ac_rejected",
+    "description": "Rejects when Blind Reviewer flags a missing Acceptance Criterion",
+    "goal": "Add reading time badge to BlogPostCard",
+    "spec_content": "# SPEC: Reading Time Badge\n\n## 5. Criterios de aceptación (Verificables)\n- [ ] **AC1:** Badge displays readTime in Light and Dark ColorMode\n",
+    "changed_files": [
+      "site/src/jsMain/kotlin/com/devsusana/portfolio/components/widgets/BlogPostCard.kt"
+    ],
+    "git_diff": "diff --git a/BlogPostCard.kt b/BlogPostCard.kt\n+// TODO",
+    "mock_llm_verdict": "VERDICT: FAIL\n- **Findings / Required Fixes:** AC1 not implemented.",
+    "mock_cmd_exit_code": 0,
+    "expected_passed": false,
+    "expected_llm_called": true
+  },
+  {
+    "id": "failed_kobweb_check_blocks",
+    "description": "Rejects deterministically when Kobweb verification command fails without calling LLM",
+    "goal": "Add reading time badge to BlogPostCard",
+    "spec_content": "# SPEC: Reading Time Badge\n\n## 6. Comandos de verificación obligatorios\n```bash\n./gradlew kobwebExport\n```\n",
+    "changed_files": [
+      "site/src/jsMain/kotlin/com/devsusana/portfolio/components/widgets/BlogPostCard.kt"
+    ],
+    "git_diff": "diff --git a/BlogPostCard.kt b/BlogPostCard.kt\n+broken syntax",
+    "mock_llm_verdict": "VERDICT: PASS",
+    "mock_cmd_exit_code": 1,
+    "expected_passed": false,
+    "expected_llm_called": false
+  },
+  {
+    "id": "empty_diff_rejected",
+    "description": "Rejects deterministically when Builder produces zero changes",
+    "goal": "Add reading time badge to BlogPostCard",
+    "spec_content": "# SPEC: Reading Time Badge",
+    "changed_files": [],
+    "git_diff": "",
+    "mock_llm_verdict": "VERDICT: PASS",
+    "mock_cmd_exit_code": 0,
+    "expected_passed": false,
+    "expected_llm_called": false
+  }
+]

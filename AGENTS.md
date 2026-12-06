@@ -272,3 +272,21 @@ Mirroring the local audit pipeline used in `HomeTutorPro`, this project includes
    ```bash
    python3 agents_web/skills/web_agent_orchestrator.py
    ```
+
+---
+
+## 9. Autonomous Spec-Driven Agentic Loop (`agents_web/`, `.agents/`, `specs/`)
+
+Mirroring `HomeTutorPro/agents_dev`, this project includes a model-agnostic Spec-Driven Development engine supporting interactive planning (`plan`), surgical ReAct implementation with Kobweb self-healing and independent `BlindReviewer` verification (`run`), worktree orchestration (`orchestrate`), parallel `swarm`, and an MCP stdio server (`agents_web/mcp_server.py`).
+
+* **Roles & Discovery Skill:** `.agents/roles/builder.md`, `.agents/roles/reviewer.md`, and `.agents/skills/discovery/SKILL.md`.
+* **Specs Contract Template:** `specs/_TEMPLATE.md`.
+* **Developer Setup & CLI Commands:** See [agents_web/README.md](agents_web/README.md).
+
+```bash
+python3 -m agents_web plan "Add reading time badge to BlogPostCard"
+python3 -m agents_web run --spec specs/reading_time_badge.md
+python3 -m agents_web review
+python3 agents_web/evals/eval_harness.py
+python3 -m unittest discover -s agents_web/tests
+```
