@@ -1,0 +1,16 @@
+{
+  "name": "devsusana-portfolio",
+  "persona": "Senior Kotlin/Kobweb Web Engineer",
+  "build_cmd": "./gradlew kobwebExport",
+  "test_cmd": "",
+  "jit_rules": {
+    "components/": [".agents/rules/ui_kobweb.md"],
+    "pages/": [".agents/rules/ui_kobweb.md", ".agents/rules/profile_context.md"],
+    "styles/": [".agents/rules/ui_kobweb.md"],
+    "data/": [".agents/rules/profile_context.md"],
+    "markdown/": [".agents/rules/blog_markdown.md", ".agents/rules/profile_context.md"],
+    "firebase": [".agents/rules/build_deploy.md"]
+  },
+  "default_rules": [".agents/rules/ui_kobweb.md"],
+  "worktree_base_branch": "develop"
+}
