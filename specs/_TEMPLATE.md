@@ -26,11 +26,10 @@ Descripción clara en 2-3 líneas del problema que resuelve y del comportamiento
 ## 5. Criterios de aceptación (Verificables)
 - [ ] **AC1:** Dado [contexto], cuando [acción], entonces [resultado observable].
 - [ ] **AC2:** Dado [caso límite, ej. móvil 360px o Dark Mode], cuando [acción], entonces [resultado observable].
-- [ ] **AC3:** Build estático (`./gradlew kobwebExport`) y auditorías locales (`web_agent_orchestrator.py`) pasan sin errores.
+- [ ] **AC3:** Build estático (`./gradlew kobwebExport`) pasa sin errores.
 
 ## 6. Comandos de verificación obligatorios
 ```bash
 ./gradlew :site:compileKotlinJs
 ./gradlew kobwebExport
-python3 agents_web/skills/web_agent_orchestrator.py
 ```

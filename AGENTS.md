@@ -34,5 +34,4 @@ Load ONLY the rule file(s) relevant to the task:
 | Blog & Markdown Posts | [.agents/rules/blog_markdown.md](.agents/rules/blog_markdown.md) |
 | Build, Flatten & Firebase Deploy | [.agents/rules/build_deploy.md](.agents/rules/build_deploy.md) |
 
-* **AI Factory Contract:** [.agents/factory.json](.agents/factory.json)
-* **Local Web Audit Skills (`agents_web/`):** See [agents_web/README.md](agents_web/README.md).
+* **AI Factory Contract:** [.agents/factory.json](.agents/factory.json) (executed externally via `ai-factory`).

@@ -17,6 +17,7 @@ __pycache__/
 *$py.class
 agents_web/.venv/
 agents_web/config.py
+.agents/.telemetry/
 
 # Internal / Reference drafts
 PONENCIA_*.md
