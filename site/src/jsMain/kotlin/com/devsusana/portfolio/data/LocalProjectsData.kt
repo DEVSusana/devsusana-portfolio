@@ -58,5 +58,45 @@ object LocalProjectsData {
         )
     )
 
-    val allProjects: List<Project> = listOf(homeTutorPro)
+    val aiFactory = Project(
+        id = "ai-factory",
+        title = "AI Factory",
+        subtitle = "Decoupled, Model-Agnostic Spec-Driven AI Engineering Platform",
+        description = "Python CLI and MCP server for Spec-Driven Development across Android, Kotlin/Kobweb Web, and multi-vertical repositories with parallel git worktrees, blind PR reviews, deterministic evals, and FinOps cost tracking.",
+        longDescription = """
+            AI Factory decouples agentic engineering workflows from any single IDE or LLM provider.
+            Each repository defines a lightweight .agents/factory.json contract with build/test commands
+            and Just-in-Time rules, enabling isolated worktree execution, automated GitHub PR reviews,
+            deterministic BlindReviewer evals, and strict FinOps budget caps.
+        """.trimIndent(),
+        iconPath = "",
+        bannerPath = "",
+        screenshots = emptyList(),
+        tags = listOf(
+            "Python",
+            "Spec-Driven Development",
+            "MCP (JSON-RPC)",
+            "Git Worktrees",
+            "Deterministic Evals",
+            "FinOps Telemetry",
+            "GitHub Actions"
+        ),
+        githubUrl = "https://github.com/DEVSusana",
+        playStoreUrl = null,
+        isFeatured = true,
+        architectureHighlights = listOf(
+            "Repository Contract (.agents/factory.json): Decouples stack rules, personas, and deterministic build/test gates from the orchestrator.",
+            "Parallel Swarm Orchestration: Executes disjoint specs concurrently in isolated git worktrees with file-scope overlap protection.",
+            "Stdio JSON-RPC 2.0 MCP Server: Exposes repository rules, preflight dry-runs, and audit tools directly to IDE agents.",
+            "FinOps & Deterministic Evals: Tracks per-run token cost in a JSONL ledger and validates reviewer accuracy before spending on LLM calls."
+        ),
+        keyFeatures = listOf(
+            "Zero-cost dry-run preflight inspecting JIT rules, scope, and token budgets.",
+            "Automated CI Pull Request reviews via GitHub Actions.",
+            "Interactive spec interview and blueprint decomposition into disjoint specs.",
+            "Environment doctor and automated cleanup for orphaned git worktrees."
+        )
+    )
+
+    val allProjects: List<Project> = listOf(homeTutorPro, aiFactory)
 }

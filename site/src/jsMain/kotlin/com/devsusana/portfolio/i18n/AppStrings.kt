@@ -93,7 +93,7 @@ data class AppStrings(
 )
 
 val EnglishStrings = AppStrings(
-    navRole = "Mobile & Agentic Systems Engineer",
+    navRole = "Software & Agentic Systems Engineer",
     navHome = "Home",
     navHomeTutorPro = "HomeTutorPro",
     navAgentic = "Agentic CI",
@@ -103,9 +103,9 @@ val EnglishStrings = AppStrings(
     languageToggleTooltip = "Cambiar a Español",
 
     heroTitle = "Susana Córdoba",
-    heroTagline = "Senior Mobile Engineer & Tech Lead · Babel · Agentic Workflows & Edge AI",
+    heroTagline = "Senior Software Engineer & Tech Lead · Babel (Santander) · AI Engineering Workflows",
     heroLocation = "Sevilla / Jerez de la Frontera / Remote · Spain",
-    heroSubtitle = "7+ years building mobile apps in production (currently at Babel, previously at NTT Data, Devoteam, and Qaroní). I work across Kotlin, Jetpack Compose, and KMP—keeping domain logic clean, building offline-first systems, and writing my own agentic tooling to catch architectural slips before code review.",
+    heroSubtitle = "7+ years building, modernizing, and scaling production software in demanding environments, including large-scale banking platforms (Santander, CaixaBankNow) and consumer products. Rooted in the Kotlin ecosystem (Android, KMP, Kobweb Web), I focus on clean architecture, legacy recovery, and building model-agnostic agentic tooling (AI Factory) to enforce quality before code review.",
     heroCtaHomeTutor = "See HomeTutorPro",
     heroCtaAgentic = "How I use AI in CI",
 
@@ -144,9 +144,9 @@ val EnglishStrings = AppStrings(
     ),
     htpCtaGithub = "Source on GitHub ->",
 
-    agenticEyebrow = "Systems & Tooling · agents_dev/",
-    agenticTitle = "Agentic harness, parallel worktrees & verification loop",
-    agenticSubtitle = "What started as 5 review scripts evolved into a full local engineering harness: read-only subagents to keep context clean, parallel git worktrees, a local MCP server, and deterministic evals. The compiler and tests always have the final say.",
+    agenticEyebrow = "Systems & Tooling · AI Factory",
+    agenticTitle = "AI Factory: Spec-driven harness, parallel worktrees & verification loop",
+    agenticSubtitle = "What started as 5 review scripts evolved into AI Factory—a decoupled, model-agnostic engineering harness in Python for Android, Kotlin/Kobweb Web, and multi-vertical repos: read-only subagents, parallel git worktrees, a local MCP server, FinOps cost caps, and deterministic evals. The compiler and tests always have the final say.",
     agenticPipelineTitle = "Subagents -> Worktrees -> MCP -> Gradle & Evals",
     agenticStages = listOf(
         AgentPipelineStage(
@@ -188,16 +188,17 @@ val EnglishStrings = AppStrings(
     expCapabilitiesTitle = "Tools I use daily",
     expMilestones = listOf(
         MilestoneStrings(
-            role = "Software Engineer Mobile II",
-            company = "Babel (Sevilla, Spain)",
+            role = "Android Tech Lead | Senior Software Engineer",
+            company = "Babel (Santander · Sevilla, Spain)",
             period = "2026 - Present",
-            summary = "",
+            summary = "Android Tech Lead on a large-scale banking project for Santander, driving technical direction, architecture quality, and delivery reliability.",
             highlights = listOf(
-                "Building native Android features in Kotlin and Jetpack Compose.",
-                "Working with product and QA on app performance and release stability.",
-                "Writing unit tests and reviewing PRs with the team."
+                "Lead technical and architectural decisions for Android applications built with Kotlin, Jetpack Compose, and Clean Architecture.",
+                "Define engineering standards, guide code reviews, and mentor developers to maintain high code quality and long-term maintainability.",
+                "Collaborate closely with product, backend, QA, and design teams to align technical solutions with business goals and optimize app performance.",
+                "Promote automated testing, CI/CD best practices, and modern engineering workflows in a high-demand banking environment."
             ),
-            technologies = listOf("Kotlin", "Jetpack Compose", "Clean Architecture", "Testing", "Coroutines")
+            technologies = listOf("Kotlin", "Jetpack Compose", "Clean Architecture", "Tech Leadership", "Banking Apps", "CI/CD")
         ),
         MilestoneStrings(
             role = "Senior Android Engineer / Tech Lead",
@@ -252,6 +253,14 @@ val EnglishStrings = AppStrings(
     blogSubtitle = "Engineering notes on agentic harnesses, subagents, evals, on-device LLMs, and keeping mobile architectures clean.",
     blogReadArticle = "Read ->",
     blogPosts = listOf(
+        BlogPostStrings(
+            title = "Composite ViewModels: Using Delegation to Kill the God ViewModel in Jetpack Compose",
+            description = "How I split a 966-line student detail screen into a thin ViewModel orchestrator and three @ViewModelScoped delegates without breaking UDF—plus a real Room Flow race condition I hit along the way.",
+            date = "2026-12-15",
+            readingTime = "9 min read",
+            tags = listOf("Android", "Jetpack Compose", "MVVM", "Clean Architecture", "Hilt", "Kotlin"),
+            slug = "composite-viewmodels-delegation-jetpack-compose"
+        ),
         BlogPostStrings(
             title = "Scaling Our Android Agentic Loop: Read-Only Subagents, Parallel Worktrees, MCP & When a Blind Reviewer Isn't Worth It",
             description = "How agents_dev/ evolved beyond a single ReAct loop: read-only subagents to keep context clean, parallel git worktrees with scope overlap checks, a local MCP server, deterministic evals, and why running Blind Reviewers on expensive models rarely pays off.",
@@ -330,7 +339,7 @@ val EnglishStrings = AppStrings(
 )
 
 val SpanishStrings = AppStrings(
-    navRole = "Mobile & Agentic Systems Engineer",
+    navRole = "Software & Agentic Systems Engineer",
     navHome = "Inicio",
     navHomeTutorPro = "HomeTutorPro",
     navAgentic = "Harness y CI",
@@ -340,9 +349,9 @@ val SpanishStrings = AppStrings(
     languageToggleTooltip = "Switch to English",
 
     heroTitle = "Susana Córdoba",
-    heroTagline = "Senior Mobile Engineer & Tech Lead · Babel · Flujos Agénticos y Edge AI",
+    heroTagline = "Senior Software Engineer & Tech Lead · Babel (Santander) · Flujos de Ingeniería con IA",
     heroLocation = "Sevilla / Jerez de la Frontera / Remoto · España",
-    heroSubtitle = "Llevo más de 7 años haciendo apps móviles en producción (ahora en Babel, antes en NTT Data, Devoteam y Qaroní). Trabajo con Kotlin, Jetpack Compose y KMP, cuidando que el dominio no se mezcle con el SDK, montando sistemas offline-first y creando mis propias herramientas con IA para cazar fallos de arquitectura antes de llegar a PR.",
+    heroSubtitle = "Más de 7 años construyendo, modernizando y escalando software en producción en entornos exigentes como banca (Santander, CaixaBankNow) y producto. Con base en el ecosistema Kotlin (Android, KMP, Web con Kobweb), me enfoco en arquitectura limpia, recuperación de sistemas legacy y tooling agéntico propio (AI Factory) para asegurar la calidad antes de llegar a PR.",
     heroCtaHomeTutor = "Ver HomeTutorPro",
     heroCtaAgentic = "Cómo uso IA en CI",
 
@@ -381,9 +390,9 @@ val SpanishStrings = AppStrings(
     ),
     htpCtaGithub = "Código en GitHub ->",
 
-    agenticEyebrow = "Sistemas y Tooling · agents_dev/",
-    agenticTitle = "Harness agéntico, worktrees en paralelo y verificación",
-    agenticSubtitle = "Lo que empezó como 5 scripts de revisión acabó siendo un harness completo en local: subagentes read-only para no ensuciar el contexto, git worktrees en paralelo, servidor MCP propio y evals deterministas. Al final siempre mandan el compilador y los tests.",
+    agenticEyebrow = "Sistemas y Tooling · AI Factory",
+    agenticTitle = "AI Factory: Harness spec-driven, worktrees en paralelo y verificación",
+    agenticSubtitle = "Lo que empezó como 5 scripts de revisión acabó siendo AI Factory: un harness de ingeniería en Python desacoplado y model-agnostic para repos Android, Kotlin/Kobweb Web y multivertical, con subagentes read-only, git worktrees en paralelo, servidor MCP propio, control FinOps y evals deterministas. Al final siempre mandan el compilador y los tests.",
     agenticPipelineTitle = "Subagents -> Worktrees -> MCP -> Gradle y Evals",
     agenticStages = listOf(
         AgentPipelineStage(
@@ -425,16 +434,17 @@ val SpanishStrings = AppStrings(
     expCapabilitiesTitle = "Con lo que trabajo a diario",
     expMilestones = listOf(
         MilestoneStrings(
-            role = "Software Engineer Mobile II",
-            company = "Babel (Sevilla, España)",
+            role = "Android Tech Lead | Senior Software Engineer",
+            company = "Babel (Santander · Sevilla, España)",
             period = "2026 - Actualidad",
-            summary = "",
+            summary = "Tech Lead Android en un proyecto bancario de gran escala para Santander, liderando la dirección técnica, la calidad arquitectónica y la fiabilidad de las entregas.",
             highlights = listOf(
-                "Desarrollo de funcionalidades nativas en Android con Kotlin y Jetpack Compose.",
-                "Trabajo codo con codo con producto y QA para cuidar rendimiento y estabilidad.",
-                "Tests unitarios, code reviews y control de calidad con el equipo."
+                "Liderazgo técnico y toma de decisiones de arquitectura en aplicaciones Android con Kotlin, Jetpack Compose y Clean Architecture.",
+                "Definición de estándares de ingeniería, revisión de código y mentoría al equipo para asegurar calidad y mantenibilidad a largo plazo.",
+                "Colaboración estrecha con producto, backend, QA y diseño para alinear soluciones técnicas con negocio y optimizar el rendimiento.",
+                "Impulso de testing automatizado, buenas prácticas de CI/CD y flujos modernos de ingeniería en un entorno bancario exigente."
             ),
-            technologies = listOf("Kotlin", "Jetpack Compose", "Clean Architecture", "Testing", "Coroutines")
+            technologies = listOf("Kotlin", "Jetpack Compose", "Clean Architecture", "Tech Leadership", "Banking Apps", "CI/CD")
         ),
         MilestoneStrings(
             role = "Senior Android Engineer / Tech Lead",
@@ -489,6 +499,14 @@ val SpanishStrings = AppStrings(
     blogSubtitle = "Notas técnicas sobre harnesses agénticos, subagentes, evals, LLMs en dispositivo y arquitectura móvil limpia.",
     blogReadArticle = "Leer ->",
     blogPosts = listOf(
+        BlogPostStrings(
+            title = "Composite ViewModels: usar Delegation para no acabar con un God ViewModel en Jetpack Compose",
+            description = "Cómo dividí una pantalla de detalle de casi 1.000 líneas en un ViewModel orquestador y tres delegados @ViewModelScoped sin romper UDF, y la race condition real con Room que me comí por el camino.",
+            date = "2026-12-15",
+            readingTime = "9 min de lectura",
+            tags = listOf("Android", "Jetpack Compose", "MVVM", "Clean Architecture", "Hilt", "Kotlin"),
+            slug = "es/composite-viewmodels-delegation-jetpack-compose"
+        ),
         BlogPostStrings(
             title = "Escalando Nuestro Bucle Agéntico en Android: Subagentes Read-Only, Worktrees en Paralelo, MCP y Cuándo NO Compensa un Blind Reviewer",
             description = "Cómo evolucionó agents_dev/ más allá de un único bucle ReAct: subagentes read-only para no ensuciar el contexto, git worktrees en paralelo sin solapamientos, servidor MCP local, evals deterministas y por qué un Blind Reviewer con modelos caros no compensa.",

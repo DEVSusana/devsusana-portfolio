@@ -7,21 +7,22 @@ import com.devsusana.portfolio.models.Experience
  */
 object ExperienceData {
     val careerSummary = """
-        Senior Android Engineer and Tech Lead with 7+ years of experience building and maintaining
-        mobile applications in banking and consumer products. Focused on Kotlin, Jetpack Compose,
-        strict layer isolation, legacy recovery, and deterministic CI checks.
+        Senior Software Engineer and Android Tech Lead with 7+ years of experience building,
+        modernizing, and scaling production software in banking (Santander, CaixaBankNow) and
+        consumer products. Focused on the Kotlin ecosystem (Mobile, KMP, Web), clean architecture,
+        legacy recovery, and spec-driven AI engineering workflows.
     """.trimIndent()
 
     val skillsList = listOf(
-        "Android SDK & Kotlin",
+        "Kotlin (Android, KMP & Web)",
+        "Software & Clean Architecture",
+        "Technical Leadership",
         "Jetpack Compose & Material 3",
-        "Clean Architecture & MVVM",
-        "Kotlin Multiplatform (KMP)",
-        "Kotlin Coroutines & Flow",
-        "Dependency Injection (Hilt)",
+        "Legacy System Modernization",
+        "Python & MCP Servers",
+        "Agentic AI Workflows & Evals",
+        "Kotlin/JS & Kobweb Web",
         "Room DB & Offline-First",
-        "Legacy Codebase Modernization",
-        "Agentic AI & LLMs (Gemini API)",
         "Unit & Instrumented Testing",
         "CI/CD (Jenkins, GitHub Actions)",
         "iOS (Swift)",
@@ -30,16 +31,17 @@ object ExperienceData {
 
     val milestones = listOf(
         Experience(
-            role = "Software Engineer Mobile II",
-            company = "Babel (Sevilla, España)",
+            role = "Android Tech Lead | Senior Software Engineer",
+            company = "Babel (Santander · Sevilla, España)",
             period = "2026 - Present",
-            summary = "Developing native Android applications using Kotlin and Jetpack Compose following Clean Architecture principles.",
+            summary = "Android Tech Lead on a large-scale banking project for Santander, driving technical direction, architecture quality, and delivery reliability.",
             highlights = listOf(
-                "Develop Android applications using Kotlin and Jetpack Compose, following Clean Architecture principles.",
-                "Collaborate with cross-functional teams to deliver high-quality features and optimize performance.",
-                "Ensure code quality through testing, code reviews, and best development practices."
+                "Lead technical and architectural decisions for Android applications built with Kotlin, Jetpack Compose, and Clean Architecture.",
+                "Define engineering standards, guide code reviews, and mentor developers to maintain high code quality and long-term maintainability.",
+                "Collaborate closely with product, backend, QA, and design teams to align technical solutions with business goals and optimize app performance.",
+                "Promote automated testing, CI/CD best practices, and modern engineering workflows in a high-demand banking environment."
             ),
-            technologies = listOf("Kotlin", "Jetpack Compose", "Clean Architecture", "Testing", "Coroutines")
+            technologies = listOf("Kotlin", "Jetpack Compose", "Clean Architecture", "Tech Leadership", "Banking Apps", "CI/CD")
         ),
         Experience(
             role = "Senior Android Engineer / Tech Lead",

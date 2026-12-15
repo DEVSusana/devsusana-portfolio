@@ -21,7 +21,7 @@ Este backlog clasifica los temas potenciales según su **impacto técnico real, 
 | # | Título del Artículo | Componentes / Archivos Clave | Estado |
 |---|---------------------|------------------------------|--------|
 | **1** | **El Motor de Agenda y Recurrencia: Cómo Modelar Calendarios Infinitos sin Saturar SQLite (Patrón Delta-Exception)** | `Schedule.kt`, `ScheduleException.kt`, `GenerateCalendarOccurrencesUseCase.kt`, `CheckScheduleConflictUseCase.kt` | ✅ **Publicado (2026-11-18)** |
-| **2** | **"Composite ViewModels": El Patrón Delegation para Erradicar el "God ViewModel" en Jetpack Compose** | `presentation/student_detail/delegates/` (`IStudentFinanceDelegate`, `StudentScheduleDelegate`, `StudentResourceDelegate`) | ⏳ Pendiente |
+| **2** | **"Composite ViewModels": El Patrón Delegation para Erradicar el "God ViewModel" en Jetpack Compose** | `presentation/student_detail/delegates/` (`IStudentFinanceDelegate`, `StudentScheduleDelegate`, `StudentResourceDelegate`) | ✅ **Publicado (2026-12-15)** |
 | **3** | **Diseño de un Motor de Sincronización Offline-First (Room + Firestore) y por qué Pausarlo por Costes** | `data/sync/` (`DataSynchronizer.kt`, `ConflictResolver.kt`, `SyncScheduler.kt`, `Collator`) | ⏳ Pendiente |
 | **4** | **Migraciones de Room a Prueba de Bombas: Reconstrucción Transaccional de Tablas SQLite sin Pérdida de Datos** | `data/local/migrations/DatabaseMigrations.kt` (`PRAGMA table_info`, `ALTER TABLE RENAME`, reconstrucción tipada) | ⏳ Pendiente |
 
@@ -70,7 +70,8 @@ Este backlog clasifica los temas potenciales según su **impacto técnico real, 
 
 ## 📈 Histórico de Artículos Ya Publicados en la Web
 
-1. `scaling-agentic-loop-subagents-swarm-evals`: Escalando el Bucle Agéntico: Subagentes Read-Only, Worktrees en Paralelo, MCP, Evals y Trade-offs del Blind Reviewer (2026-12-01).
+1. `composite-viewmodels-delegation-jetpack-compose`: Composite ViewModels: usar Delegation para no acabar con un God ViewModel en Jetpack Compose (2026-12-15).
+2. `scaling-agentic-loop-subagents-swarm-evals`: Escalando el Bucle Agéntico: Subagentes Read-Only, Worktrees en Paralelo, MCP, Evals y Trade-offs del Blind Reviewer (2026-12-01).
 2. `recurring-schedules-delta-exception-sqlite`: Calendarios Recurrentes Infinitos sin Saturar SQLite: El Patrón Delta-Exception (2026-11-18).
 3. `shift-left-agentic-quality-ci-git-hooks`: Calidad Agéntica Shift-Left en CI y Git Hooks.
 2. `autonomous-agentic-loop-android-gradle`: Bucle ReAct con Auto-Sanación de Gradle para Android.
