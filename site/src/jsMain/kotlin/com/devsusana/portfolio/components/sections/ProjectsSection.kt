@@ -43,6 +43,7 @@ fun ProjectsSection(modifier: Modifier = Modifier) {
         modifier = modifier
             .fillMaxWidth()
             .id("hometutorpro")
+            .classNames("editorial-reveal")
             .styleModifier { property("scroll-margin-top", "5rem") }
             .padding(topBottom = 3.5.cssRem)
             .borderBottom(1.px, LineStyle.Solid, SitePalette.surfaceBorder(colorMode)),
@@ -271,6 +272,7 @@ fun ProjectsSection(modifier: Modifier = Modifier) {
                                     alt = caption,
                                     modifier = Modifier
                                         .fillMaxWidth()
+                                        .classNames("editorial-thumb")
                                         .borderRadius(6.px)
                                         .border(1.px, LineStyle.Solid, SitePalette.surfaceBorder(colorMode))
                                 )
@@ -297,6 +299,7 @@ fun ProjectsSection(modifier: Modifier = Modifier) {
                             path = url,
                             variant = UndecoratedLinkVariant.then(UncoloredLinkVariant),
                             modifier = Modifier
+                                .classNames("editorial-btn")
                                 .backgroundColor(SitePalette.background(colorMode))
                                 .border(1.px, LineStyle.Solid, SitePalette.primaryAction(colorMode))
                                 .borderRadius(6.px)

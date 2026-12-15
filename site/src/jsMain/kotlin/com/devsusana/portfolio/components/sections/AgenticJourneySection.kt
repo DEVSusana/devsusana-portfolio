@@ -41,6 +41,7 @@ fun AgenticJourneySection(modifier: Modifier = Modifier) {
         modifier = modifier
             .fillMaxWidth()
             .id("agentic")
+            .classNames("editorial-reveal")
             .styleModifier { property("scroll-margin-top", "5rem") }
             .padding(topBottom = 3.5.cssRem)
             .borderBottom(1.px, LineStyle.Solid, SitePalette.surfaceBorder(colorMode)),
@@ -166,16 +167,17 @@ fun AgenticJourneySection(modifier: Modifier = Modifier) {
                             property("gap", "0.5rem")
                         }
                 ) {
-                    TechBadge("AGENTS.md")
-                    TechBadge("Subagents & Worktrees")
-                    TechBadge("MCP & Evals")
-                    TechBadge("Gradle Self-Healing")
+                    strings.agenticBadges.forEach { badge ->
+                        TechBadge(badge)
+                    }
                 }
 
                 Link(
                     path = "/posts/${strings.agenticBlogSlug}",
                     variant = UndecoratedLinkVariant.then(UncoloredLinkVariant),
-                    modifier = Modifier.padding(top = 0.25.cssRem)
+                    modifier = Modifier
+                        .padding(top = 0.25.cssRem)
+                        .classNames("editorial-link-arrow")
                 ) {
                     SpanText(
                         text = strings.agenticBlogLink,
@@ -200,6 +202,7 @@ private fun PipelineStageRow(
 ) {
     val rowModifier = Modifier
         .fillMaxWidth()
+        .classNames("editorial-stage-row")
         .padding(leftRight = 1.25.cssRem, topBottom = 1.cssRem)
         .let { base ->
             if (!isLast) base.borderBottom(1.px, LineStyle.Solid, SitePalette.surfaceBorder(colorMode))

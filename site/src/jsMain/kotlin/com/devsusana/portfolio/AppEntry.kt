@@ -59,7 +59,9 @@ fun AppEntry(content: @Composable () -> Unit) {
         val colorMode = ColorMode.current
         LaunchedEffect(colorMode) {
             colorMode.saveToLocalStorage(COLOR_MODE_KEY)
-            val bgHex = if (colorMode == ColorMode.DARK) "#111113" else "#FAFAF9"
+            val isDark = colorMode == ColorMode.DARK
+            val bgHex = if (isDark) "#111113" else "#FAFAF9"
+            document.documentElement?.setAttribute("data-theme", if (isDark) "dark" else "light")
             document.documentElement?.setAttribute("style", "background-color: $bgHex;")
             document.body?.style?.backgroundColor = bgHex
             document.getElementById("pre-dark-mask")?.remove()

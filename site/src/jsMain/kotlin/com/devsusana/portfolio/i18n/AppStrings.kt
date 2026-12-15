@@ -72,6 +72,7 @@ data class AppStrings(
     val agenticSnippetTitle: String,
     val agenticPhilosophyTitle: String,
     val agenticPhilosophyText: String,
+    val agenticBadges: List<String>,
     val agenticBlogLink: String,
     val agenticBlogSlug: String,
 
@@ -96,7 +97,7 @@ val EnglishStrings = AppStrings(
     navRole = "Software & Agentic Systems Engineer",
     navHome = "Home",
     navHomeTutorPro = "HomeTutorPro",
-    navAgentic = "Agentic CI",
+    navAgentic = "AI & CI",
     navExperience = "Experience",
     navBlog = "Blog",
     languageToggleLabel = "ES",
@@ -180,6 +181,7 @@ val EnglishStrings = AppStrings(
     agenticSnippetTitle = "agents_dev/orchestrator.py",
     agenticPhilosophyTitle = "The compiler and tests always win",
     agenticPhilosophyText = "The rules live in AGENTS.md right next to the code. If the Gemini free tier returns HTTP 429, the script backs off with jitter or falls back locally so I'm never blocked waiting on an API.",
+    agenticBadges = listOf("AGENTS.md", "Subagents & Worktrees", "MCP & Evals", "Gradle Self-Healing"),
     agenticBlogLink = "Read how I scaled this harness ->",
     agenticBlogSlug = "scaling-agentic-loop-subagents-swarm-evals",
 
@@ -342,7 +344,7 @@ val SpanishStrings = AppStrings(
     navRole = "Software & Agentic Systems Engineer",
     navHome = "Inicio",
     navHomeTutorPro = "HomeTutorPro",
-    navAgentic = "Harness y CI",
+    navAgentic = "AI & CI",
     navExperience = "Experiencia",
     navBlog = "Blog",
     languageToggleLabel = "EN",
@@ -390,35 +392,35 @@ val SpanishStrings = AppStrings(
     ),
     htpCtaGithub = "Código en GitHub ->",
 
-    agenticEyebrow = "Sistemas y Tooling · AI Factory",
+    agenticEyebrow = "Sistemas y Herramientas · AI Factory",
     agenticTitle = "AI Factory: Harness spec-driven, worktrees en paralelo y verificación",
-    agenticSubtitle = "Lo que empezó como 5 scripts de revisión acabó siendo AI Factory: un harness de ingeniería en Python desacoplado y model-agnostic para repos Android, Kotlin/Kobweb Web y multivertical, con subagentes read-only, git worktrees en paralelo, servidor MCP propio, control FinOps y evals deterministas. Al final siempre mandan el compilador y los tests.",
-    agenticPipelineTitle = "Subagents -> Worktrees -> MCP -> Gradle y Evals",
+    agenticSubtitle = "Lo que empezó como 5 scripts de revisión acabó siendo AI Factory: un harness de ingeniería en Python desacoplado y agnóstico al modelo para repos Android, Kotlin/Kobweb Web y multivertical, con subagentes de solo lectura, git worktrees en paralelo, servidor MCP propio, control FinOps y evals deterministas. Al final siempre mandan el compilador y los tests.",
+    agenticPipelineTitle = "Subagentes -> Worktrees -> MCP -> Gradle y Evals",
     agenticStages = listOf(
         AgentPipelineStage(
-            name = "Subagentes Read-Only",
+            name = "Subagentes de solo lectura",
             input = "AGENTS.md + contexto aislado",
             validates = "Revisan arquitectura, OWASP y huecos de tests en contextos separados para no ahogar al agente principal con diffs ruidosos."
         ),
         AgentPipelineStage(
-            name = "Git Worktrees en Paralelo",
+            name = "Git Worktrees en paralelo",
             input = "ramas aisladas + control de solapamiento",
             validates = "Permiten ejecutar tareas en paralelo en worktrees distintos bloqueando conflictos de alcance antes de integrar."
         ),
         AgentPipelineStage(
-            name = "Servidor MCP Local",
+            name = "Servidor MCP local",
             input = "herramientas de repo y build",
             validates = "Expone reglas del proyecto, diffs y comprobaciones directamente a cualquier agente compatible sin parches en el prompt.",
             isSecurity = true
         ),
         AgentPipelineStage(
-            name = "Evals Deterministas y Gradle",
+            name = "Evals deterministas y Gradle",
             input = "compilador + JUnit + coste/ROI",
             validates = "Ejecuta compilación real, tests y control de coste: si un check determinista ya caza el fallo, no pago un modelo caro.",
             isVerification = true
         ),
         AgentPipelineStage(
-            name = "5 Guardrails Pre-Push",
+            name = "5 guardrails pre-push",
             input = "git diff + AST + límites de tamaño",
             validates = "Avisa si se cuela algún import del SDK en domain/, claves hardcodeadas, KDocs pendientes o ficheros de más de 300 líneas."
         )
@@ -426,6 +428,7 @@ val SpanishStrings = AppStrings(
     agenticSnippetTitle = "agents_dev/orchestrator.py",
     agenticPhilosophyTitle = "Al final mandan el compilador y los tests",
     agenticPhilosophyText = "Las reglas están en AGENTS.md junto al código. Si la API gratuita de Gemini devuelve HTTP 429, el script espera con backoff exponencial o tira de fallback local para no dejarme bloqueada.",
+    agenticBadges = listOf("AGENTS.md", "Subagentes y Worktrees", "MCP y Evals", "Auto-sanación Gradle"),
     agenticBlogLink = "Leer cómo escalé este harness ->",
     agenticBlogSlug = "es/scaling-agentic-loop-subagents-swarm-evals",
 

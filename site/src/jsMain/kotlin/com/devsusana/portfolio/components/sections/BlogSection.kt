@@ -39,6 +39,7 @@ fun BlogSection(modifier: Modifier = Modifier) {
         modifier = modifier
             .fillMaxWidth()
             .id("blog")
+            .classNames("editorial-reveal")
             .styleModifier { property("scroll-margin-top", "5rem") }
             .padding(topBottom = 3.5.cssRem)
             .borderBottom(1.px, LineStyle.Solid, SitePalette.surfaceBorder(colorMode)),
@@ -121,6 +122,7 @@ private fun BlogPostCard(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
+                .classNames("editorial-card")
                 .backgroundColor(SitePalette.surface(colorMode))
                 .borderRadius(8.px)
                 .border(1.px, LineStyle.Solid, SitePalette.surfaceBorder(colorMode))
@@ -214,6 +216,7 @@ private fun BlogPostCard(
                     SpanText(
                         text = readLabel,
                         modifier = Modifier
+                            .classNames("editorial-card-arrow")
                             .color(SitePalette.primaryAction(colorMode))
                             .fontMono()
                             .fontSize(0.82.cssRem)

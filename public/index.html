@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="silk-light" style="background-color: #FAFAF9;">
+<html lang="en" data-theme="light" class="silk-light has-reveal" style="background-color: #FAFAF9;">
  <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   <title>Susana Córdoba | Mobile &amp; Agentic Systems Engineer</title>
@@ -17,14 +17,148 @@ gtag('config', 'G-RWDK35L1YX');</script>
   <script>(function() {
   try {
     if (localStorage.getItem('devsusana:colorMode') === 'DARK') {
+      document.documentElement.setAttribute('data-theme', 'dark');
       document.documentElement.style.backgroundColor = '#111113';
       var s = document.createElement('style');
       s.id = 'pre-dark-mask';
       s.textContent = 'body{background-color:#111113!important;opacity:0;}';
       document.head.appendChild(s);
+    } else {
+      document.documentElement.setAttribute('data-theme', 'light');
     }
   } catch (e) {}
 })();</script>
+  <style>:root {
+  --ed-accent: #1D4ED8;
+  --ed-border-hover: #A1A1AA;
+  --ed-surface-hover: rgba(29, 78, 216, 0.04);
+  --ed-shadow-hover: 0 6px 20px -12px rgba(24, 24, 27, 0.18);
+  --ed-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-theme="dark"] {
+  --ed-accent: #60A5FA;
+  --ed-border-hover: #3F3F46;
+  --ed-surface-hover: rgba(96, 165, 250, 0.05);
+  --ed-shadow-hover: 0 8px 24px -14px rgba(0, 0, 0, 0.65);
+}
+@keyframes editorialFadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.editorial-fade-up {
+  animation: editorialFadeUp 380ms var(--ed-ease) both;
+}
+.editorial-delay-1 { animation-delay: 45ms; }
+.editorial-delay-2 { animation-delay: 90ms; }
+.editorial-delay-3 { animation-delay: 135ms; }
+.editorial-delay-4 { animation-delay: 180ms; }
+html.has-reveal .editorial-reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 420ms var(--ed-ease), transform 420ms var(--ed-ease);
+}
+html.has-reveal .editorial-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.editorial-nav-link {
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.editorial-nav-link:hover {
+  background-color: var(--ed-surface-hover);
+}
+.editorial-btn {
+  transition: transform 160ms var(--ed-ease), opacity 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+.editorial-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--ed-accent);
+  box-shadow: var(--ed-shadow-hover);
+}
+.editorial-btn:active {
+  transform: translateY(0);
+}
+.editorial-card {
+  transition: transform 180ms var(--ed-ease), border-color 180ms ease, box-shadow 180ms ease;
+}
+.editorial-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--ed-border-hover);
+  box-shadow: var(--ed-shadow-hover);
+}
+.editorial-card-arrow {
+  display: inline-block;
+  transition: transform 180ms var(--ed-ease);
+}
+.editorial-card:hover .editorial-card-arrow {
+  transform: translateX(3px);
+}
+.editorial-link-arrow {
+  display: inline-block;
+  transition: transform 160ms var(--ed-ease);
+}
+.editorial-link-arrow:hover {
+  transform: translateX(3px);
+}
+.editorial-milestone {
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+.editorial-milestone:hover {
+  border-color: var(--ed-border-hover);
+  box-shadow: var(--ed-shadow-hover);
+}
+.editorial-stage-row {
+  transition: background-color 160ms ease;
+}
+.editorial-stage-row:hover {
+  background-color: var(--ed-surface-hover);
+}
+.editorial-thumb {
+  transition: transform 200ms var(--ed-ease), border-color 200ms ease;
+}
+.editorial-thumb:hover {
+  transform: scale(1.02);
+  border-color: var(--ed-border-hover);
+}
+.article-reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--ed-accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 200;
+  pointer-events: none;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .editorial-fade-up,
+  html.has-reveal .editorial-reveal {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .editorial-btn,
+  .editorial-card,
+  .editorial-card-arrow,
+  .editorial-link-arrow,
+  .editorial-milestone,
+  .editorial-stage-row,
+  .editorial-thumb,
+  .editorial-nav-link {
+    transition: none !important;
+  }
+  .editorial-btn:hover,
+  .editorial-card:hover,
+  .editorial-card:hover .editorial-card-arrow,
+  .editorial-link-arrow:hover,
+  .editorial-thumb:hover {
+    transform: none !important;
+  }
+}</style>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
  </head>
  <body style="background-color: rgb(250, 250, 249);">
@@ -50,24 +184,24 @@ gtag('config', 'G-RWDK35L1YX');</script>
         </a>
         <div class="kobweb-row kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-center-vert" style="--kobweb-arrange-spaced-by: 0.85rem;">
          <a class="silk-link silk-link-undecorated silk-link-uncolored" style="cursor: pointer;" href="/#home">
-          <div class="kobweb-box kobweb-align-center" style="border-radius: 6px; background-color: rgba(29, 78, 216, 0.08); padding: 6px 10px;">
-           <span class="silk-span-text" style="color: rgb(29, 78, 216); font-size: 0.9rem; font-weight: 600;">Home</span>
+          <div class="editorial-nav-link kobweb-box kobweb-align-center" style="border-radius: 6px; background-color: rgba(29, 78, 216, 0.08); padding: 6px 10px; flex-shrink: 0;">
+           <span class="silk-span-text" style="color: rgb(29, 78, 216); font-size: 0.9rem; font-weight: 600; white-space: nowrap;">Home</span>
           </div>
          </a><a class="silk-link silk-link-undecorated silk-link-uncolored" style="cursor: pointer;" href="/#hometutorpro">
-          <div class="kobweb-box kobweb-align-center" style="border-radius: 6px; background-color: rgba(0, 0, 0, 0); padding: 6px 10px;">
-           <span class="silk-span-text" style="color: rgb(82, 82, 91); font-size: 0.9rem; font-weight: 500;">HomeTutorPro</span>
+          <div class="editorial-nav-link kobweb-box kobweb-align-center" style="border-radius: 6px; background-color: rgba(0, 0, 0, 0); padding: 6px 10px; flex-shrink: 0;">
+           <span class="silk-span-text" style="color: rgb(82, 82, 91); font-size: 0.9rem; font-weight: 500; white-space: nowrap;">HomeTutorPro</span>
           </div>
          </a><a class="silk-link silk-link-undecorated silk-link-uncolored" style="cursor: pointer;" href="/#agentic">
-          <div class="kobweb-box kobweb-align-center" style="border-radius: 6px; background-color: rgba(0, 0, 0, 0); padding: 6px 10px;">
-           <span class="silk-span-text" style="color: rgb(82, 82, 91); font-size: 0.9rem; font-weight: 500;">Agentic CI</span>
+          <div class="editorial-nav-link kobweb-box kobweb-align-center" style="border-radius: 6px; background-color: rgba(0, 0, 0, 0); padding: 6px 10px; flex-shrink: 0;">
+           <span class="silk-span-text" style="color: rgb(82, 82, 91); font-size: 0.9rem; font-weight: 500; white-space: nowrap;">AI &amp; CI</span>
           </div>
          </a><a class="silk-link silk-link-undecorated silk-link-uncolored" style="cursor: pointer;" href="/#experience">
-          <div class="kobweb-box kobweb-align-center" style="border-radius: 6px; background-color: rgba(0, 0, 0, 0); padding: 6px 10px;">
-           <span class="silk-span-text" style="color: rgb(82, 82, 91); font-size: 0.9rem; font-weight: 500;">Experience</span>
+          <div class="editorial-nav-link kobweb-box kobweb-align-center" style="border-radius: 6px; background-color: rgba(0, 0, 0, 0); padding: 6px 10px; flex-shrink: 0;">
+           <span class="silk-span-text" style="color: rgb(82, 82, 91); font-size: 0.9rem; font-weight: 500; white-space: nowrap;">Experience</span>
           </div>
          </a><a class="silk-link silk-link-undecorated silk-link-uncolored" style="cursor: pointer;" href="/#blog">
-          <div class="kobweb-box kobweb-align-center" style="border-radius: 6px; background-color: rgba(0, 0, 0, 0); padding: 6px 10px;">
-           <span class="silk-span-text" style="color: rgb(82, 82, 91); font-size: 0.9rem; font-weight: 500;">Blog</span>
+          <div class="editorial-nav-link kobweb-box kobweb-align-center" style="border-radius: 6px; background-color: rgba(0, 0, 0, 0); padding: 6px 10px; flex-shrink: 0;">
+           <span class="silk-span-text" style="color: rgb(82, 82, 91); font-size: 0.9rem; font-weight: 500; white-space: nowrap;">Blog</span>
           </div>
          </a>
          <div class="kobweb-row kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-center-vert" style="border-radius: 8px; border: 1px solid rgb(228, 228, 231); background-color: rgb(255, 255, 255); padding: 2px; --kobweb-arrange-spaced-by: 2px;">
@@ -92,7 +226,7 @@ gtag('config', 'G-RWDK35L1YX');</script>
      <div class="kobweb-box kobweb-align-top-start" style="width: 100%; max-width: 896px; padding: 2rem clamp(1rem, 3vw, 1.5rem) 3rem;">
       <div class="kobweb-col kobweb-arrange-top kobweb-align-start" style="width: 100%;">
        <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; padding: 2rem 0px 3.5rem; border-bottom: 1px solid rgb(228, 228, 231); --kobweb-arrange-spaced-by: 1.5rem;" id="home">
-        <div class="kobweb-row kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-center-vert" style="flex-wrap: wrap; --kobweb-arrange-spaced-by: 1rem;">
+        <div class="editorial-fade-up kobweb-row kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-center-vert" style="flex-wrap: wrap; --kobweb-arrange-spaced-by: 1rem;">
          <div class="kobweb-box kobweb-align-center" style="width: 64px; height: 64px; border-radius: 8px; background-color: rgb(255, 255, 255); border: 1px solid rgb(228, 228, 231); overflow: hidden;">
           <img style="width: 100%; height: 100%; object-fit: cover; display: block;" src="/images/profile.jpg" alt="Susana Córdoba">
          </div>
@@ -100,9 +234,9 @@ gtag('config', 'G-RWDK35L1YX');</script>
           <span class="silk-span-text" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.85rem; font-weight: 500;">Senior Software Engineer &amp; Tech Lead · Babel (Santander) · AI Engineering Workflows</span><span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.8rem;">Sevilla / Jerez de la Frontera / Remote · Spain</span>
          </div>
         </div>
-        <h1 style="text-align: left; margin: 0px; line-height: 1.2;"><span class="silk-span-text" style="color: rgb(24, 24, 27); font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: bold;">Susana Córdoba</span></h1>
-        <p style="margin: 0px;"><span class="silk-span-text" style="color: rgb(82, 82, 91); font-size: 1rem; max-width: 720px; line-height: 1.65rem;">7+ years building, modernizing, and scaling production software in demanding environments, including large-scale banking platforms (Santander, CaixaBankNow) and consumer products. Rooted in the Kotlin ecosystem (Android, KMP, Kobweb Web), I focus on clean architecture, legacy recovery, and building model-agnostic agentic tooling (AI Factory) to enforce quality before code review.</span></p>
-        <div class="kobweb-row kobweb-arrange-start kobweb-align-center-vert" style="flex-wrap: wrap; gap: 0.5rem;">
+        <h1 class="editorial-fade-up editorial-delay-1" style="text-align: left; margin: 0px; line-height: 1.2;"><span class="silk-span-text" style="color: rgb(24, 24, 27); font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: bold;">Susana Córdoba</span></h1>
+        <p class="editorial-fade-up editorial-delay-2" style="margin: 0px;"><span class="silk-span-text" style="color: rgb(82, 82, 91); font-size: 1rem; max-width: 720px; line-height: 1.65rem;">7+ years building, modernizing, and scaling production software in demanding environments, including large-scale banking platforms (Santander, CaixaBankNow) and consumer products. Rooted in the Kotlin ecosystem (Android, KMP, Kobweb Web), I focus on clean architecture, legacy recovery, and building model-agnostic agentic tooling (AI Factory) to enforce quality before code review.</span></p>
+        <div class="editorial-fade-up editorial-delay-3 kobweb-row kobweb-arrange-start kobweb-align-center-vert" style="flex-wrap: wrap; gap: 0.5rem;">
          <div class="kobweb-box kobweb-align-top-start" style="background-color: rgb(255, 255, 255); border-radius: 4px; padding: 0.2rem 0.55rem; border: 1px solid rgb(228, 228, 231);">
           <span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.76rem; font-weight: 500;">Kotlin (Mobile, KMP &amp; Web)</span>
          </div>
@@ -122,14 +256,14 @@ gtag('config', 'G-RWDK35L1YX');</script>
           <span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.76rem; font-weight: 500;">Edge AI &amp; LLMs</span>
          </div>
         </div>
-        <div class="kobweb-row kobweb-arrange-start kobweb-align-center-vert" style="padding: 0.25rem 0px 0px; flex-wrap: wrap; gap: 0.75rem;">
-         <a class="silk-link silk-link-undecorated silk-link-uncolored" style="background-color: rgb(29, 78, 216); padding: 0.65rem 1.25rem; border-radius: 6px;" href="#hometutorpro"><span class="silk-span-text" style="color: rgb(255, 255, 255); font-weight: 600; font-size: 0.95rem;">See HomeTutorPro</span></a><a class="silk-link silk-link-undecorated silk-link-uncolored" style="background-color: rgb(255, 255, 255); border: 1px solid rgb(228, 228, 231); padding: 0.65rem 1.25rem; border-radius: 6px;" href="#agentic"><span class="silk-span-text" style="color: rgb(24, 24, 27); font-weight: 500; font-size: 0.95rem;">How I use AI in CI</span></a>
+        <div class="editorial-fade-up editorial-delay-4 kobweb-row kobweb-arrange-start kobweb-align-center-vert" style="padding: 0.25rem 0px 0px; flex-wrap: wrap; gap: 0.75rem;">
+         <a class="silk-link silk-link-undecorated silk-link-uncolored editorial-btn" style="background-color: rgb(29, 78, 216); padding: 0.65rem 1.25rem; border-radius: 6px;" href="#hometutorpro"><span class="silk-span-text" style="color: rgb(255, 255, 255); font-weight: 600; font-size: 0.95rem;">See HomeTutorPro</span></a><a class="silk-link silk-link-undecorated silk-link-uncolored editorial-btn" style="background-color: rgb(255, 255, 255); border: 1px solid rgb(228, 228, 231); padding: 0.65rem 1.25rem; border-radius: 6px;" href="#agentic"><span class="silk-span-text" style="color: rgb(24, 24, 27); font-weight: 500; font-size: 0.95rem;">How I use AI in CI</span></a>
         </div>
         <div class="kobweb-row kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-center-vert" style="padding: 0.25rem 0px 0px; --kobweb-arrange-spaced-by: 1rem;">
          <a class="silk-link silk-link-undecorated silk-link-uncolored" style="padding: 0.35rem 0.75rem; border-radius: 6px; border: 1px solid rgb(29, 78, 216); background-color: rgba(29, 78, 216, 0.08);" href="https://github.com/DEVSusana"><span class="silk-span-text" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-weight: 500; font-size: 0.82rem;">GitHub ↗</span></a><a class="silk-link silk-link-undecorated silk-link-uncolored" style="padding: 0.35rem 0.75rem; border-radius: 6px; border: 1px solid rgb(29, 78, 216); background-color: rgba(29, 78, 216, 0.08);" href="https://www.linkedin.com/in/susanacordobaserrano/"><span class="silk-span-text" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-weight: 500; font-size: 0.82rem;">LinkedIn ↗</span></a><a class="silk-link silk-link-undecorated silk-link-uncolored" style="padding: 0.35rem 0.75rem; border-radius: 6px; border: 1px solid rgb(29, 78, 216); background-color: rgba(29, 78, 216, 0.08);" href="mailto:susanacordobaserrano@gmail.com"><span class="silk-span-text" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-weight: 500; font-size: 0.82rem;">Email ↗</span></a>
         </div>
        </div>
-       <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; scroll-margin-top: 5rem; padding: 3.5rem 0px; border-bottom: 1px solid rgb(228, 228, 231); --kobweb-arrange-spaced-by: 1.5rem;" id="hometutorpro">
+       <div class="editorial-reveal kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; scroll-margin-top: 5rem; padding: 3.5rem 0px; border-bottom: 1px solid rgb(228, 228, 231); --kobweb-arrange-spaced-by: 1.5rem;" id="hometutorpro">
         <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="--kobweb-arrange-spaced-by: 0.5rem;">
          <div class="kobweb-row kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-center-vert" style="--kobweb-arrange-spaced-by: 0.6rem;">
           <span class="silk-span-text" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9rem; font-weight: 600;">01 /</span><span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.85rem;">Project · Android</span>
@@ -184,38 +318,38 @@ gtag('config', 'G-RWDK35L1YX');</script>
            <h3 style="margin: 0px;"><span class="silk-span-text" style="color: rgb(24, 24, 27); font-size: 1.1rem; font-weight: 600;">App screenshots</span></h3>
            <div class="kobweb-row kobweb-arrange-start kobweb-align-top" style="width: 100%; max-width: 100%; min-width: 0px; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; gap: 0.85rem; padding-bottom: 0.5rem;">
             <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="flex: 0 0 135px; --kobweb-arrange-spaced-by: 0.35rem;">
-             <img class="silk-image" style="width: 100%; border-radius: 6px; border: 1px solid rgb(228, 228, 231);" src="/images/hometutor/play_store/01_dashboard.jpg" alt="Dashboard"><span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.75rem;">Dashboard</span>
+             <img class="silk-image editorial-thumb" style="width: 100%; border-radius: 6px; border: 1px solid rgb(228, 228, 231);" src="/images/hometutor/play_store/01_dashboard.jpg" alt="Dashboard"><span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.75rem;">Dashboard</span>
             </div>
             <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="flex: 0 0 135px; --kobweb-arrange-spaced-by: 0.35rem;">
-             <img class="silk-image" style="width: 100%; border-radius: 6px; border: 1px solid rgb(228, 228, 231);" src="/images/hometutor/play_store/03_sue_ia.jpg" alt="Sue IA Assistant"><span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.75rem;">Sue IA Assistant</span>
+             <img class="silk-image editorial-thumb" style="width: 100%; border-radius: 6px; border: 1px solid rgb(228, 228, 231);" src="/images/hometutor/play_store/03_sue_ia.jpg" alt="Sue IA Assistant"><span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.75rem;">Sue IA Assistant</span>
             </div>
             <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="flex: 0 0 135px; --kobweb-arrange-spaced-by: 0.35rem;">
-             <img class="silk-image" style="width: 100%; border-radius: 6px; border: 1px solid rgb(228, 228, 231);" src="/images/hometutor/play_store/04_widget.jpg" alt="Glance Widget"><span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.75rem;">Glance Widget</span>
+             <img class="silk-image editorial-thumb" style="width: 100%; border-radius: 6px; border: 1px solid rgb(228, 228, 231);" src="/images/hometutor/play_store/04_widget.jpg" alt="Glance Widget"><span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.75rem;">Glance Widget</span>
             </div>
             <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="flex: 0 0 135px; --kobweb-arrange-spaced-by: 0.35rem;">
-             <img class="silk-image" style="width: 100%; border-radius: 6px; border: 1px solid rgb(228, 228, 231);" src="/images/hometutor/play_store/05_alumnos.jpg" alt="Student List"><span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.75rem;">Student List</span>
+             <img class="silk-image editorial-thumb" style="width: 100%; border-radius: 6px; border: 1px solid rgb(228, 228, 231);" src="/images/hometutor/play_store/05_alumnos.jpg" alt="Student List"><span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.75rem;">Student List</span>
             </div>
             <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="flex: 0 0 135px; --kobweb-arrange-spaced-by: 0.35rem;">
-             <img class="silk-image" style="width: 100%; border-radius: 6px; border: 1px solid rgb(228, 228, 231);" src="/images/hometutor/play_store/06_perfil_gps.jpg" alt="Profile &amp; GPS"><span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.75rem;">Profile &amp; GPS</span>
+             <img class="silk-image editorial-thumb" style="width: 100%; border-radius: 6px; border: 1px solid rgb(228, 228, 231);" src="/images/hometutor/play_store/06_perfil_gps.jpg" alt="Profile &amp; GPS"><span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.75rem;">Profile &amp; GPS</span>
             </div>
             <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="flex: 0 0 135px; --kobweb-arrange-spaced-by: 0.35rem;">
-             <img class="silk-image" style="width: 100%; border-radius: 6px; border: 1px solid rgb(228, 228, 231);" src="/images/hometutor/play_store/08_finanzas_cobros.jpg" alt="Billing &amp; Balances"><span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.75rem;">Billing &amp; Balances</span>
+             <img class="silk-image editorial-thumb" style="width: 100%; border-radius: 6px; border: 1px solid rgb(228, 228, 231);" src="/images/hometutor/play_store/08_finanzas_cobros.jpg" alt="Billing &amp; Balances"><span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.75rem;">Billing &amp; Balances</span>
             </div>
             <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="flex: 0 0 135px; --kobweb-arrange-spaced-by: 0.35rem;">
-             <img class="silk-image" style="width: 100%; border-radius: 6px; border: 1px solid rgb(228, 228, 231);" src="/images/hometutor/play_store/07_horario_vertical.jpg" alt="Daily Schedule"><span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.75rem;">Daily Schedule</span>
+             <img class="silk-image editorial-thumb" style="width: 100%; border-radius: 6px; border: 1px solid rgb(228, 228, 231);" src="/images/hometutor/play_store/07_horario_vertical.jpg" alt="Daily Schedule"><span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.75rem;">Daily Schedule</span>
             </div>
             <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="flex: 0 0 320px; --kobweb-arrange-spaced-by: 0.35rem;">
-             <img class="silk-image" style="width: 100%; border-radius: 6px; border: 1px solid rgb(228, 228, 231);" src="/images/hometutor/play_store/landscape_01_horario_panoramico.jpg" alt="Weekly Schedule (Landscape)"><span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.75rem;">Weekly Schedule (Landscape)</span>
+             <img class="silk-image editorial-thumb" style="width: 100%; border-radius: 6px; border: 1px solid rgb(228, 228, 231);" src="/images/hometutor/play_store/landscape_01_horario_panoramico.jpg" alt="Weekly Schedule (Landscape)"><span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.75rem;">Weekly Schedule (Landscape)</span>
             </div>
            </div>
           </div>
           <div class="kobweb-row kobweb-arrange-start kobweb-align-center-vert" style="padding: 0.5rem 0px 0px;">
-           <a class="silk-link silk-link-undecorated silk-link-uncolored" style="background-color: rgb(250, 250, 249); border: 1px solid rgb(29, 78, 216); border-radius: 6px; padding: 0.6rem 1.25rem;" href="https://github.com/DEVSusana/HomeTutorPro"><span class="silk-span-text" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.85rem; font-weight: 600;">Source on GitHub -&gt;</span></a>
+           <a class="silk-link silk-link-undecorated silk-link-uncolored editorial-btn" style="background-color: rgb(250, 250, 249); border: 1px solid rgb(29, 78, 216); border-radius: 6px; padding: 0.6rem 1.25rem;" href="https://github.com/DEVSusana/HomeTutorPro"><span class="silk-span-text" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.85rem; font-weight: 600;">Source on GitHub -&gt;</span></a>
           </div>
          </div>
         </div>
        </div>
-       <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; scroll-margin-top: 5rem; padding: 3.5rem 0px; border-bottom: 1px solid rgb(228, 228, 231); --kobweb-arrange-spaced-by: 1.75rem;" id="agentic">
+       <div class="editorial-reveal kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; scroll-margin-top: 5rem; padding: 3.5rem 0px; border-bottom: 1px solid rgb(228, 228, 231); --kobweb-arrange-spaced-by: 1.75rem;" id="agentic">
         <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="--kobweb-arrange-spaced-by: 0.5rem;">
          <div class="kobweb-row kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-center-vert" style="--kobweb-arrange-spaced-by: 0.6rem;">
           <span class="silk-span-text" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9rem; font-weight: 600;">02 /</span><span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.85rem;">Systems &amp; Tooling · AI Factory</span>
@@ -227,7 +361,7 @@ gtag('config', 'G-RWDK35L1YX');</script>
          <div class="kobweb-box kobweb-align-top-start" style="width: 100%; background-color: rgb(250, 250, 249); padding: 0.85rem 1.25rem; border-bottom: 1px solid rgb(228, 228, 231);">
           <span class="silk-span-text" style="color: rgb(24, 24, 27); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.85rem; font-weight: 600;">Subagents -&gt; Worktrees -&gt; MCP -&gt; Gradle &amp; Evals</span>
          </div>
-         <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; padding: 1rem 1.25rem; border-bottom: 1px solid rgb(228, 228, 231); --kobweb-arrange-spaced-by: 0.45rem;">
+         <div class="editorial-stage-row kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; padding: 1rem 1.25rem; border-bottom: 1px solid rgb(228, 228, 231); --kobweb-arrange-spaced-by: 0.45rem;">
           <div class="kobweb-row kobweb-arrange-start kobweb-align-top" style="width: 100%; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem;">
            <div class="kobweb-row kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-center-vert" style="--kobweb-arrange-spaced-by: 0.65rem;">
             <span class="silk-span-text" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.82rem; font-weight: 600;">01</span><span class="silk-span-text" style="color: rgb(24, 24, 27); font-size: 1rem; font-weight: 600;">Read-Only Subagents</span>
@@ -238,7 +372,7 @@ gtag('config', 'G-RWDK35L1YX');</script>
           </div>
           <span class="silk-span-text" style="color: rgb(82, 82, 91); font-size: 0.92rem; line-height: 1.55rem;">Explores architecture, OWASP checks, and test gaps in separate contexts so the main agent never drowns in noisy diffs.</span>
          </div>
-         <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; padding: 1rem 1.25rem; border-bottom: 1px solid rgb(228, 228, 231); --kobweb-arrange-spaced-by: 0.45rem;">
+         <div class="editorial-stage-row kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; padding: 1rem 1.25rem; border-bottom: 1px solid rgb(228, 228, 231); --kobweb-arrange-spaced-by: 0.45rem;">
           <div class="kobweb-row kobweb-arrange-start kobweb-align-top" style="width: 100%; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem;">
            <div class="kobweb-row kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-center-vert" style="--kobweb-arrange-spaced-by: 0.65rem;">
             <span class="silk-span-text" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.82rem; font-weight: 600;">02</span><span class="silk-span-text" style="color: rgb(24, 24, 27); font-size: 1rem; font-weight: 600;">Parallel Git Worktrees</span>
@@ -249,7 +383,7 @@ gtag('config', 'G-RWDK35L1YX');</script>
           </div>
           <span class="silk-span-text" style="color: rgb(82, 82, 91); font-size: 0.92rem; line-height: 1.55rem;">Runs independent tasks side by side in separate worktrees while blocking file-scope collisions before merging.</span>
          </div>
-         <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; padding: 1rem 1.25rem; border-bottom: 1px solid rgb(228, 228, 231); --kobweb-arrange-spaced-by: 0.45rem;">
+         <div class="editorial-stage-row kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; padding: 1rem 1.25rem; border-bottom: 1px solid rgb(228, 228, 231); --kobweb-arrange-spaced-by: 0.45rem;">
           <div class="kobweb-row kobweb-arrange-start kobweb-align-top" style="width: 100%; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem;">
            <div class="kobweb-row kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-center-vert" style="--kobweb-arrange-spaced-by: 0.65rem;">
             <span class="silk-span-text" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.82rem; font-weight: 600;">03</span><span class="silk-span-text" style="color: rgb(24, 24, 27); font-size: 1rem; font-weight: 600;">Local MCP Server</span>
@@ -260,7 +394,7 @@ gtag('config', 'G-RWDK35L1YX');</script>
           </div>
           <span class="silk-span-text" style="color: rgb(82, 82, 91); font-size: 0.92rem; line-height: 1.55rem;">Exposes repository rules, diff checks, and project metadata directly to any compatible agent without ad-hoc prompt hacks.</span>
          </div>
-         <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; padding: 1rem 1.25rem; border-bottom: 1px solid rgb(228, 228, 231); --kobweb-arrange-spaced-by: 0.45rem;">
+         <div class="editorial-stage-row kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; padding: 1rem 1.25rem; border-bottom: 1px solid rgb(228, 228, 231); --kobweb-arrange-spaced-by: 0.45rem;">
           <div class="kobweb-row kobweb-arrange-start kobweb-align-top" style="width: 100%; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem;">
            <div class="kobweb-row kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-center-vert" style="--kobweb-arrange-spaced-by: 0.65rem;">
             <span class="silk-span-text" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.82rem; font-weight: 600;">04</span><span class="silk-span-text" style="color: rgb(24, 24, 27); font-size: 1rem; font-weight: 600;">Deterministic Evals &amp; Gradle</span>
@@ -271,7 +405,7 @@ gtag('config', 'G-RWDK35L1YX');</script>
           </div>
           <span class="silk-span-text" style="color: rgb(82, 82, 91); font-size: 0.92rem; line-height: 1.55rem;">Runs real compilation, unit tests, and ROI checks—skipping expensive blind reviewers when deterministic checks already catch the bug.</span>
          </div>
-         <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; padding: 1rem 1.25rem; --kobweb-arrange-spaced-by: 0.45rem;">
+         <div class="editorial-stage-row kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; padding: 1rem 1.25rem; --kobweb-arrange-spaced-by: 0.45rem;">
           <div class="kobweb-row kobweb-arrange-start kobweb-align-top" style="width: 100%; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem;">
            <div class="kobweb-row kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-center-vert" style="--kobweb-arrange-spaced-by: 0.65rem;">
             <span class="silk-span-text" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.82rem; font-weight: 600;">05</span><span class="silk-span-text" style="color: rgb(24, 24, 27); font-size: 1rem; font-weight: 600;">5 Pre-Push PR Guardrails</span>
@@ -301,11 +435,11 @@ gtag('config', 'G-RWDK35L1YX');</script>
             <span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.76rem; font-weight: 500;">Gradle Self-Healing</span>
            </div>
           </div>
-          <a class="silk-link silk-link-undecorated silk-link-uncolored" style="padding: 0.25rem 0px 0px;" href="/posts/scaling-agentic-loop-subagents-swarm-evals"><span class="silk-span-text" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.85rem; font-weight: 500;">Read how I scaled this harness -&gt;</span></a>
+          <a class="silk-link silk-link-undecorated silk-link-uncolored editorial-link-arrow" style="padding: 0.25rem 0px 0px;" href="/posts/scaling-agentic-loop-subagents-swarm-evals"><span class="silk-span-text" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.85rem; font-weight: 500;">Read how I scaled this harness -&gt;</span></a>
          </div>
         </div>
        </div>
-       <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; scroll-margin-top: 5rem; padding: 3.5rem 0px; border-bottom: 1px solid rgb(228, 228, 231); --kobweb-arrange-spaced-by: 1.5rem;" id="blog">
+       <div class="editorial-reveal kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; scroll-margin-top: 5rem; padding: 3.5rem 0px; border-bottom: 1px solid rgb(228, 228, 231); --kobweb-arrange-spaced-by: 1.5rem;" id="blog">
         <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="--kobweb-arrange-spaced-by: 0.5rem;">
          <div class="kobweb-row kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-center-vert" style="--kobweb-arrange-spaced-by: 0.6rem;">
           <span class="silk-span-text" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9rem; font-weight: 600;">03 /</span><span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.85rem;">Writing</span>
@@ -315,7 +449,7 @@ gtag('config', 'G-RWDK35L1YX');</script>
         </div>
         <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; --kobweb-arrange-spaced-by: 0.85rem;">
          <a class="silk-link silk-link-undecorated silk-link-uncolored" style="width: 100%;" href="/posts/composite-viewmodels-delegation-jetpack-compose">
-          <div class="kobweb-box kobweb-align-top-start" style="width: 100%; background-color: rgb(255, 255, 255); border-radius: 8px; border-width: 2px 1px 1px; border-style: solid; border-color: rgb(29, 78, 216) rgb(228, 228, 231) rgb(228, 228, 231); border-image: initial; cursor: pointer; padding: clamp(1.1rem, 2.5vw, 1.4rem); height: 100%;">
+          <div class="editorial-card kobweb-box kobweb-align-top-start" style="width: 100%; background-color: rgb(255, 255, 255); border-radius: 8px; border-width: 2px 1px 1px; border-style: solid; border-color: rgb(29, 78, 216) rgb(228, 228, 231) rgb(228, 228, 231); border-image: initial; cursor: pointer; padding: clamp(1.1rem, 2.5vw, 1.4rem); height: 100%;">
            <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; --kobweb-arrange-spaced-by: 0.75rem;">
             <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="--kobweb-arrange-spaced-by: 0.45rem;">
              <div class="kobweb-row kobweb-arrange-start kobweb-align-top" style="width: 100%; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.5rem;">
@@ -345,12 +479,12 @@ gtag('config', 'G-RWDK35L1YX');</script>
                <span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.76rem; font-weight: 500;">Kotlin</span>
               </div>
              </div>
-             <span class="silk-span-text" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.82rem; font-weight: 500; flex-shrink: 0; white-space: nowrap;">Read -&gt;</span>
+             <span class="silk-span-text editorial-card-arrow" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.82rem; font-weight: 500; flex-shrink: 0; white-space: nowrap;">Read -&gt;</span>
             </div>
            </div>
           </div>
          </a><a class="silk-link silk-link-undecorated silk-link-uncolored" style="width: 100%;" href="/posts/scaling-agentic-loop-subagents-swarm-evals">
-          <div class="kobweb-box kobweb-align-top-start" style="width: 100%; background-color: rgb(255, 255, 255); border-radius: 8px; border: 1px solid rgb(228, 228, 231); cursor: pointer; padding: clamp(1.1rem, 2.5vw, 1.4rem);">
+          <div class="editorial-card kobweb-box kobweb-align-top-start" style="width: 100%; background-color: rgb(255, 255, 255); border-radius: 8px; border: 1px solid rgb(228, 228, 231); cursor: pointer; padding: clamp(1.1rem, 2.5vw, 1.4rem);">
            <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; --kobweb-arrange-spaced-by: 0.75rem;">
             <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="--kobweb-arrange-spaced-by: 0.45rem;">
              <div class="kobweb-row kobweb-arrange-start kobweb-align-top" style="width: 100%; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.5rem;">
@@ -380,12 +514,12 @@ gtag('config', 'G-RWDK35L1YX');</script>
                <span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.76rem; font-weight: 500;">Evals</span>
               </div>
              </div>
-             <span class="silk-span-text" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.82rem; font-weight: 500; flex-shrink: 0; white-space: nowrap;">Read -&gt;</span>
+             <span class="silk-span-text editorial-card-arrow" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.82rem; font-weight: 500; flex-shrink: 0; white-space: nowrap;">Read -&gt;</span>
             </div>
            </div>
           </div>
          </a><a class="silk-link silk-link-undecorated silk-link-uncolored" style="width: 100%;" href="/posts/recurring-schedules-delta-exception-sqlite">
-          <div class="kobweb-box kobweb-align-top-start" style="width: 100%; background-color: rgb(255, 255, 255); border-radius: 8px; border: 1px solid rgb(228, 228, 231); cursor: pointer; padding: clamp(1.1rem, 2.5vw, 1.4rem);">
+          <div class="editorial-card kobweb-box kobweb-align-top-start" style="width: 100%; background-color: rgb(255, 255, 255); border-radius: 8px; border: 1px solid rgb(228, 228, 231); cursor: pointer; padding: clamp(1.1rem, 2.5vw, 1.4rem);">
            <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; --kobweb-arrange-spaced-by: 0.75rem;">
             <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="--kobweb-arrange-spaced-by: 0.45rem;">
              <div class="kobweb-row kobweb-arrange-start kobweb-align-top" style="width: 100%; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.5rem;">
@@ -415,12 +549,12 @@ gtag('config', 'G-RWDK35L1YX');</script>
                <span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.76rem; font-weight: 500;">Kotlin</span>
               </div>
              </div>
-             <span class="silk-span-text" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.82rem; font-weight: 500; flex-shrink: 0; white-space: nowrap;">Read -&gt;</span>
+             <span class="silk-span-text editorial-card-arrow" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.82rem; font-weight: 500; flex-shrink: 0; white-space: nowrap;">Read -&gt;</span>
             </div>
            </div>
           </div>
          </a><a class="silk-link silk-link-undecorated silk-link-uncolored" style="width: 100%;" href="/posts/shift-left-agentic-quality-ci-git-hooks">
-          <div class="kobweb-box kobweb-align-top-start" style="width: 100%; background-color: rgb(255, 255, 255); border-radius: 8px; border: 1px solid rgb(228, 228, 231); cursor: pointer; padding: clamp(1.1rem, 2.5vw, 1.4rem);">
+          <div class="editorial-card kobweb-box kobweb-align-top-start" style="width: 100%; background-color: rgb(255, 255, 255); border-radius: 8px; border: 1px solid rgb(228, 228, 231); cursor: pointer; padding: clamp(1.1rem, 2.5vw, 1.4rem);">
            <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; --kobweb-arrange-spaced-by: 0.75rem;">
             <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="--kobweb-arrange-spaced-by: 0.45rem;">
              <div class="kobweb-row kobweb-arrange-start kobweb-align-top" style="width: 100%; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.5rem;">
@@ -447,12 +581,12 @@ gtag('config', 'G-RWDK35L1YX');</script>
                <span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.76rem; font-weight: 500;">Clean Architecture</span>
               </div>
              </div>
-             <span class="silk-span-text" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.82rem; font-weight: 500; flex-shrink: 0; white-space: nowrap;">Read -&gt;</span>
+             <span class="silk-span-text editorial-card-arrow" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.82rem; font-weight: 500; flex-shrink: 0; white-space: nowrap;">Read -&gt;</span>
             </div>
            </div>
           </div>
          </a><a class="silk-link silk-link-undecorated silk-link-uncolored" style="width: 100%;" href="/posts/autonomous-agentic-loop-android-gradle">
-          <div class="kobweb-box kobweb-align-top-start" style="width: 100%; background-color: rgb(255, 255, 255); border-radius: 8px; border: 1px solid rgb(228, 228, 231); cursor: pointer; padding: clamp(1.1rem, 2.5vw, 1.4rem);">
+          <div class="editorial-card kobweb-box kobweb-align-top-start" style="width: 100%; background-color: rgb(255, 255, 255); border-radius: 8px; border: 1px solid rgb(228, 228, 231); cursor: pointer; padding: clamp(1.1rem, 2.5vw, 1.4rem);">
            <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; --kobweb-arrange-spaced-by: 0.75rem;">
             <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="--kobweb-arrange-spaced-by: 0.45rem;">
              <div class="kobweb-row kobweb-arrange-start kobweb-align-top" style="width: 100%; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.5rem;">
@@ -482,12 +616,12 @@ gtag('config', 'G-RWDK35L1YX');</script>
                <span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.76rem; font-weight: 500;">ReAct</span>
               </div>
              </div>
-             <span class="silk-span-text" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.82rem; font-weight: 500; flex-shrink: 0; white-space: nowrap;">Read -&gt;</span>
+             <span class="silk-span-text editorial-card-arrow" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.82rem; font-weight: 500; flex-shrink: 0; white-space: nowrap;">Read -&gt;</span>
             </div>
            </div>
           </div>
          </a><a class="silk-link silk-link-undecorated silk-link-uncolored" style="width: 100%;" href="/posts/operational-killswitches-remote-config-android">
-          <div class="kobweb-box kobweb-align-top-start" style="width: 100%; background-color: rgb(255, 255, 255); border-radius: 8px; border: 1px solid rgb(228, 228, 231); cursor: pointer; padding: clamp(1.1rem, 2.5vw, 1.4rem);">
+          <div class="editorial-card kobweb-box kobweb-align-top-start" style="width: 100%; background-color: rgb(255, 255, 255); border-radius: 8px; border: 1px solid rgb(228, 228, 231); cursor: pointer; padding: clamp(1.1rem, 2.5vw, 1.4rem);">
            <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; --kobweb-arrange-spaced-by: 0.75rem;">
             <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="--kobweb-arrange-spaced-by: 0.45rem;">
              <div class="kobweb-row kobweb-arrange-start kobweb-align-top" style="width: 100%; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.5rem;">
@@ -517,12 +651,12 @@ gtag('config', 'G-RWDK35L1YX');</script>
                <span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.76rem; font-weight: 500;">Kotlin</span>
               </div>
              </div>
-             <span class="silk-span-text" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.82rem; font-weight: 500; flex-shrink: 0; white-space: nowrap;">Read -&gt;</span>
+             <span class="silk-span-text editorial-card-arrow" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.82rem; font-weight: 500; flex-shrink: 0; white-space: nowrap;">Read -&gt;</span>
             </div>
            </div>
           </div>
          </a><a class="silk-link silk-link-undecorated silk-link-uncolored" style="width: 100%;" href="/posts/building-home-tutor-pro">
-          <div class="kobweb-box kobweb-align-top-start" style="width: 100%; background-color: rgb(255, 255, 255); border-radius: 8px; border: 1px solid rgb(228, 228, 231); cursor: pointer; padding: clamp(1.1rem, 2.5vw, 1.4rem);">
+          <div class="editorial-card kobweb-box kobweb-align-top-start" style="width: 100%; background-color: rgb(255, 255, 255); border-radius: 8px; border: 1px solid rgb(228, 228, 231); cursor: pointer; padding: clamp(1.1rem, 2.5vw, 1.4rem);">
            <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; --kobweb-arrange-spaced-by: 0.75rem;">
             <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="--kobweb-arrange-spaced-by: 0.45rem;">
              <div class="kobweb-row kobweb-arrange-start kobweb-align-top" style="width: 100%; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.5rem;">
@@ -546,12 +680,12 @@ gtag('config', 'G-RWDK35L1YX');</script>
                <span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.76rem; font-weight: 500;">Gemini</span>
               </div>
              </div>
-             <span class="silk-span-text" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.82rem; font-weight: 500; flex-shrink: 0; white-space: nowrap;">Read -&gt;</span>
+             <span class="silk-span-text editorial-card-arrow" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.82rem; font-weight: 500; flex-shrink: 0; white-space: nowrap;">Read -&gt;</span>
             </div>
            </div>
           </div>
          </a><a class="silk-link silk-link-undecorated silk-link-uncolored" style="width: 100%;" href="/posts/on-device-ai-local-rag-android">
-          <div class="kobweb-box kobweb-align-top-start" style="width: 100%; background-color: rgb(255, 255, 255); border-radius: 8px; border: 1px solid rgb(228, 228, 231); cursor: pointer; padding: clamp(1.1rem, 2.5vw, 1.4rem);">
+          <div class="editorial-card kobweb-box kobweb-align-top-start" style="width: 100%; background-color: rgb(255, 255, 255); border-radius: 8px; border: 1px solid rgb(228, 228, 231); cursor: pointer; padding: clamp(1.1rem, 2.5vw, 1.4rem);">
            <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; --kobweb-arrange-spaced-by: 0.75rem;">
             <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="--kobweb-arrange-spaced-by: 0.45rem;">
              <div class="kobweb-row kobweb-arrange-start kobweb-align-top" style="width: 100%; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.5rem;">
@@ -578,12 +712,12 @@ gtag('config', 'G-RWDK35L1YX');</script>
                <span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.76rem; font-weight: 500;">Local RAG</span>
               </div>
              </div>
-             <span class="silk-span-text" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.82rem; font-weight: 500; flex-shrink: 0; white-space: nowrap;">Read -&gt;</span>
+             <span class="silk-span-text editorial-card-arrow" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.82rem; font-weight: 500; flex-shrink: 0; white-space: nowrap;">Read -&gt;</span>
             </div>
            </div>
           </div>
          </a><a class="silk-link silk-link-undecorated silk-link-uncolored" style="width: 100%;" href="/posts/hybrid-pattern-mobile-ai">
-          <div class="kobweb-box kobweb-align-top-start" style="width: 100%; background-color: rgb(255, 255, 255); border-radius: 8px; border: 1px solid rgb(228, 228, 231); cursor: pointer; padding: clamp(1.1rem, 2.5vw, 1.4rem);">
+          <div class="editorial-card kobweb-box kobweb-align-top-start" style="width: 100%; background-color: rgb(255, 255, 255); border-radius: 8px; border: 1px solid rgb(228, 228, 231); cursor: pointer; padding: clamp(1.1rem, 2.5vw, 1.4rem);">
            <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; --kobweb-arrange-spaced-by: 0.75rem;">
             <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="--kobweb-arrange-spaced-by: 0.45rem;">
              <div class="kobweb-row kobweb-arrange-start kobweb-align-top" style="width: 100%; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.5rem;">
@@ -607,12 +741,12 @@ gtag('config', 'G-RWDK35L1YX');</script>
                <span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.76rem; font-weight: 500;">Edge AI</span>
               </div>
              </div>
-             <span class="silk-span-text" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.82rem; font-weight: 500; flex-shrink: 0; white-space: nowrap;">Read -&gt;</span>
+             <span class="silk-span-text editorial-card-arrow" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.82rem; font-weight: 500; flex-shrink: 0; white-space: nowrap;">Read -&gt;</span>
             </div>
            </div>
           </div>
          </a><a class="silk-link silk-link-undecorated silk-link-uncolored" style="width: 100%;" href="/posts/android-memory-engineering-llm">
-          <div class="kobweb-box kobweb-align-top-start" style="width: 100%; background-color: rgb(255, 255, 255); border-radius: 8px; border: 1px solid rgb(228, 228, 231); cursor: pointer; padding: clamp(1.1rem, 2.5vw, 1.4rem);">
+          <div class="editorial-card kobweb-box kobweb-align-top-start" style="width: 100%; background-color: rgb(255, 255, 255); border-radius: 8px; border: 1px solid rgb(228, 228, 231); cursor: pointer; padding: clamp(1.1rem, 2.5vw, 1.4rem);">
            <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; --kobweb-arrange-spaced-by: 0.75rem;">
             <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="--kobweb-arrange-spaced-by: 0.45rem;">
              <div class="kobweb-row kobweb-arrange-start kobweb-align-top" style="width: 100%; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.5rem;">
@@ -636,14 +770,14 @@ gtag('config', 'G-RWDK35L1YX');</script>
                <span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.76rem; font-weight: 500;">MediaPipe</span>
               </div>
              </div>
-             <span class="silk-span-text" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.82rem; font-weight: 500; flex-shrink: 0; white-space: nowrap;">Read -&gt;</span>
+             <span class="silk-span-text editorial-card-arrow" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.82rem; font-weight: 500; flex-shrink: 0; white-space: nowrap;">Read -&gt;</span>
             </div>
            </div>
           </div>
          </a>
         </div>
        </div>
-       <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; scroll-margin-top: 5rem; padding: 3.5rem 0px; --kobweb-arrange-spaced-by: 2rem;" id="experience">
+       <div class="editorial-reveal kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; scroll-margin-top: 5rem; padding: 3.5rem 0px; --kobweb-arrange-spaced-by: 2rem;" id="experience">
         <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="--kobweb-arrange-spaced-by: 0.5rem;">
          <div class="kobweb-row kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-center-vert" style="--kobweb-arrange-spaced-by: 0.6rem;">
           <span class="silk-span-text" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9rem; font-weight: 600;">04 /</span><span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.85rem;">Work history</span>
@@ -695,7 +829,7 @@ gtag('config', 'G-RWDK35L1YX');</script>
          </div>
         </div>
         <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; --kobweb-arrange-spaced-by: 1rem;">
-         <div class="kobweb-box kobweb-align-top-start" style="width: 100%; background-color: rgb(255, 255, 255); border-radius: 8px; border: 1px solid rgb(228, 228, 231); padding: clamp(1.1rem, 2.5vw, 1.5rem);">
+         <div class="editorial-milestone kobweb-box kobweb-align-top-start" style="width: 100%; background-color: rgb(255, 255, 255); border-radius: 8px; border: 1px solid rgb(228, 228, 231); padding: clamp(1.1rem, 2.5vw, 1.5rem);">
           <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; --kobweb-arrange-spaced-by: 0.75rem;">
            <div class="kobweb-row kobweb-arrange-start kobweb-align-top" style="width: 100%; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.5rem;">
             <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="flex: 1 1 220px; --kobweb-arrange-spaced-by: 0.2rem;">
@@ -709,7 +843,7 @@ gtag('config', 'G-RWDK35L1YX');</script>
            </div>
           </div>
          </div>
-         <div class="kobweb-box kobweb-align-top-start" style="width: 100%; background-color: rgb(255, 255, 255); border-radius: 8px; border: 1px solid rgb(228, 228, 231); padding: clamp(1.1rem, 2.5vw, 1.5rem);">
+         <div class="editorial-milestone kobweb-box kobweb-align-top-start" style="width: 100%; background-color: rgb(255, 255, 255); border-radius: 8px; border: 1px solid rgb(228, 228, 231); padding: clamp(1.1rem, 2.5vw, 1.5rem);">
           <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; --kobweb-arrange-spaced-by: 0.75rem;">
            <div class="kobweb-row kobweb-arrange-start kobweb-align-top" style="width: 100%; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.5rem;">
             <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="flex: 1 1 220px; --kobweb-arrange-spaced-by: 0.2rem;">
@@ -723,7 +857,7 @@ gtag('config', 'G-RWDK35L1YX');</script>
            </div>
           </div>
          </div>
-         <div class="kobweb-box kobweb-align-top-start" style="width: 100%; background-color: rgb(255, 255, 255); border-radius: 8px; border: 1px solid rgb(228, 228, 231); padding: clamp(1.1rem, 2.5vw, 1.5rem);">
+         <div class="editorial-milestone kobweb-box kobweb-align-top-start" style="width: 100%; background-color: rgb(255, 255, 255); border-radius: 8px; border: 1px solid rgb(228, 228, 231); padding: clamp(1.1rem, 2.5vw, 1.5rem);">
           <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; --kobweb-arrange-spaced-by: 0.75rem;">
            <div class="kobweb-row kobweb-arrange-start kobweb-align-top" style="width: 100%; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.5rem;">
             <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="flex: 1 1 220px; --kobweb-arrange-spaced-by: 0.2rem;">
@@ -737,7 +871,7 @@ gtag('config', 'G-RWDK35L1YX');</script>
            </div>
           </div>
          </div>
-         <div class="kobweb-box kobweb-align-top-start" style="width: 100%; background-color: rgb(255, 255, 255); border-radius: 8px; border: 1px solid rgb(228, 228, 231); padding: clamp(1.1rem, 2.5vw, 1.5rem);">
+         <div class="editorial-milestone kobweb-box kobweb-align-top-start" style="width: 100%; background-color: rgb(255, 255, 255); border-radius: 8px; border: 1px solid rgb(228, 228, 231); padding: clamp(1.1rem, 2.5vw, 1.5rem);">
           <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; --kobweb-arrange-spaced-by: 0.75rem;">
            <div class="kobweb-row kobweb-arrange-start kobweb-align-top" style="width: 100%; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.5rem;">
             <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="flex: 1 1 220px; --kobweb-arrange-spaced-by: 0.2rem;">
@@ -751,7 +885,7 @@ gtag('config', 'G-RWDK35L1YX');</script>
            </div>
           </div>
          </div>
-         <div class="kobweb-box kobweb-align-top-start" style="width: 100%; background-color: rgb(255, 255, 255); border-radius: 8px; border: 1px solid rgb(228, 228, 231); padding: clamp(1.1rem, 2.5vw, 1.5rem);">
+         <div class="editorial-milestone kobweb-box kobweb-align-top-start" style="width: 100%; background-color: rgb(255, 255, 255); border-radius: 8px; border: 1px solid rgb(228, 228, 231); padding: clamp(1.1rem, 2.5vw, 1.5rem);">
           <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; --kobweb-arrange-spaced-by: 0.75rem;">
            <div class="kobweb-row kobweb-arrange-start kobweb-align-top" style="width: 100%; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.5rem;">
             <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="flex: 1 1 220px; --kobweb-arrange-spaced-by: 0.2rem;">

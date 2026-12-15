@@ -38,7 +38,35 @@ import org.w3c.dom.HTMLLinkElement
 fun ArticleLayout(content: @Composable () -> Unit) {
     val colorMode = ColorMode.current
 
-    // No external CSS required - all styled via native Silk and Compose HTML components
+    DisposableEffect(Unit) {
+        val onScroll: (dynamic) -> Unit = {
+            try {
+                val bar = document.getElementById("article-reading-progress")
+                if (bar != null) {
+                    val scrollY = js("window.scrollY || window.pageYOffset || 0") as Double
+                    val maxScroll = js("Math.max(1, (document.documentElement.scrollHeight || document.body.scrollHeight || 1) - (window.innerHeight || 0))") as Double
+                    val progress = (scrollY / maxScroll).coerceIn(0.0, 1.0)
+                    bar.setAttribute("style", "transform: scaleX($progress);")
+                }
+            } catch (_: Throwable) {}
+        }
+        try {
+            kotlinx.browser.window.addEventListener("scroll", onScroll)
+            onScroll(null)
+        } catch (_: Throwable) {}
+        onDispose {
+            try {
+                kotlinx.browser.window.removeEventListener("scroll", onScroll)
+            } catch (_: Throwable) {}
+        }
+    }
+
+    // Razor-thin GPU-composited reading progress bar pinned to top of viewport
+    Box(
+        modifier = Modifier
+            .id("article-reading-progress")
+            .classNames("article-reading-progress")
+    )
 
     PageLayout(title = "Blog | Susana Córdoba") {
         Column(
@@ -65,6 +93,7 @@ fun ArticleLayout(content: @Composable () -> Unit) {
                         modifier = Modifier
                             .size(34.px)
                             .borderRadius(6.px)
+                            .classNames("editorial-btn")
                             .backgroundColor(SitePalette.surface(colorMode))
                             .border(1.px, LineStyle.Solid, SitePalette.surfaceBorder(colorMode))
                             .color(SitePalette.primaryAction(colorMode))

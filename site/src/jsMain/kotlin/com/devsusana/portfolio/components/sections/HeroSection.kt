@@ -50,9 +50,11 @@ fun HeroSection(modifier: Modifier = Modifier) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(1.cssRem),
-            modifier = Modifier.styleModifier {
-                property("flex-wrap", "wrap")
-            }
+            modifier = Modifier
+                .classNames("editorial-fade-up")
+                .styleModifier {
+                    property("flex-wrap", "wrap")
+                }
         ) {
             ProfileAvatar(sizePx = 64)
             Column(verticalArrangement = Arrangement.spacedBy(0.2.cssRem)) {
@@ -76,6 +78,7 @@ fun HeroSection(modifier: Modifier = Modifier) {
 
         // Main Title (H1) — Flat high-contrast typography, left-aligned
         H1(attrs = {
+            classes("editorial-fade-up", "editorial-delay-1")
             style {
                 property("text-align", "left")
                 property("margin", "0")
@@ -93,6 +96,7 @@ fun HeroSection(modifier: Modifier = Modifier) {
 
         // Bio
         P(attrs = {
+            classes("editorial-fade-up", "editorial-delay-2")
             style {
                 property("margin", "0")
             }
@@ -110,6 +114,7 @@ fun HeroSection(modifier: Modifier = Modifier) {
         // Stack Tags
         Row(
             modifier = Modifier
+                .classNames("editorial-fade-up", "editorial-delay-3")
                 .styleModifier {
                     property("flex-wrap", "wrap")
                     property("gap", "0.5rem")
@@ -128,6 +133,7 @@ fun HeroSection(modifier: Modifier = Modifier) {
         // Action Buttons
         Row(
             modifier = Modifier
+                .classNames("editorial-fade-up", "editorial-delay-4")
                 .padding(top = 0.25.cssRem)
                 .styleModifier {
                     property("flex-wrap", "wrap")
@@ -140,6 +146,7 @@ fun HeroSection(modifier: Modifier = Modifier) {
                 path = "#hometutorpro",
                 variant = UndecoratedLinkVariant.then(UncoloredLinkVariant),
                 modifier = Modifier
+                    .classNames("editorial-btn")
                     .backgroundColor(SitePalette.primaryAction(colorMode))
                     .padding(leftRight = 1.25.cssRem, topBottom = 0.65.cssRem)
                     .borderRadius(6.px)
@@ -157,6 +164,7 @@ fun HeroSection(modifier: Modifier = Modifier) {
                 path = "#agentic",
                 variant = UndecoratedLinkVariant.then(UncoloredLinkVariant),
                 modifier = Modifier
+                    .classNames("editorial-btn")
                     .backgroundColor(SitePalette.surface(colorMode))
                     .border(1.px, LineStyle.Solid, SitePalette.surfaceBorder(colorMode))
                     .padding(leftRight = 1.25.cssRem, topBottom = 0.65.cssRem)

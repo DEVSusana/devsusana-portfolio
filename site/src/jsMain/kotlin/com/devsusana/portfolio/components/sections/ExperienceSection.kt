@@ -36,6 +36,7 @@ fun ExperienceSection(modifier: Modifier = Modifier) {
         modifier = modifier
             .fillMaxWidth()
             .id("experience")
+            .classNames("editorial-reveal")
             .styleModifier { property("scroll-margin-top", "5rem") }
             .padding(topBottom = 3.5.cssRem),
         horizontalAlignment = Alignment.Start,
@@ -113,6 +114,7 @@ fun ExperienceSection(modifier: Modifier = Modifier) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .classNames("editorial-milestone")
                         .backgroundColor(SitePalette.surface(colorMode))
                         .borderRadius(8.px)
                         .border(1.px, LineStyle.Solid, SitePalette.surfaceBorder(colorMode))

@@ -42,6 +42,46 @@ fun PageLayout(
         document.title = title
     }
 
+    DisposableEffect(Unit) {
+        var observer: dynamic = null
+        try {
+            val reducedMotion = js("window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches") as Boolean
+            if (!reducedMotion && js("typeof IntersectionObserver !== 'undefined'") as Boolean) {
+                document.documentElement?.classList?.add("has-reveal")
+                observer = js(
+                    """
+                    (function() {
+                      var io = new IntersectionObserver(function(entries) {
+                        entries.forEach(function(entry) {
+                          if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            io.unobserve(entry.target);
+                          }
+                        });
+                      }, { threshold: 0.06, rootMargin: '0px 0px -32px 0px' });
+                      var nodes = document.querySelectorAll('.editorial-reveal');
+                      nodes.forEach(function(el) {
+                        var rect = el.getBoundingClientRect();
+                        if (rect.top < window.innerHeight * 0.92) {
+                          el.classList.add('is-visible');
+                        } else {
+                          io.observe(el);
+                        }
+                      });
+                      return io;
+                    })()
+                    """
+                )
+            }
+        } catch (_: Throwable) {}
+
+        onDispose {
+            try {
+                if (observer != null) observer.disconnect()
+            } catch (_: Throwable) {}
+        }
+    }
+
     val colorMode = ColorMode.current
 
     Column(
@@ -102,11 +142,11 @@ private fun NavigationBar() {
                 val docHeight = js("document.documentElement.scrollHeight || document.body.scrollHeight || 0") as Double
 
                 if (scrollY + windowHeight >= docHeight - 80.0) {
-                    activeSection = "blog"
+                    activeSection = "experience"
                 } else if (scrollY < 200.0) {
                     activeSection = "home"
                 } else {
-                    val sections = listOf("blog", "experience", "agentic", "hometutorpro")
+                    val sections = listOf("experience", "blog", "agentic", "hometutorpro")
                     var matched = false
                     for (id in sections) {
                         val el = kotlinx.browser.document.getElementById(id)
@@ -459,12 +499,16 @@ private fun NavLinkItem(
     ) {
         Box(
             modifier = Modifier
+                .classNames("editorial-nav-link")
                 .borderRadius(6.px)
                 .backgroundColor(
                     if (isActive) SitePalette.primaryActionBg(colorMode)
                     else com.varabyte.kobweb.compose.ui.graphics.Color.rgba(0, 0, 0, 0f)
                 )
-                .padding(leftRight = 10.px, topBottom = 6.px),
+                .padding(leftRight = 10.px, topBottom = 6.px)
+                .styleModifier {
+                    property("flex-shrink", "0")
+                },
             contentAlignment = Alignment.Center
         ) {
             SpanText(
@@ -476,6 +520,9 @@ private fun NavLinkItem(
                     )
                     .fontSize(0.9.cssRem)
                     .fontWeight(if (isActive) FontWeight.SemiBold else FontWeight.Medium)
+                    .styleModifier {
+                        property("white-space", "nowrap")
+                    }
             )
         }
     }
