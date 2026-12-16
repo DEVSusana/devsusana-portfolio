@@ -202,7 +202,6 @@ private fun PipelineStageRow(
 ) {
     val rowModifier = Modifier
         .fillMaxWidth()
-        .classNames("editorial-stage-row")
         .padding(leftRight = 1.25.cssRem, topBottom = 1.cssRem)
         .let { base ->
             if (!isLast) base.borderBottom(1.px, LineStyle.Solid, SitePalette.surfaceBorder(colorMode))

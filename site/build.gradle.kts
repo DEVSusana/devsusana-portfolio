@@ -120,16 +120,15 @@ kobweb {
                               transform: translateY(0);
                             }
                             .editorial-card {
-                              transition: transform 180ms var(--ed-ease), border-color 180ms ease, box-shadow 180ms ease;
+                              transition: border-color 160ms ease, background-color 160ms ease;
                             }
                             .editorial-card:hover {
-                              transform: translateY(-2px);
                               border-color: var(--ed-border-hover);
-                              box-shadow: var(--ed-shadow-hover);
+                              background-color: var(--ed-surface-hover);
                             }
                             .editorial-card-arrow {
                               display: inline-block;
-                              transition: transform 180ms var(--ed-ease);
+                              transition: transform 160ms var(--ed-ease);
                             }
                             .editorial-card:hover .editorial-card-arrow {
                               transform: translateX(3px);
@@ -140,26 +139,6 @@ kobweb {
                             }
                             .editorial-link-arrow:hover {
                               transform: translateX(3px);
-                            }
-                            .editorial-milestone {
-                              transition: border-color 180ms ease, box-shadow 180ms ease;
-                            }
-                            .editorial-milestone:hover {
-                              border-color: var(--ed-border-hover);
-                              box-shadow: var(--ed-shadow-hover);
-                            }
-                            .editorial-stage-row {
-                              transition: background-color 160ms ease;
-                            }
-                            .editorial-stage-row:hover {
-                              background-color: var(--ed-surface-hover);
-                            }
-                            .editorial-thumb {
-                              transition: transform 200ms var(--ed-ease), border-color 200ms ease;
-                            }
-                            .editorial-thumb:hover {
-                              transform: scale(1.02);
-                              border-color: var(--ed-border-hover);
                             }
                             .article-reading-progress {
                               position: fixed;
@@ -186,17 +165,12 @@ kobweb {
                               .editorial-card,
                               .editorial-card-arrow,
                               .editorial-link-arrow,
-                              .editorial-milestone,
-                              .editorial-stage-row,
-                              .editorial-thumb,
                               .editorial-nav-link {
                                 transition: none !important;
                               }
                               .editorial-btn:hover,
-                              .editorial-card:hover,
                               .editorial-card:hover .editorial-card-arrow,
-                              .editorial-link-arrow:hover,
-                              .editorial-thumb:hover {
+                              .editorial-link-arrow:hover {
                                 transform: none !important;
                               }
                             }

@@ -272,7 +272,6 @@ fun ProjectsSection(modifier: Modifier = Modifier) {
                                     alt = caption,
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .classNames("editorial-thumb")
                                         .borderRadius(6.px)
                                         .border(1.px, LineStyle.Solid, SitePalette.surfaceBorder(colorMode))
                                 )

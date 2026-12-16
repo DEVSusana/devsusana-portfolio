@@ -79,16 +79,15 @@ html.has-reveal .editorial-reveal.is-visible {
   transform: translateY(0);
 }
 .editorial-card {
-  transition: transform 180ms var(--ed-ease), border-color 180ms ease, box-shadow 180ms ease;
+  transition: border-color 160ms ease, background-color 160ms ease;
 }
 .editorial-card:hover {
-  transform: translateY(-2px);
   border-color: var(--ed-border-hover);
-  box-shadow: var(--ed-shadow-hover);
+  background-color: var(--ed-surface-hover);
 }
 .editorial-card-arrow {
   display: inline-block;
-  transition: transform 180ms var(--ed-ease);
+  transition: transform 160ms var(--ed-ease);
 }
 .editorial-card:hover .editorial-card-arrow {
   transform: translateX(3px);
@@ -99,26 +98,6 @@ html.has-reveal .editorial-reveal.is-visible {
 }
 .editorial-link-arrow:hover {
   transform: translateX(3px);
-}
-.editorial-milestone {
-  transition: border-color 180ms ease, box-shadow 180ms ease;
-}
-.editorial-milestone:hover {
-  border-color: var(--ed-border-hover);
-  box-shadow: var(--ed-shadow-hover);
-}
-.editorial-stage-row {
-  transition: background-color 160ms ease;
-}
-.editorial-stage-row:hover {
-  background-color: var(--ed-surface-hover);
-}
-.editorial-thumb {
-  transition: transform 200ms var(--ed-ease), border-color 200ms ease;
-}
-.editorial-thumb:hover {
-  transform: scale(1.02);
-  border-color: var(--ed-border-hover);
 }
 .article-reading-progress {
   position: fixed;
@@ -145,17 +124,12 @@ html.has-reveal .editorial-reveal.is-visible {
   .editorial-card,
   .editorial-card-arrow,
   .editorial-link-arrow,
-  .editorial-milestone,
-  .editorial-stage-row,
-  .editorial-thumb,
   .editorial-nav-link {
     transition: none !important;
   }
   .editorial-btn:hover,
-  .editorial-card:hover,
   .editorial-card:hover .editorial-card-arrow,
-  .editorial-link-arrow:hover,
-  .editorial-thumb:hover {
+  .editorial-link-arrow:hover {
     transform: none !important;
   }
 }</style>
@@ -205,14 +179,14 @@ html.has-reveal .editorial-reveal.is-visible {
           </div>
          </a>
          <div class="kobweb-row kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-center-vert" style="border-radius: 8px; border: 1px solid rgb(228, 228, 231); background-color: rgb(255, 255, 255); padding: 2px; --kobweb-arrange-spaced-by: 2px;">
-          <div class="kobweb-box kobweb-align-center" style="border-radius: 4px; background-color: rgba(29, 78, 216, 0.08); padding: 4px 8px; cursor: pointer;">
+          <div class="editorial-nav-link kobweb-box kobweb-align-center" style="border-radius: 4px; background-color: rgba(29, 78, 216, 0.08); padding: 4px 8px; cursor: pointer;">
            <span class="silk-span-text" style="font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.76rem; font-weight: 600; color: rgb(29, 78, 216);">EN</span>
           </div>
-          <div class="kobweb-box kobweb-align-center" style="border-radius: 4px; background-color: rgba(0, 0, 0, 0); padding: 4px 8px; cursor: pointer;">
+          <div class="editorial-nav-link kobweb-box kobweb-align-center" style="border-radius: 4px; background-color: rgba(0, 0, 0, 0); padding: 4px 8px; cursor: pointer;">
            <span class="silk-span-text" style="font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.76rem; font-weight: 500; color: rgb(82, 82, 91);">ES</span>
           </div>
          </div>
-         <button class="silk-button silk-button-size_md" style="border-radius: 8px; padding: 8px;" type="button">
+         <button class="silk-button silk-button-size_md editorial-btn" style="border-radius: 8px; padding: 8px;" type="button">
           <div class="kobweb-row kobweb-arrange-center kobweb-align-center-vert">
            <svg style="overflow: visible;" width="1em" viewBox="0 0 200 200" stroke="currentColor" fill="none" stroke-width="20">
             <path d="M 175 106.583 A 75 75 0 1 1 93.417 25 A 58.333 58.333 0 0 0 175 106.583 Z"></path>
@@ -447,7 +421,7 @@ html.has-reveal .editorial-reveal.is-visible {
      <div class="kobweb-box kobweb-align-center" style="width: 100%; background-color: rgb(250, 250, 249); border-top: 1px solid rgb(228, 228, 231); padding: 2rem 1.5rem;">
       <div class="kobweb-col kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-start" style="width: 100%; max-width: 896px; --kobweb-arrange-spaced-by: 1rem;">
        <div class="kobweb-row kobweb-arrange-spaced-by kobweb-arrange-start kobweb-align-center-vert" style="--kobweb-arrange-spaced-by: 1rem;">
-        <a class="silk-link silk-link-undecorated silk-link-uncolored" style="padding: 0.35rem 0.75rem; border-radius: 6px; border: 1px solid rgb(29, 78, 216); background-color: rgba(29, 78, 216, 0.08);" href="https://github.com/DEVSusana"><span class="silk-span-text" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-weight: 500; font-size: 0.82rem;">GitHub ↗</span></a><a class="silk-link silk-link-undecorated silk-link-uncolored" style="padding: 0.35rem 0.75rem; border-radius: 6px; border: 1px solid rgb(29, 78, 216); background-color: rgba(29, 78, 216, 0.08);" href="https://www.linkedin.com/in/susanacordobaserrano/"><span class="silk-span-text" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-weight: 500; font-size: 0.82rem;">LinkedIn ↗</span></a><a class="silk-link silk-link-undecorated silk-link-uncolored" style="padding: 0.35rem 0.75rem; border-radius: 6px; border: 1px solid rgb(29, 78, 216); background-color: rgba(29, 78, 216, 0.08);" href="mailto:susanacordobaserrano@gmail.com"><span class="silk-span-text" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-weight: 500; font-size: 0.82rem;">Email ↗</span></a>
+        <a class="silk-link silk-link-undecorated silk-link-uncolored editorial-btn" style="padding: 0.35rem 0.75rem; border-radius: 6px; border: 1px solid rgb(29, 78, 216); background-color: rgba(29, 78, 216, 0.08);" href="https://github.com/DEVSusana"><span class="silk-span-text" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-weight: 500; font-size: 0.82rem;">GitHub ↗</span></a><a class="silk-link silk-link-undecorated silk-link-uncolored editorial-btn" style="padding: 0.35rem 0.75rem; border-radius: 6px; border: 1px solid rgb(29, 78, 216); background-color: rgba(29, 78, 216, 0.08);" href="https://www.linkedin.com/in/susanacordobaserrano/"><span class="silk-span-text" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-weight: 500; font-size: 0.82rem;">LinkedIn ↗</span></a><a class="silk-link silk-link-undecorated silk-link-uncolored editorial-btn" style="padding: 0.35rem 0.75rem; border-radius: 6px; border: 1px solid rgb(29, 78, 216); background-color: rgba(29, 78, 216, 0.08);" href="mailto:susanacordobaserrano@gmail.com"><span class="silk-span-text" style="color: rgb(29, 78, 216); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-weight: 500; font-size: 0.82rem;">Email ↗</span></a>
        </div>
        <span class="silk-span-text" style="color: rgb(82, 82, 91); font-family: &quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.8rem;">© 2026 Susana Córdoba Serrano · Kotlin + Kobweb</span>
       </div>

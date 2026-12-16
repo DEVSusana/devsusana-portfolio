@@ -46,6 +46,7 @@ data class AppStrings(
     val heroTagline: String,
     val heroLocation: String,
     val heroSubtitle: String,
+    val heroBadges: List<String>,
     val heroCtaHomeTutor: String,
     val heroCtaAgentic: String,
 
@@ -80,6 +81,7 @@ data class AppStrings(
     val expEyebrow: String,
     val expTitle: String,
     val expCapabilitiesTitle: String,
+    val expSkills: List<String>,
     val expMilestones: List<MilestoneStrings>,
 
     // Blog Section
@@ -107,6 +109,14 @@ val EnglishStrings = AppStrings(
     heroTagline = "Senior Software Engineer & Tech Lead · Babel (Santander) · AI Engineering Workflows",
     heroLocation = "Sevilla / Jerez de la Frontera / Remote · Spain",
     heroSubtitle = "7+ years building, modernizing, and scaling production software in demanding environments, including large-scale banking platforms (Santander, CaixaBankNow) and consumer products. Rooted in the Kotlin ecosystem (Android, KMP, Kobweb Web), I focus on clean architecture, legacy recovery, and building model-agnostic agentic tooling (AI Factory) to enforce quality before code review.",
+    heroBadges = listOf(
+        "Kotlin (Mobile, KMP & Web)",
+        "Clean Architecture",
+        "Legacy Modernization",
+        "Python & MCP",
+        "AI & CI / Evals",
+        "Edge AI & LLMs"
+    ),
     heroCtaHomeTutor = "See HomeTutorPro",
     heroCtaAgentic = "How I use AI in CI",
 
@@ -188,6 +198,21 @@ val EnglishStrings = AppStrings(
     expEyebrow = "Work history",
     expTitle = "Experience",
     expCapabilitiesTitle = "Tools I use daily",
+    expSkills = listOf(
+        "Kotlin (Android, KMP & Web)",
+        "Software & Clean Architecture",
+        "Technical Leadership",
+        "Jetpack Compose & Material 3",
+        "Legacy System Modernization",
+        "Python & MCP Servers",
+        "Agentic AI Workflows & Evals",
+        "Kotlin/JS & Kobweb Web",
+        "Room DB & Offline-First",
+        "Unit & Instrumented Testing",
+        "CI/CD (Jenkins, GitHub Actions)",
+        "iOS (Swift)",
+        "Firebase (Auth, Firestore, Hosting)"
+    ),
     expMilestones = listOf(
         MilestoneStrings(
             role = "Android Tech Lead | Senior Software Engineer",
@@ -353,7 +378,15 @@ val SpanishStrings = AppStrings(
     heroTitle = "Susana Córdoba",
     heroTagline = "Senior Software Engineer & Tech Lead · Babel (Santander) · Flujos de Ingeniería con IA",
     heroLocation = "Sevilla / Jerez de la Frontera / Remoto · España",
-    heroSubtitle = "Más de 7 años construyendo, modernizando y escalando software en producción en entornos exigentes como banca (Santander, CaixaBankNow) y producto. Con base en el ecosistema Kotlin (Android, KMP, Web con Kobweb), me enfoco en arquitectura limpia, recuperación de sistemas legacy y tooling agéntico propio (AI Factory) para asegurar la calidad antes de llegar a PR.",
+    heroSubtitle = "Más de 7 años construyendo, modernizando y escalando software en producción en entornos exigentes como banca (Santander, CaixaBankNow) y producto. Con base en el ecosistema Kotlin (Android, KMP, Web con Kobweb), me enfoco en arquitectura limpia, recuperación de sistemas legacy y herramientas agénticas propias (AI Factory) para asegurar la calidad antes de llegar a PR.",
+    heroBadges = listOf(
+        "Kotlin (Mobile, KMP y Web)",
+        "Clean Architecture",
+        "Modernización Legacy",
+        "Python y MCP",
+        "AI & CI / Evals",
+        "Edge AI y LLMs"
+    ),
     heroCtaHomeTutor = "Ver HomeTutorPro",
     heroCtaAgentic = "Cómo uso IA en CI",
 
@@ -435,6 +468,21 @@ val SpanishStrings = AppStrings(
     expEyebrow = "Trayectoria",
     expTitle = "Experiencia",
     expCapabilitiesTitle = "Con lo que trabajo a diario",
+    expSkills = listOf(
+        "Kotlin (Android, KMP y Web)",
+        "Arquitectura de Software y Clean Architecture",
+        "Liderazgo técnico",
+        "Jetpack Compose y Material 3",
+        "Modernización de sistemas legacy",
+        "Python y servidores MCP",
+        "Flujos de IA agéntica y Evals",
+        "Kotlin/JS y Kobweb Web",
+        "Room DB y Offline-First",
+        "Testing unitario e instrumentado",
+        "CI/CD (Jenkins, GitHub Actions)",
+        "iOS (Swift)",
+        "Firebase (Auth, Firestore, Hosting)"
+    ),
     expMilestones = listOf(
         MilestoneStrings(
             role = "Android Tech Lead | Senior Software Engineer",

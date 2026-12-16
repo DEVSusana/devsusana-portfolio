@@ -5,6 +5,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import com.varabyte.kobweb.compose.ui.Modifier
 import com.varabyte.kobweb.compose.ui.modifiers.borderRadius
+import com.varabyte.kobweb.compose.ui.modifiers.classNames
 import com.varabyte.kobweb.compose.ui.modifiers.padding
 import com.varabyte.kobweb.silk.components.forms.Button
 import com.varabyte.kobweb.silk.components.icons.MoonIcon
@@ -23,6 +24,7 @@ fun ThemeToggle(modifier: Modifier = Modifier) {
             colorMode = if (colorMode == ColorMode.DARK) ColorMode.LIGHT else ColorMode.DARK
         },
         modifier = modifier
+            .classNames("editorial-btn")
             .borderRadius(8.px)
             .padding(8.px)
     ) {

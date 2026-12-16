@@ -355,6 +355,7 @@ private fun NavigationBar() {
                         ThemeToggle()
                         Box(
                             modifier = Modifier
+                                .classNames("editorial-btn")
                                 .size(36.px)
                                 .borderRadius(6.px)
                                 .backgroundColor(

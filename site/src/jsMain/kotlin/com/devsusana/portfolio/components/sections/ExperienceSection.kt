@@ -3,7 +3,6 @@ package com.devsusana.portfolio.components.sections
 import androidx.compose.runtime.Composable
 import com.devsusana.portfolio.components.widgets.BadgeTone
 import com.devsusana.portfolio.components.widgets.TechBadge
-import com.devsusana.portfolio.data.ExperienceData
 import com.devsusana.portfolio.i18n.rememberStrings
 import com.devsusana.portfolio.styles.SitePalette
 import com.devsusana.portfolio.styles.fontMono
@@ -99,7 +98,7 @@ fun ExperienceSection(modifier: Modifier = Modifier) {
                     },
                 horizontalArrangement = Arrangement.Start
             ) {
-                ExperienceData.skillsList.forEach { skill ->
+                strings.expSkills.forEach { skill ->
                     TechBadge(skill)
                 }
             }
@@ -114,7 +113,6 @@ fun ExperienceSection(modifier: Modifier = Modifier) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .classNames("editorial-milestone")
                         .backgroundColor(SitePalette.surface(colorMode))
                         .borderRadius(8.px)
                         .border(1.px, LineStyle.Solid, SitePalette.surfaceBorder(colorMode))

@@ -90,6 +90,7 @@ private fun LanguageOptionPill(
 ) {
     Box(
         modifier = Modifier
+            .classNames("editorial-nav-link")
             .borderRadius(4.px)
             .backgroundColor(
                 if (isActive) SitePalette.primaryActionBg(colorMode)

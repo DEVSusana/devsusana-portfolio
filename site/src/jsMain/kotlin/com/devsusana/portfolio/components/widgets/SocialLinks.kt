@@ -53,6 +53,7 @@ private fun SocialLinkItem(label: String, url: String, colorMode: ColorMode) {
         path = url,
         variant = UndecoratedLinkVariant.then(UncoloredLinkVariant),
         modifier = Modifier
+            .classNames("editorial-btn")
             .padding(leftRight = 0.75.cssRem, topBottom = 0.35.cssRem)
             .borderRadius(6.px)
             .border(1.px, org.jetbrains.compose.web.css.LineStyle.Solid, SitePalette.primaryAction(colorMode))
