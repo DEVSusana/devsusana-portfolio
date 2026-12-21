@@ -1,13 +1,46 @@
-name: Web CI
+name: Web DevSecOps CI
 
 on:
   pull_request:
     branches: [ main, develop ]
+  push:
+    branches: [ develop ]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  build_and_verify:
+  security_scan:
+    name: Secret & Vulnerability Scan
     runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
+      - name: Scan for hardcoded secrets (Gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Scan dependencies & config (Trivy)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln,misconfig
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
+
+  build_and_verify:
+    name: Build, Export & Security Gates
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -27,8 +60,11 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Export static Kobweb site
-        run: ./gradlew kobwebExport --no-daemon --stacktrace
+      - name: Clean public directory before export
+        run: rm -rf public/*
 
-      - name: Verify exported HTML and internal links
+      - name: Export and package Kobweb static site
+        run: ./gradlew :site:packageForFirebase --no-daemon --stacktrace
+
+      - name: Verify exported HTML, links, CSP & security headers
         run: python3 scripts/verify_export.py

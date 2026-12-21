@@ -32,38 +32,7 @@ kobweb {
                     src = "https://www.googletagmanager.com/gtag/js?id=G-RWDK35L1YX"
                 }
                 script {
-                    unsafe {
-                        raw(
-                            """
-                            window.dataLayer = window.dataLayer || [];
-                            function gtag(){dataLayer.push(arguments);}
-                            gtag('js', new Date());
-                            gtag('config', 'G-RWDK35L1YX');
-                            """.trimIndent()
-                        )
-                    }
-                }
-                script {
-                    unsafe {
-                        raw(
-                            """
-                            (function() {
-                              try {
-                                if (localStorage.getItem('devsusana:colorMode') === 'DARK') {
-                                  document.documentElement.setAttribute('data-theme', 'dark');
-                                  document.documentElement.style.backgroundColor = '#111113';
-                                  var s = document.createElement('style');
-                                  s.id = 'pre-dark-mask';
-                                  s.textContent = 'body{background-color:#111113!important;opacity:0;}';
-                                  document.head.appendChild(s);
-                                } else {
-                                  document.documentElement.setAttribute('data-theme', 'light');
-                                }
-                              } catch (e) {}
-                            })();
-                            """.trimIndent()
-                        )
-                    }
+                    src = "/js/init.js"
                 }
                 style {
                     unsafe {
@@ -202,7 +171,9 @@ kotlin {
 tasks.register<Copy>("packageForFirebase") {
     dependsOn("kobwebExport")
     duplicatesStrategy = DuplicatesStrategy.INCLUDE
-    from(".kobweb/site/system")
+    from(".kobweb/site/system") {
+        exclude("*.map", "index.html")
+    }
     from(".kobweb/site/resources")
     from(".kobweb/site/pages")
     into(rootProject.layout.projectDirectory.dir("public"))
