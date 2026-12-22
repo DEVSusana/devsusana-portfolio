@@ -1,10 +1,11 @@
 package com.devsusana.portfolio.components.sections
 
 import androidx.compose.runtime.Composable
+import com.devsusana.portfolio.components.widgets.BadgeTone
 import com.devsusana.portfolio.components.widgets.TechBadge
-import com.devsusana.portfolio.data.ExperienceData
 import com.devsusana.portfolio.i18n.rememberStrings
 import com.devsusana.portfolio.styles.SitePalette
+import com.devsusana.portfolio.styles.fontMono
 import com.varabyte.kobweb.compose.css.FontWeight
 import com.varabyte.kobweb.compose.foundation.layout.Arrangement
 import com.varabyte.kobweb.compose.foundation.layout.Box
@@ -16,11 +17,11 @@ import com.varabyte.kobweb.compose.ui.modifiers.*
 import com.varabyte.kobweb.compose.ui.styleModifier
 import com.varabyte.kobweb.silk.components.text.SpanText
 import com.varabyte.kobweb.silk.theme.colors.ColorMode
+import org.jetbrains.compose.web.css.LineStyle
 import org.jetbrains.compose.web.css.cssRem
 import org.jetbrains.compose.web.css.px
 import org.jetbrains.compose.web.dom.H2
 import org.jetbrains.compose.web.dom.H3
-import org.jetbrains.compose.web.dom.P
 
 /**
  * Career timeline and technical competencies section.
@@ -34,53 +35,58 @@ fun ExperienceSection(modifier: Modifier = Modifier) {
         modifier = modifier
             .fillMaxWidth()
             .id("experience")
+            .classNames("editorial-reveal")
             .styleModifier { property("scroll-margin-top", "5rem") }
-            .padding(topBottom = 3.cssRem),
+            .padding(topBottom = 3.5.cssRem),
+        horizontalAlignment = Alignment.Start,
         verticalArrangement = Arrangement.spacedBy(2.cssRem)
     ) {
-        // Section Header
+        // Section Header (no redundant summary paragraph)
         Column(verticalArrangement = Arrangement.spacedBy(0.5.cssRem)) {
-            SpanText(
-                text = strings.expEyebrow,
-                modifier = Modifier
-                    .color(SitePalette.androidGreen)
-                    .fontSize(0.9.cssRem)
-                    .fontWeight(FontWeight.Bold)
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(0.6.cssRem)
+            ) {
+                SpanText(
+                    text = "04 /",
+                    modifier = Modifier
+                        .color(SitePalette.primaryAction(colorMode))
+                        .fontMono()
+                        .fontSize(0.9.cssRem)
+                        .fontWeight(FontWeight.SemiBold)
+                )
+                SpanText(
+                    text = strings.expEyebrow,
+                    modifier = Modifier
+                        .color(SitePalette.textSecondary(colorMode))
+                        .fontMono()
+                        .fontSize(0.85.cssRem)
+                )
+            }
 
-            H2 {
+            H2(attrs = { style { property("margin", "0") } }) {
                 SpanText(
                     text = strings.expTitle,
                     modifier = Modifier
                         .color(SitePalette.textPrimary(colorMode))
-                        .fontSize(2.cssRem)
+                        .styleModifier { property("font-size", "clamp(1.35rem, 3.5vw, 1.85rem)") }
                         .fontWeight(FontWeight.Bold)
-                )
-            }
-
-            P {
-                SpanText(
-                    text = strings.expSummary,
-                    modifier = Modifier
-                        .color(SitePalette.textSecondary(colorMode))
-                        .fontSize(1.05.cssRem)
-                        .lineHeight(1.6.cssRem)
                 )
             }
         }
 
-        // Skills Grid
+        // Core Technical Capabilities
         Column(
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(0.75.cssRem)
         ) {
-            H3 {
+            H3(attrs = { style { property("margin", "0") } }) {
                 SpanText(
                     text = strings.expCapabilitiesTitle,
                     modifier = Modifier
                         .color(SitePalette.textPrimary(colorMode))
-                        .fontSize(1.2.cssRem)
-                        .fontWeight(FontWeight.Bold)
+                        .fontSize(1.05.cssRem)
+                        .fontWeight(FontWeight.SemiBold)
                 )
             }
             Row(
@@ -88,20 +94,17 @@ fun ExperienceSection(modifier: Modifier = Modifier) {
                     .fillMaxWidth()
                     .styleModifier {
                         property("flex-wrap", "wrap")
-                        property("gap", "0.6rem")
+                        property("gap", "0.5rem")
                     },
                 horizontalArrangement = Arrangement.Start
             ) {
-                ExperienceData.skillsList.forEach { skill ->
-                    TechBadge(
-                        skill,
-                        highlight = skill.contains("Android") || skill.contains("Compose") || skill.contains("Agentic")
-                    )
+                strings.expSkills.forEach { skill ->
+                    TechBadge(skill)
                 }
             }
         }
 
-        // Milestones
+        // Career Milestones
         Column(
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(1.cssRem)
@@ -111,32 +114,44 @@ fun ExperienceSection(modifier: Modifier = Modifier) {
                     modifier = Modifier
                         .fillMaxWidth()
                         .backgroundColor(SitePalette.surface(colorMode))
-                        .borderRadius(12.px)
-                        .border(1.px, org.jetbrains.compose.web.css.LineStyle.Solid, SitePalette.surfaceBorder(colorMode))
-                        .padding(1.5.cssRem)
+                        .borderRadius(8.px)
+                        .border(1.px, LineStyle.Solid, SitePalette.surfaceBorder(colorMode))
+                        .styleModifier {
+                            property("padding", "clamp(1.1rem, 2.5vw, 1.5rem)")
+                        }
                 ) {
                     Column(
                         modifier = Modifier.fillMaxWidth(),
                         verticalArrangement = Arrangement.spacedBy(0.75.cssRem)
                     ) {
                         Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .styleModifier {
+                                    property("flex-wrap", "wrap")
+                                    property("justify-content", "space-between")
+                                    property("align-items", "flex-start")
+                                    property("gap", "0.5rem")
+                                }
                         ) {
-                            Column {
+                            Column(
+                                modifier = Modifier.styleModifier {
+                                    property("flex", "1 1 220px")
+                                },
+                                verticalArrangement = Arrangement.spacedBy(0.2.cssRem)
+                            ) {
                                 SpanText(
                                     text = milestone.role,
                                     modifier = Modifier
                                         .color(SitePalette.textPrimary(colorMode))
-                                        .fontWeight(FontWeight.Bold)
-                                        .fontSize(1.15.cssRem)
+                                        .fontWeight(FontWeight.SemiBold)
+                                        .fontSize(1.1.cssRem)
                                 )
                                 SpanText(
                                     text = milestone.company,
                                     modifier = Modifier
                                         .color(SitePalette.primaryAction(colorMode))
-                                        .fontSize(0.95.cssRem)
+                                        .fontSize(0.92.cssRem)
                                         .fontWeight(FontWeight.Medium)
                                 )
                             }
@@ -144,24 +159,32 @@ fun ExperienceSection(modifier: Modifier = Modifier) {
                                 text = milestone.period,
                                 modifier = Modifier
                                     .color(SitePalette.textSecondary(colorMode))
-                                    .fontSize(0.85.cssRem)
+                                    .fontMono()
+                                    .fontSize(0.82.cssRem)
+                                    .styleModifier {
+                                        property("white-space", "nowrap")
+                                    }
                             )
                         }
 
-                        SpanText(
-                            text = milestone.summary,
-                            modifier = Modifier
-                                .color(SitePalette.textSecondary(colorMode))
-                                .lineHeight(1.5.cssRem)
-                        )
+                        if (milestone.summary.isNotBlank()) {
+                            SpanText(
+                                text = milestone.summary,
+                                modifier = Modifier
+                                    .color(SitePalette.textSecondary(colorMode))
+                                    .fontSize(0.95.cssRem)
+                                    .lineHeight(1.55.cssRem)
+                            )
+                        }
 
-                        Column(verticalArrangement = Arrangement.spacedBy(0.35.cssRem)) {
+                        Column(verticalArrangement = Arrangement.spacedBy(0.4.cssRem)) {
                             milestone.highlights.forEach { highlight ->
                                 SpanText(
                                     text = "• $highlight",
                                     modifier = Modifier
                                         .color(SitePalette.textSecondary(colorMode))
                                         .fontSize(0.9.cssRem)
+                                        .lineHeight(1.5.cssRem)
                                 )
                             }
                         }

@@ -2,6 +2,7 @@ package com.devsusana.portfolio.components.blog
 
 import androidx.compose.runtime.*
 import com.devsusana.portfolio.components.layouts.PageLayout
+import com.devsusana.portfolio.components.widgets.NightOwlCode
 import com.devsusana.portfolio.components.widgets.TechBadge
 import com.devsusana.portfolio.styles.SitePalette
 import com.varabyte.kobweb.compose.css.Cursor
@@ -15,6 +16,7 @@ import com.varabyte.kobweb.compose.ui.Modifier
 import com.varabyte.kobweb.compose.ui.graphics.Color
 import com.varabyte.kobweb.compose.ui.modifiers.*
 import com.varabyte.kobweb.compose.ui.styleModifier
+import com.varabyte.kobweb.silk.components.icons.fa.FaArrowLeft
 import com.varabyte.kobweb.silk.components.layout.HorizontalDivider
 import com.varabyte.kobweb.silk.components.navigation.Link
 import com.varabyte.kobweb.silk.components.navigation.UncoloredLinkVariant
@@ -72,25 +74,17 @@ fun ArticleScaffold(
                     variant = UndecoratedLinkVariant.then(UncoloredLinkVariant),
                     modifier = Modifier.cursor(Cursor.Pointer)
                 ) {
-                    Row(
+                    Box(
                         modifier = Modifier
                             .size(34.px)
-                            .borderRadius(8.px)
-                            .backgroundColor(
-                                if (colorMode.isDark) Color.rgba(255, 255, 255, 0.06f)
-                                else Color.rgba(0, 0, 0, 0.05f)
-                            )
-                            .border(1.px, LineStyle.Solid, SitePalette.surfaceBorder(colorMode)),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.Center
+                            .borderRadius(6.px)
+                            .backgroundColor(SitePalette.surface(colorMode))
+                            .border(1.px, LineStyle.Solid, SitePalette.surfaceBorder(colorMode))
+                            .color(SitePalette.primaryAction(colorMode))
+                            .fontSize(0.85.cssRem),
+                        contentAlignment = Alignment.Center
                     ) {
-                        SpanText(
-                            text = "←",
-                            modifier = Modifier
-                                .fontSize(1.2.cssRem)
-                                .fontWeight(FontWeight.Bold)
-                                .color(if (colorMode.isDark) SitePalette.androidGreen else Color.rgb(0x04, 0x78, 0x57))
-                        )
+                        FaArrowLeft()
                     }
                 }
             }
@@ -102,8 +96,8 @@ fun ArticleScaffold(
                     .backgroundColor(SitePalette.surface(colorMode))
                     .borderRadius(16.px)
                     .border(1.px, LineStyle.Solid, SitePalette.surfaceBorder(colorMode))
-                    .padding(leftRight = 2.25.cssRem, top = 2.cssRem, bottom = 3.cssRem)
                     .styleModifier {
+                        property("padding", "clamp(1rem, 3vw, 2.25rem)")
                         property(
                             "box-shadow",
                             if (colorMode.isDark) "0 10px 30px -10px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.3)"
@@ -130,13 +124,13 @@ fun ArticleScaffold(
                         )
                     }
 
-                    // H1 Title
+                    // H1 Title with responsive fluid typography
                     H1 {
                         SpanText(
                             text = title,
                             modifier = Modifier
                                 .color(SitePalette.textPrimary(colorMode))
-                                .fontSize(2.15.cssRem)
+                                .styleModifier { property("font-size", "clamp(1.35rem, 4.5vw, 2.15rem)") }
                                 .fontWeight(FontWeight.Bold)
                                 .lineHeight(1.25)
                         )
@@ -184,7 +178,7 @@ fun ArticleSectionHeader(title: String) {
                 text = title,
                 modifier = Modifier
                     .color(SitePalette.textPrimary(colorMode))
-                    .fontSize(1.45.cssRem)
+                    .styleModifier { property("font-size", "clamp(1.2rem, 3.5vw, 1.45rem)") }
                     .fontWeight(FontWeight.Bold)
                     .lineHeight(1.35)
             )
@@ -252,28 +246,29 @@ fun CodeSnippet(code: String, language: String = "Kotlin") {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .borderRadius(12.px)
-            .backgroundColor(Color.rgb(0x09, 0x0D, 0x16))
-            .border(1.px, LineStyle.Solid, if (colorMode.isDark) Color.rgb(0x1E, 0x29, 0x3B) else Color.rgb(0x33, 0x41, 0x55))
+            .borderRadius(8.px)
+            .backgroundColor(Color.rgb(0x01, 0x16, 0x27))
+            .border(1.px, LineStyle.Solid, Color.rgb(0x1D, 0x3B, 0x53))
             .margin(topBottom = 1.25.cssRem)
+            .overflow(com.varabyte.kobweb.compose.css.Overflow.Hidden)
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
-            // Code header bar
+            // Night Owl Code header bar
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .backgroundColor(Color.rgba(255, 255, 255, 0.04f))
+                    .backgroundColor(Color.rgb(0x01, 0x11, 0x1D))
                     .padding(leftRight = 1.cssRem, topBottom = 0.5.cssRem)
-                    .borderBottom(1.px, LineStyle.Solid, Color.rgba(255, 255, 255, 0.08f)),
+                    .borderBottom(1.px, LineStyle.Solid, Color.rgb(0x1D, 0x3B, 0x53)),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 SpanText(
                     text = language.uppercase(),
                     modifier = Modifier
-                        .color(SitePalette.androidGreen)
+                        .color(Color.rgb(0x7F, 0xDB, 0xCA))
                         .fontSize(0.75.cssRem)
-                        .fontWeight(FontWeight.Bold)
+                        .fontWeight(FontWeight.SemiBold)
                         .fontFamily("ui-monospace", "JetBrains Mono", "monospace")
                 )
 
@@ -281,11 +276,11 @@ fun CodeSnippet(code: String, language: String = "Kotlin") {
                 Box(
                     modifier = Modifier
                         .cursor(Cursor.Pointer)
-                        .borderRadius(6.px)
+                        .borderRadius(4.px)
                         .padding(leftRight = 8.px, topBottom = 4.px)
                         .backgroundColor(
-                            if (copied) Color.rgba(61, 220, 132, 0.2f)
-                            else Color.rgba(255, 255, 255, 0.06f)
+                            if (copied) Color.rgba(127, 219, 202, 0.16f)
+                            else Color.rgba(130, 170, 255, 0.10f)
                         )
                         .onClick {
                             try {
@@ -297,7 +292,7 @@ fun CodeSnippet(code: String, language: String = "Kotlin") {
                     SpanText(
                         text = if (copied) "✓ Copied" else "Copy",
                         modifier = Modifier
-                            .color(if (copied) SitePalette.androidGreen else Color.rgb(0x94, 0xA3, 0xB8))
+                            .color(if (copied) Color.rgb(0x7F, 0xDB, 0xCA) else Color.rgb(0x82, 0xAA, 0xFF))
                             .fontSize(0.75.cssRem)
                             .fontWeight(FontWeight.Medium)
                     )
@@ -313,27 +308,12 @@ fun CodeSnippet(code: String, language: String = "Kotlin") {
                         property("overflow-x", "auto")
                     }
             ) {
-                Pre(
-                    attrs = {
-                        style {
-                            property("margin", "0")
-                            property("padding", "0")
-                            property("box-sizing", "border-box")
-                            property("width", "100%")
-                            property("white-space", "pre-wrap")
-                            property("word-break", "break-word")
-                            property("overflow-wrap", "anywhere")
-                            property("font-family", "ui-monospace, 'JetBrains Mono', 'Fira Code', monospace")
-                            property("font-size", "0.9rem")
-                            property("line-height", "1.65")
-                            property("color", "#E2E8F0")
-                        }
-                    }
-                ) {
-                    Code {
-                        Text(code)
-                    }
-                }
+                NightOwlCode(
+                    code = code,
+                    fontSize = "0.9rem",
+                    lineHeight = "1.65",
+                    wrap = true
+                )
             }
         }
     }

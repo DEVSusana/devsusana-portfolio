@@ -4,19 +4,18 @@
 kotlin-js-store/
 build/
 site/build/
-.kobweb/
-**/.kobweb/
+**/.kobweb/site/
+**/.kobweb/server/
 *.map
 
 # Node / JS
 node_modules/
 
-# Python & Virtual Environments (agents_web)
+# Python & AI Factory telemetry
 __pycache__/
 *.py[cod]
 *$py.class
-agents_web/.venv/
-agents_web/config.py
+.agents/.telemetry/
 
 # Internal / Reference drafts
 PONENCIA_*.md

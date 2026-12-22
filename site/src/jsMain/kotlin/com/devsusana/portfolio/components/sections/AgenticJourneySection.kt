@@ -1,9 +1,12 @@
 package com.devsusana.portfolio.components.sections
 
 import androidx.compose.runtime.Composable
+import com.devsusana.portfolio.components.widgets.BadgeTone
 import com.devsusana.portfolio.components.widgets.TechBadge
+import com.devsusana.portfolio.i18n.AgentPipelineStage
 import com.devsusana.portfolio.i18n.rememberStrings
 import com.devsusana.portfolio.styles.SitePalette
+import com.devsusana.portfolio.styles.fontMono
 import com.varabyte.kobweb.compose.css.FontWeight
 import com.varabyte.kobweb.compose.foundation.layout.Arrangement
 import com.varabyte.kobweb.compose.foundation.layout.Box
@@ -18,15 +21,16 @@ import com.varabyte.kobweb.silk.components.navigation.UncoloredLinkVariant
 import com.varabyte.kobweb.silk.components.navigation.UndecoratedLinkVariant
 import com.varabyte.kobweb.silk.components.text.SpanText
 import com.varabyte.kobweb.silk.theme.colors.ColorMode
+import org.jetbrains.compose.web.css.LineStyle
 import org.jetbrains.compose.web.css.cssRem
-import org.jetbrains.compose.web.css.percent
 import org.jetbrains.compose.web.css.px
 import org.jetbrains.compose.web.dom.H2
 import org.jetbrains.compose.web.dom.H3
 import org.jetbrains.compose.web.dom.P
 
 /**
- * Section highlighting Susana's learning journey and practical architecture in Agentic Programming.
+ * Technical pipeline section detailing the 5-agent audit architecture,
+ * deterministic AGENTS.md guardrails, and HTTP 429 resilience.
  */
 @Composable
 fun AgenticJourneySection(modifier: Modifier = Modifier) {
@@ -37,84 +41,113 @@ fun AgenticJourneySection(modifier: Modifier = Modifier) {
         modifier = modifier
             .fillMaxWidth()
             .id("agentic")
+            .classNames("editorial-reveal")
             .styleModifier { property("scroll-margin-top", "5rem") }
-            .padding(topBottom = 3.cssRem),
-        verticalArrangement = Arrangement.spacedBy(1.5.cssRem)
+            .padding(topBottom = 3.5.cssRem)
+            .borderBottom(1.px, LineStyle.Solid, SitePalette.surfaceBorder(colorMode)),
+        horizontalAlignment = Alignment.Start,
+        verticalArrangement = Arrangement.spacedBy(1.75.cssRem)
     ) {
         // Section Header
         Column(verticalArrangement = Arrangement.spacedBy(0.5.cssRem)) {
-            SpanText(
-                text = strings.agenticEyebrow,
-                modifier = Modifier
-                    .color(SitePalette.accentPurple)
-                    .fontSize(0.9.cssRem)
-                    .fontWeight(FontWeight.Bold)
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(0.6.cssRem)
+            ) {
+                SpanText(
+                    text = "02 /",
+                    modifier = Modifier
+                        .color(SitePalette.primaryAction(colorMode))
+                        .fontMono()
+                        .fontSize(0.9.cssRem)
+                        .fontWeight(FontWeight.SemiBold)
+                )
+                SpanText(
+                    text = strings.agenticEyebrow,
+                    modifier = Modifier
+                        .color(SitePalette.textSecondary(colorMode))
+                        .fontMono()
+                        .fontSize(0.85.cssRem)
+                )
+            }
 
-            H2 {
+            H2(attrs = { style { property("margin", "0") } }) {
                 SpanText(
                     text = strings.agenticTitle,
                     modifier = Modifier
                         .color(SitePalette.textPrimary(colorMode))
-                        .fontSize(2.cssRem)
+                        .styleModifier { property("font-size", "clamp(1.35rem, 3.5vw, 1.85rem)") }
                         .fontWeight(FontWeight.Bold)
                 )
             }
 
-            P {
+            P(attrs = { style { property("margin", "0") } }) {
                 SpanText(
                     text = strings.agenticSubtitle,
                     modifier = Modifier
                         .color(SitePalette.textSecondary(colorMode))
-                        .fontSize(1.1.cssRem)
+                        .fontSize(1.cssRem)
+                        .lineHeight(1.6.cssRem)
                 )
             }
         }
 
-        // Three Core Pillars of Agentic Engineering
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(1.cssRem)
+        // 5-Agent Technical Pipeline
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .backgroundColor(SitePalette.surface(colorMode))
+                .borderRadius(8.px)
+                .border(1.px, LineStyle.Solid, SitePalette.surfaceBorder(colorMode))
+                .overflow(com.varabyte.kobweb.compose.css.Overflow.Hidden)
         ) {
-            AgenticPillarCard(
-                title = strings.agenticPillar1Title,
-                description = strings.agenticPillar1Desc,
-                colorMode = colorMode,
-                modifier = Modifier.fillMaxWidth(33.3.percent)
-            )
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .backgroundColor(SitePalette.background(colorMode))
+                    .padding(leftRight = 1.25.cssRem, topBottom = 0.85.cssRem)
+                    .borderBottom(1.px, LineStyle.Solid, SitePalette.surfaceBorder(colorMode))
+            ) {
+                SpanText(
+                    text = strings.agenticPipelineTitle,
+                    modifier = Modifier
+                        .color(SitePalette.textPrimary(colorMode))
+                        .fontMono()
+                        .fontSize(0.85.cssRem)
+                        .fontWeight(FontWeight.SemiBold)
+                )
+            }
 
-            AgenticPillarCard(
-                title = strings.agenticPillar2Title,
-                description = strings.agenticPillar2Desc,
-                colorMode = colorMode,
-                modifier = Modifier.fillMaxWidth(33.3.percent)
-            )
-
-            AgenticPillarCard(
-                title = strings.agenticPillar3Title,
-                description = strings.agenticPillar3Desc,
-                colorMode = colorMode,
-                modifier = Modifier.fillMaxWidth(33.3.percent)
-            )
+            strings.agenticStages.forEachIndexed { index, stage ->
+                PipelineStageRow(
+                    index = index + 1,
+                    stage = stage,
+                    isLast = index == strings.agenticStages.lastIndex,
+                    colorMode = colorMode
+                )
+            }
         }
 
-        // Practical Takeaways Box
+        // Core Philosophy Callout
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .backgroundColor(SitePalette.surface(colorMode))
-                .borderRadius(16.px)
-                .border(1.px, org.jetbrains.compose.web.css.LineStyle.Solid, SitePalette.surfaceBorder(colorMode))
-                .padding(2.cssRem)
+                .borderRadius(6.px)
+                .border(1.px, LineStyle.Solid, SitePalette.surfaceBorder(colorMode))
+                .borderLeft(3.px, LineStyle.Solid, SitePalette.primaryAction(colorMode))
+                .styleModifier {
+                    property("padding", "clamp(1rem, 2.5vw, 1.5rem)")
+                }
         ) {
-            Column(verticalArrangement = Arrangement.spacedBy(1.cssRem)) {
-                H3 {
+            Column(verticalArrangement = Arrangement.spacedBy(0.75.cssRem)) {
+                H3(attrs = { style { property("margin", "0") } }) {
                     SpanText(
                         text = strings.agenticPhilosophyTitle,
                         modifier = Modifier
                             .color(SitePalette.textPrimary(colorMode))
-                            .fontSize(1.25.cssRem)
-                            .fontWeight(FontWeight.Bold)
+                            .fontSize(1.05.cssRem)
+                            .fontWeight(FontWeight.SemiBold)
                     )
                 }
 
@@ -122,29 +155,37 @@ fun AgenticJourneySection(modifier: Modifier = Modifier) {
                     text = strings.agenticPhilosophyText,
                     modifier = Modifier
                         .color(SitePalette.textSecondary(colorMode))
+                        .fontSize(0.95.cssRem)
                         .lineHeight(1.6.cssRem)
                 )
 
                 Row(
-                    horizontalArrangement = Arrangement.spacedBy(0.5.cssRem),
-                    modifier = Modifier.padding(top = 0.5.cssRem)
+                    modifier = Modifier
+                        .padding(top = 0.25.cssRem)
+                        .styleModifier {
+                            property("flex-wrap", "wrap")
+                            property("gap", "0.5rem")
+                        }
                 ) {
-                    TechBadge("Gemini 2.0 / 3.0", highlight = true)
-                    TechBadge("Prompt Engineering")
-                    TechBadge("Automated CI Audits")
-                    TechBadge("Self-Healing Code")
+                    strings.agenticBadges.forEach { badge ->
+                        TechBadge(badge)
+                    }
                 }
 
                 Link(
-                    path = "#blog",
+                    path = "/posts/${strings.agenticBlogSlug}",
                     variant = UndecoratedLinkVariant.then(UncoloredLinkVariant),
-                    modifier = Modifier.padding(top = 0.5.cssRem)
+                    modifier = Modifier
+                        .padding(top = 0.25.cssRem)
+                        .classNames("editorial-link-arrow")
                 ) {
                     SpanText(
                         text = strings.agenticBlogLink,
                         modifier = Modifier
-                            .color(SitePalette.accentPurple)
-                            .fontWeight(FontWeight.Bold)
+                            .color(SitePalette.primaryAction(colorMode))
+                            .fontMono()
+                            .fontSize(0.85.cssRem)
+                            .fontWeight(FontWeight.Medium)
                     )
                 }
             }
@@ -153,35 +194,77 @@ fun AgenticJourneySection(modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun AgenticPillarCard(
-    title: String,
-    description: String,
-    colorMode: ColorMode,
-    modifier: Modifier = Modifier
+private fun PipelineStageRow(
+    index: Int,
+    stage: AgentPipelineStage,
+    isLast: Boolean,
+    colorMode: ColorMode
 ) {
-    Box(
-        modifier = modifier
-            .backgroundColor(SitePalette.surface(colorMode))
-            .borderRadius(12.px)
-            .border(1.px, org.jetbrains.compose.web.css.LineStyle.Solid, SitePalette.surfaceBorder(colorMode))
-            .padding(1.25.cssRem)
-    ) {
-        Column(verticalArrangement = Arrangement.spacedBy(0.75.cssRem)) {
-            SpanText(
-                text = title,
-                modifier = Modifier
-                    .color(SitePalette.textPrimary(colorMode))
-                    .fontWeight(FontWeight.Bold)
-                    .fontSize(1.05.cssRem)
-            )
-
-            SpanText(
-                text = description,
-                modifier = Modifier
-                    .color(SitePalette.textSecondary(colorMode))
-                    .fontSize(0.9.cssRem)
-                    .lineHeight(1.45.cssRem)
-            )
+    val rowModifier = Modifier
+        .fillMaxWidth()
+        .padding(leftRight = 1.25.cssRem, topBottom = 1.cssRem)
+        .let { base ->
+            if (!isLast) base.borderBottom(1.px, LineStyle.Solid, SitePalette.surfaceBorder(colorMode))
+            else base
         }
+
+    Column(
+        modifier = rowModifier,
+        verticalArrangement = Arrangement.spacedBy(0.45.cssRem)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .styleModifier {
+                    property("flex-wrap", "wrap")
+                    property("justify-content", "space-between")
+                    property("align-items", "center")
+                    property("gap", "0.5rem")
+                }
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(0.65.cssRem)
+            ) {
+                SpanText(
+                    text = "0$index",
+                    modifier = Modifier
+                        .color(SitePalette.primaryAction(colorMode))
+                        .fontMono()
+                        .fontSize(0.82.cssRem)
+                        .fontWeight(FontWeight.SemiBold)
+                )
+                SpanText(
+                    text = stage.name,
+                    modifier = Modifier
+                        .color(SitePalette.textPrimary(colorMode))
+                        .fontSize(1.cssRem)
+                        .fontWeight(FontWeight.SemiBold)
+                )
+            }
+            Box(
+                modifier = Modifier
+                    .backgroundColor(SitePalette.background(colorMode))
+                    .borderRadius(4.px)
+                    .padding(leftRight = 0.5.cssRem, topBottom = 0.15.cssRem)
+                    .border(1.px, LineStyle.Solid, SitePalette.surfaceBorder(colorMode))
+            ) {
+                SpanText(
+                    text = stage.input,
+                    modifier = Modifier
+                        .color(SitePalette.textSecondary(colorMode))
+                        .fontMono()
+                        .fontSize(0.76.cssRem)
+                )
+            }
+        }
+
+        SpanText(
+            text = stage.validates,
+            modifier = Modifier
+                .color(SitePalette.textSecondary(colorMode))
+                .fontSize(0.92.cssRem)
+                .lineHeight(1.55.cssRem)
+        )
     }
 }

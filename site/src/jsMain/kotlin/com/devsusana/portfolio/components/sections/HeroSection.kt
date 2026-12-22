@@ -1,17 +1,20 @@
 package com.devsusana.portfolio.components.sections
 
 import androidx.compose.runtime.Composable
+import com.devsusana.portfolio.components.widgets.BadgeTone
+import com.devsusana.portfolio.components.widgets.ProfileAvatar
 import com.devsusana.portfolio.components.widgets.SocialLinks
 import com.devsusana.portfolio.components.widgets.TechBadge
 import com.devsusana.portfolio.i18n.rememberStrings
 import com.devsusana.portfolio.styles.SitePalette
+import com.devsusana.portfolio.styles.fontMono
 import com.varabyte.kobweb.compose.css.FontWeight
 import com.varabyte.kobweb.compose.foundation.layout.Arrangement
-import com.varabyte.kobweb.compose.foundation.layout.Box
 import com.varabyte.kobweb.compose.foundation.layout.Column
 import com.varabyte.kobweb.compose.foundation.layout.Row
 import com.varabyte.kobweb.compose.ui.Alignment
 import com.varabyte.kobweb.compose.ui.Modifier
+import com.varabyte.kobweb.compose.ui.graphics.Color
 import com.varabyte.kobweb.compose.ui.modifiers.*
 import com.varabyte.kobweb.compose.ui.styleModifier
 import com.varabyte.kobweb.silk.components.navigation.Link
@@ -19,13 +22,15 @@ import com.varabyte.kobweb.silk.components.navigation.UncoloredLinkVariant
 import com.varabyte.kobweb.silk.components.navigation.UndecoratedLinkVariant
 import com.varabyte.kobweb.silk.components.text.SpanText
 import com.varabyte.kobweb.silk.theme.colors.ColorMode
+import org.jetbrains.compose.web.css.LineStyle
 import org.jetbrains.compose.web.css.cssRem
 import org.jetbrains.compose.web.css.px
 import org.jetbrains.compose.web.dom.H1
 import org.jetbrains.compose.web.dom.P
 
 /**
- * Hero section introducing Susana Córdoba, her role, technical pillars, and primary calls to action.
+ * Editorial hero section introducing Susana Córdoba, her current role, location,
+ * technical stack, and primary navigation actions.
  */
 @Composable
 fun HeroSection(modifier: Modifier = Modifier) {
@@ -36,121 +41,119 @@ fun HeroSection(modifier: Modifier = Modifier) {
         modifier = modifier
             .fillMaxWidth()
             .id("home")
-            .padding(topBottom = 3.cssRem),
-        horizontalAlignment = Alignment.CenterHorizontally,
+            .padding(top = 2.cssRem, bottom = 3.5.cssRem)
+            .borderBottom(1.px, LineStyle.Solid, SitePalette.surfaceBorder(colorMode)),
+        horizontalAlignment = Alignment.Start,
         verticalArrangement = Arrangement.spacedBy(1.5.cssRem)
     ) {
-        // Eyebrow Pill / Lema destacado
-        Box(
+        // Identity Row: Avatar + Role & Location
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(1.cssRem),
             modifier = Modifier
-                .borderRadius(999.px)
-                .backgroundColor(
-                    if (colorMode.isDark) com.varabyte.kobweb.compose.ui.graphics.Color.rgba(61, 220, 132, 0.12f)
-                    else com.varabyte.kobweb.compose.ui.graphics.Color.rgba(61, 220, 132, 0.1f)
-                )
-                .border(1.px, org.jetbrains.compose.web.css.LineStyle.Solid, SitePalette.androidGreen)
-                .padding(leftRight = 1.cssRem, topBottom = 0.4.cssRem)
+                .classNames("editorial-fade-up")
+                .styleModifier {
+                    property("flex-wrap", "wrap")
+                }
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(0.5.cssRem)
-            ) {
-                SpanText("⚡", modifier = Modifier.fontSize(0.85.cssRem))
+            ProfileAvatar(sizePx = 64)
+            Column(verticalArrangement = Arrangement.spacedBy(0.2.cssRem)) {
                 SpanText(
                     text = strings.heroTagline,
                     modifier = Modifier
-                        .color(SitePalette.androidGreen)
+                        .color(SitePalette.primaryAction(colorMode))
+                        .fontMono()
                         .fontSize(0.85.cssRem)
-                        .fontWeight(FontWeight.Bold)
+                        .fontWeight(FontWeight.Medium)
+                )
+                SpanText(
+                    text = strings.heroLocation,
+                    modifier = Modifier
+                        .color(SitePalette.textSecondary(colorMode))
+                        .fontMono()
+                        .fontSize(0.8.cssRem)
                 )
             }
         }
 
-        // Main Title (H1 for SEO) - Tamaño ajustado a 1.85rem para evitar saltos de línea antiestéticos con gradiente moderno
-        H1 {
+        // Main Title (H1) — Flat high-contrast typography, left-aligned
+        H1(attrs = {
+            classes("editorial-fade-up", "editorial-delay-1")
+            style {
+                property("text-align", "left")
+                property("margin", "0")
+                property("line-height", "1.2")
+            }
+        }) {
             SpanText(
-                text = "Susana Córdoba",
+                text = strings.heroTitle,
                 modifier = Modifier
                     .color(SitePalette.textPrimary(colorMode))
-                    .fontSize(1.85.cssRem)
-                    .fontWeight(FontWeight.ExtraBold)
-            )
-            SpanText(
-                text = " — ",
-                modifier = Modifier
-                    .color(SitePalette.androidGreen)
-                    .fontSize(1.85.cssRem)
+                    .styleModifier { property("font-size", "clamp(1.75rem, 4vw, 2.5rem)") }
                     .fontWeight(FontWeight.Bold)
-            )
-            SpanText(
-                text = "Senior Android Engineer & Tech Lead",
-                modifier = Modifier
-                    .fontSize(1.85.cssRem)
-                    .fontWeight(FontWeight.ExtraBold)
-                    .styleModifier {
-                        property("background", "linear-gradient(135deg, #3DDC84 0%, #38BDF8 100%)")
-                        property("-webkit-background-clip", "text")
-                        property("-webkit-text-fill-color", "transparent")
-                    }
             )
         }
 
-        // Subtitle (Bio)
-        P {
+        // Bio
+        P(attrs = {
+            classes("editorial-fade-up", "editorial-delay-2")
+            style {
+                property("margin", "0")
+            }
+        }) {
             SpanText(
                 text = strings.heroSubtitle,
                 modifier = Modifier
                     .color(SitePalette.textSecondary(colorMode))
-                    .fontSize(1.05.cssRem)
-                    .maxWidth(750.px)
-                    .textAlign(com.varabyte.kobweb.compose.css.TextAlign.Center)
+                    .fontSize(1.cssRem)
+                    .maxWidth(720.px)
                     .lineHeight(1.65.cssRem)
             )
         }
 
-        // Badges con flex-wrap para que se adapten con fluidez
+        // Stack Tags
         Row(
             modifier = Modifier
-                .padding(topBottom = 0.25.cssRem)
+                .classNames("editorial-fade-up", "editorial-delay-3")
                 .styleModifier {
                     property("flex-wrap", "wrap")
-                    property("justify-content", "center")
-                    property("gap", "0.6rem")
+                    property("gap", "0.5rem")
                 },
-            horizontalArrangement = Arrangement.Center,
+            horizontalArrangement = Arrangement.Start,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            TechBadge("Kotlin", highlight = true)
-            TechBadge("Jetpack Compose", highlight = true)
-            TechBadge("Clean Architecture")
-            TechBadge("Agentic Programming", highlight = true)
-            TechBadge("Legacy Modernization")
-            TechBadge("Offline-First")
+            strings.heroBadges.forEach { badge ->
+                TechBadge(badge)
+            }
         }
 
         // Action Buttons
         Row(
-            modifier = Modifier.padding(top = 0.5.cssRem),
-            horizontalArrangement = Arrangement.spacedBy(1.cssRem),
+            modifier = Modifier
+                .classNames("editorial-fade-up", "editorial-delay-4")
+                .padding(top = 0.25.cssRem)
+                .styleModifier {
+                    property("flex-wrap", "wrap")
+                    property("gap", "0.75rem")
+                },
+            horizontalArrangement = Arrangement.Start,
             verticalAlignment = Alignment.CenterVertically
         ) {
             Link(
                 path = "#hometutorpro",
                 variant = UndecoratedLinkVariant.then(UncoloredLinkVariant),
                 modifier = Modifier
-                    .backgroundColor(SitePalette.androidGreen)
-                    .padding(leftRight = 1.5.cssRem, topBottom = 0.75.cssRem)
-                    .borderRadius(8.px)
-                    .styleModifier {
-                        property("box-shadow", "0 4px 14px rgba(61, 220, 132, 0.3)")
-                    }
+                    .classNames("editorial-btn")
+                    .backgroundColor(SitePalette.primaryAction(colorMode))
+                    .padding(leftRight = 1.25.cssRem, topBottom = 0.65.cssRem)
+                    .borderRadius(6.px)
             ) {
                 SpanText(
                     text = strings.heroCtaHomeTutor,
                     modifier = Modifier
-                        .color(com.varabyte.kobweb.compose.ui.graphics.Color.rgb(0x0F, 0x17, 0x2A))
-                        .fontWeight(FontWeight.Bold)
-                        .fontSize(1.cssRem)
+                        .color(Color.rgb(0xFF, 0xFF, 0xFF))
+                        .fontWeight(FontWeight.SemiBold)
+                        .fontSize(0.95.cssRem)
                 )
             }
 
@@ -158,22 +161,23 @@ fun HeroSection(modifier: Modifier = Modifier) {
                 path = "#agentic",
                 variant = UndecoratedLinkVariant.then(UncoloredLinkVariant),
                 modifier = Modifier
+                    .classNames("editorial-btn")
                     .backgroundColor(SitePalette.surface(colorMode))
-                    .border(1.px, org.jetbrains.compose.web.css.LineStyle.Solid, SitePalette.surfaceBorder(colorMode))
-                    .padding(leftRight = 1.5.cssRem, topBottom = 0.75.cssRem)
-                    .borderRadius(8.px)
+                    .border(1.px, LineStyle.Solid, SitePalette.surfaceBorder(colorMode))
+                    .padding(leftRight = 1.25.cssRem, topBottom = 0.65.cssRem)
+                    .borderRadius(6.px)
             ) {
                 SpanText(
                     text = strings.heroCtaAgentic,
                     modifier = Modifier
                         .color(SitePalette.textPrimary(colorMode))
-                        .fontWeight(FontWeight.SemiBold)
-                        .fontSize(1.cssRem)
+                        .fontWeight(FontWeight.Medium)
+                        .fontSize(0.95.cssRem)
                 )
             }
         }
 
-        // Social Links below CTA
-        SocialLinks(modifier = Modifier.padding(top = 1.cssRem))
+        // Social Links
+        SocialLinks(modifier = Modifier.padding(top = 0.25.cssRem))
     }
 }
