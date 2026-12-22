@@ -312,21 +312,6 @@ private fun NavigationBar() {
                             }
                         )
                         NavLinkItem(
-                            label = strings.navExperience,
-                            path = "/#experience",
-                            isActive = activeSection == "experience",
-                            onClick = {
-                                try {
-                                    if (kotlinx.browser.window.location.pathname != "/") {
-                                        kotlinx.browser.window.location.href = "/#experience"
-                                    } else {
-                                        js("var el = document.getElementById('experience'); if (el) el.scrollIntoView({ behavior: 'smooth' });")
-                                    }
-                                } catch (_: Throwable) {}
-                                activeSection = "experience"
-                            }
-                        )
-                        NavLinkItem(
                             label = strings.navBlog,
                             path = "/#blog",
                             isActive = activeSection == "blog" || kotlinx.browser.window.location.pathname.startsWith("/posts"),
@@ -339,6 +324,21 @@ private fun NavigationBar() {
                                     }
                                 } catch (_: Throwable) {}
                                 activeSection = "blog"
+                            }
+                        )
+                        NavLinkItem(
+                            label = strings.navExperience,
+                            path = "/#experience",
+                            isActive = activeSection == "experience",
+                            onClick = {
+                                try {
+                                    if (kotlinx.browser.window.location.pathname != "/") {
+                                        kotlinx.browser.window.location.href = "/#experience"
+                                    } else {
+                                        js("var el = document.getElementById('experience'); if (el) el.scrollIntoView({ behavior: 'smooth' });")
+                                    }
+                                } catch (_: Throwable) {}
+                                activeSection = "experience"
                             }
                         )
 
@@ -446,22 +446,6 @@ private fun NavigationBar() {
                         }
                     )
                     MobileNavLinkItem(
-                        label = strings.navExperience,
-                        path = "/#experience",
-                        isActive = activeSection == "experience",
-                        onClick = {
-                            isMobileMenuOpen = false
-                            try {
-                                if (kotlinx.browser.window.location.pathname != "/") {
-                                    kotlinx.browser.window.location.href = "/#experience"
-                                } else {
-                                    js("var el = document.getElementById('experience'); if (el) el.scrollIntoView({ behavior: 'smooth' });")
-                                }
-                            } catch (_: Throwable) {}
-                            activeSection = "experience"
-                        }
-                    )
-                    MobileNavLinkItem(
                         label = strings.navBlog,
                         path = "/#blog",
                         isActive = activeSection == "blog" || kotlinx.browser.window.location.pathname.startsWith("/posts"),
@@ -475,6 +459,22 @@ private fun NavigationBar() {
                                 }
                             } catch (_: Throwable) {}
                             activeSection = "blog"
+                        }
+                    )
+                    MobileNavLinkItem(
+                        label = strings.navExperience,
+                        path = "/#experience",
+                        isActive = activeSection == "experience",
+                        onClick = {
+                            isMobileMenuOpen = false
+                            try {
+                                if (kotlinx.browser.window.location.pathname != "/") {
+                                    kotlinx.browser.window.location.href = "/#experience"
+                                } else {
+                                    js("var el = document.getElementById('experience'); if (el) el.scrollIntoView({ behavior: 'smooth' });")
+                                }
+                            } catch (_: Throwable) {}
+                            activeSection = "experience"
                         }
                     )
                 }
