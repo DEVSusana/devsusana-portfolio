@@ -4,8 +4,8 @@
 kotlin-js-store/
 build/
 site/build/
-.kobweb/
-**/.kobweb/
+**/.kobweb/site/
+**/.kobweb/server/
 *.map
 
 # Node / JS
